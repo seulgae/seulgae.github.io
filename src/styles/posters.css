@@ -1420,3 +1420,10 @@
 @media (max-width: 520px) {
   .side-project-features > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
 }
+/* 두 카드의 머리말·핵심 기술·구현 기능·버튼 줄을 서로 같은 높이로 맞춥니다(subgrid). */
+@supports (grid-template-rows: subgrid) {
+  .side-project-grid { row-gap: 1.25rem; }
+  .side-project-card { display: grid; grid-row: span 5; grid-template-rows: subgrid; gap: 1.25rem; align-content: start; }
+  .side-project-card .project-summary-heading { align-self: end; }
+  .side-project-card .side-project-actions { align-self: end; }
+}
