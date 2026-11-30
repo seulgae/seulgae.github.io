@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Link, useOutletContext, useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { findProjectBySlug } from "../data/projects";
 import { findSideProjectBySlug } from "../data/sideProjects";
 import { projectStories } from "../data/projectStories";
@@ -17,15 +17,14 @@ import "../styles/projectReading.css";
 /**
  * 프로젝트 주소에 맞는 상세 화면을 표시하고 접근할 수 없는 주소는 404 화면으로 안내합니다.
  * @author seulgae
- * @version 1.0, 사이드 프로젝트 표시 상태에 따라 상세 화면 연결
+ * @version 1.0, 홈의 표시 상태와 관계없이 사이드 프로젝트 상세 주소 연결
  * @see "../App.jsx"
  * @returns {import("react").ReactElement} 프로젝트 상세 또는 404 화면
  */
 function ProjectDetailPage() {
   const { slug } = useParams();
-  const { showSideProjects } = useOutletContext();
   const project = findProjectBySlug(slug);
-  const sideProject = showSideProjects ? findSideProjectBySlug(slug) : undefined;
+  const sideProject = findSideProjectBySlug(slug);
   const story = projectStories[slug];
   const title = (project || sideProject)?.title;
 
@@ -44,9 +43,7 @@ function ProjectDetailPage() {
 
   return (
     <article className="project-detail-page">
-      <Link className="project-detail-back" to={paths.projectAnchor(
-        project.companyId === "abacus" ? "lgu-billing-gw" : project.slug,
-      )}>← 프로젝트 목록</Link>
+      <Link className="project-detail-back" to={paths.projectAnchor(project.slug)}>← 프로젝트 목록</Link>
       <header className="project-detail-header">
         <p className="project-detail-eyebrow">PROJECT CASE STUDY</p>
         <h1>{project.title}</h1>

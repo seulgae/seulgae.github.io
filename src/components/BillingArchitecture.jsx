@@ -2,7 +2,15 @@ import { paths } from "../routes";
 import ArchitectureDiagrams from "./ArchitectureDiagrams";
 import "../styles/billingArchitecture.css";
 
-/** 블로그에 기록된 논리 구조. Redis는 메시지 큐가 아닌 업무키 매핑 저장소다. */
+/**
+ * LGU+ 빌링 GW의 Kafka 연계와 원부·응용 데이터 매핑 구조를 표시합니다.
+ * @author seulgae
+ * @version 1.0, 화면 역할과 사용 방법 문서화
+ * @see "./ArchitectureDiagrams.jsx"
+ * @param {object} props 컴포넌트 속성
+ * @param {boolean} [props.expanded=false] 세부 설명을 펼친 상태로 표시할지 여부
+ * @returns {import("react").ReactElement} 렌더링할 화면 요소
+ */
 export default function BillingArchitecture({ expanded = false }) {
   return (
     <div className="billing-overview">

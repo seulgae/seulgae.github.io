@@ -28,6 +28,16 @@ const securityPostOrder = [
   "dynamic-to-static-sync-query", "cwe-615-sensitive-comments",
 ];
 
+/**
+ * 전세사기 피해자 관리 시스템의 담당 업무, 아키텍처, 개선 사례와 결과를 표시합니다.
+ * @author seulgae
+ * @version 1.0, 화면 역할과 사용 방법 문서화
+ * @see "../data/projectStories.js"
+ * @param {object} props 컴포넌트 속성
+ * @param {object} props.project 프로젝트 정보
+ * @param {boolean} [props.showMobileBack=false] 모바일 하단 뒤로가기 표시 여부
+ * @returns {import("react").ReactElement} 렌더링할 화면 요소
+ */
 export default function JeonseProjectDetail({ project, showMobileBack = false }) {
   return (
     <article className="project-detail-page project-case-page">

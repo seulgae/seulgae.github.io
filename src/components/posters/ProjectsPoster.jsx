@@ -14,6 +14,17 @@ function splitSkillTokens(skills) {
   ))];
 }
 
+/**
+ * 상세 페이지와 경력 화면에서 사용하는 담당 범위, 사례 및 관련 기술 글을 표시합니다.
+ * @author seulgae
+ * @version 1.0, 화면 역할과 사용 방법 문서화
+ * @see "../../pages/ProjectDetailPage.jsx"
+ * @param {object} props 컴포넌트 속성
+ * @param {object} props.project 경력 프로젝트 정보
+ * @param {boolean} [props.showContext=true] 담당 범위와 기술 설명 표시 여부
+ * @param {boolean} [props.showResults=true] 사례별 결과 표시 여부
+ * @returns {import("react").ReactElement} 렌더링할 화면 요소
+ */
 export function ProjectWorkScope({ project, showContext = true, showResults = true }) {
   return (
       <div className="project-poster-content">
@@ -112,6 +123,16 @@ export function ProjectWorkScope({ project, showContext = true, showResults = tr
   );
 }
 
+/**
+ * 경력 프로젝트의 제목, 기술과 요약 성과를 표시하고 상세 페이지로 연결합니다.
+ * @author seulgae
+ * @version 1.0, 화면 역할과 사용 방법 문서화
+ * @see "../../data/projects.js"
+ * @param {object} props 컴포넌트 속성
+ * @param {object} props.project 표시할 경력 프로젝트
+ * @param {boolean} props.isGrouped 같은 회사의 프로젝트 묶음에 포함되는지 여부
+ * @returns {import("react").ReactElement} 렌더링할 화면 요소
+ */
 function ProjectTrackCard({ project, isGrouped }) {
   return (
     <article className={`project-track-card ${isGrouped ? "is-grouped" : ""}`} id={`project-${project.slug}`}>
@@ -141,6 +162,13 @@ function ProjectTrackCard({ project, isGrouped }) {
   );
 }
 
+/**
+ * 경력 프로젝트를 회사별로 묶어 담당 범위와 주요 성과를 탐색할 수 있게 표시합니다.
+ * @author seulgae
+ * @version 1.0, 화면 역할과 사용 방법 문서화
+ * @see "../../data/projects.js"
+ * @returns {import("react").ReactElement} 렌더링할 화면 요소
+ */
 function ProjectsPoster() {
   const careerGroups = useMemo(() => getCareerGroups({ splitProjects: true }), []);
 

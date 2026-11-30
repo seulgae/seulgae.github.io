@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { getHashTarget } from "../utils/text";
+import { isSideProjectAnchor } from "../data/sideProjects";
 
 const SYNC_EVENT = "portfolio:section-change";
 
@@ -10,6 +11,9 @@ function resolveHashSection(hash, sectionIds) {
   const clean = getHashTarget(hash);
   if (sectionIds.includes(clean)) {
     return clean;
+  }
+  if (isSideProjectAnchor(clean) && sectionIds.includes("side-projects")) {
+    return "side-projects";
   }
   if (clean.startsWith("project-") && sectionIds.includes("projects")) {
     return "projects";

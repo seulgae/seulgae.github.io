@@ -16,6 +16,16 @@ const sectionsFor = (slug) => {
   return abacusSections;
 };
 
+/**
+ * 프로젝트 종류별 목차를 만들고 스크롤 위치에 맞춰 활성 항목과 뒤로가기 위치를 조정합니다.
+ * @author seulgae
+ * @version 1.0, 화면 역할과 사용 방법 문서화
+ * @see "./ProjectDetailActions.jsx"
+ * @param {object} props 컴포넌트 속성
+ * @param {string} props.slug 프로젝트 주소 식별자
+ * @param {import('react').ReactElement} props.children 상세 프로젝트 내용
+ * @returns {import("react").ReactElement} 렌더링할 화면 요소
+ */
 export default function ProjectDetailLayout({ slug, children }) {
   const sections = sectionsFor(slug);
   const [active, setActive] = useState(sections[0].id);
@@ -55,6 +65,11 @@ export default function ProjectDetailLayout({ slug, children }) {
     };
   }, [sections]);
 
+  /**
+   * 목차 선택을 즉시 반영하고 해당 본문으로 이동합니다.
+   * @param {import("react").MouseEvent<HTMLAnchorElement>} event 목차 클릭 이벤트
+   * @param {string} id 이동할 본문 섹션 ID
+   */
   const navigate = (event, id) => {
     event.preventDefault();
     const target = document.getElementById(id);

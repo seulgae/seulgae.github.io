@@ -37,32 +37,6 @@ const projects = [
       "SVN 기반 JAR 패키징 및 SFTP/SSH 활용 운영 환경 배포",
     ],
     achievements: [
-      /*
-      {
-        title: "CodeRay 기반 SAST 취약점 전수 분석 및 시큐어코딩 개선",
-        detail:
-          "CodeRay SAST 탐지 취약점 전수 분석 및 CWE 유형별 시큐어코딩 적용, 단순 코드 수정뿐 아니라 실행 경로 검증을 통해 미사용·벤더·테스트 코드까지 제거하여 애플리케이션 보안 품질 강화",
-        result:
-          "CodeRay 기반 SAST 취약점 358건을 CWE 유형별 분석·시큐어코딩하고 반복 재검증하여 최종 탐지 4건 달성",
-        relatedPosts: [
-          { slug: "cwe-79-xss-remediation", label: "CWE-79 XSS 200건 조치" },
-          { slug: "cwe-476-null-dereference", label: "CWE-476 NPE 공통 유틸 해결" },
-          { slug: "cwe-330-489-dead-code-removal", label: "CWE-330·489 미사용 코드 제거" },
-          { slug: "cwe-209-error-message-exposure", label: "CWE-209 오류 메시지 노출 방지" },
-        ],
-      },
-      {
-        title: "국자원 웹 취약점 점검 사전 대응 및 보안 아키텍처 강화",
-        detail:
-          "KISA 표준 웹 취약점 점검 결과 기반 HIGH 6·MEDIUM 7·LOW 3 항목 개선 및 SQL Injection 오류 14건 대응, 9개 테이블·97개 컬럼 정적 SQL 분기 재설계와 Jasypt 공통 암호화 유틸 적용으로 4개 환경별 계정 정보 17건 보호",
-        result:
-          "보안 취약점 16건 개선, SQL Injection 14건 해소, 계정정보 17건 암호화 적용",
-        relatedPosts: [
-          { slug: "dynamic-to-static-sync-query", label: "망간 동기화 정적 쿼리 전환기" },
-          { slug: "cwe-615-sensitive-comments", label: "주석 민감정보 제거 & 암호화" },
-        ],
-      },
-      */
       {
         title: "CodeRay SAST · 웹 취약점 조치 및 연계 SQL 개선",
         detail:
@@ -79,24 +53,6 @@ const projects = [
           { slug: "cwe-615-sensitive-comments", label: "CWE-615 주석 민감정보 제거" },
         ],
       },
-      /*
-      {
-        title: "개인정보 대량 암호화 패치 및 CI값 보안 강화",
-        detail:
-          "티빙 CI값 유출 사례 인지 후 가입·인증 컬럼 암호화 선제 조치, Damo 암복호화 솔루션 기반 CSQL nohup 백그라운드 처리로 서비스 중단 없이 대량 패치 완료",
-        result:
-          "행안부 연계 CI값 14만 건·개인정보 이력 로그 370만 건, 총 384만 건 암호화 적용",
-        relatedPosts: [
-          { slug: "csql-nohup-mass-patch", label: "csql·nohup 수백만 건 무중단 패치" },
-        ],
-        references: [
-          {
-            text: "티빙 CI값 유출 관련 보도 - JTBC",
-            href: "https://news.jtbc.co.kr/article/NB12302277",
-          },
-        ],
-      },
-      */
       {
         title: "운영 행정망 Slow Query 분석 및 인덱스 튜닝",
         anchorId: "achievement-query-index-tuning",
@@ -107,14 +63,6 @@ const projects = [
           { slug: "cubrid-query-plan-index-tuning", label: "53초 조회 CUBRID 복합 인덱스 설계" },
         ],
       },
-      /*
-      {
-        title: "Markdown 기반 AI 유지보수 자동화 체계 구축",
-        detail:
-          "복잡한 전세사기 접수·심사 상태 흐름, 테이블 관계, 망간 동기화 규칙을 Markdown 컨텍스트 문서로 구조화하고 AI 활용 분석 프로세스를 적용하여 유지보수 효율 개선",
-        result: "사용자 오류 재현 및 소스 영향도 분석 시간 30~40% 단축",
-      },
-      */
       {
         title: "인프라 용량 관리 모니터링 자동화 및 점검 프로세스 표준화",
         architectureSlug: "jeonse-support-system",
@@ -179,19 +127,6 @@ const projects = [
             { slug: "gw-encoding-byte-length-validation", label: "문자셋 차이와 Java 바이트 길이 보정" },
         ],
       },
-      /*
-      {
-        title: "청구 도메인 요금·위약금 조회 API 개발 및 조회·리포팅 성능 개선",
-        detail:
-          "고객 계약·요금제·청구 통합 조회 REST API 설계·개발, Oracle 스칼라 서브쿼리 묵시적 형변환 실행계획 튜닝 및 건수 기반 POI(XSSF/SXSSF) 대용량 엑셀 다운로드 구현",
-        result:
-          "실시간 요금 시뮬레이터 API 제공, 슬로우 쿼리 인덱스 접근 전환 및 수작업 엑셀 추출 자동화",
-        relatedPosts: [
-          { slug: "oracle-hint-subquery-fullscan", label: "Oracle 묵시적 형변환 & 실행계획 튜닝" },
-          { slug: "sxssf-vs-xssf-excel-download", label: "XSSF vs SXSSF 대용량 엑셀 기준" },
-        ],
-      },
-      */
     ],
   },
   {
@@ -242,19 +177,6 @@ const projects = [
           { slug: "redis-permission-cache-ttl", label: "Redis 권한 캐시와 TTL·무효화" },
         ],
       },
-      /*
-      {
-        title: "코드 리팩토링 및 개발 컨벤션 표준화",
-        architectureSlug: "cloudxper-billing",
-        detail:
-          "Builder Pattern과 변환 메서드로 객체 생성·조립 방식 정리, 패키지 구조와 작성 규칙을 예제 코드·PDF 가이드로 정리해 팀에 공유",
-        // result: "유지보수성·협업 효율 향상, SonarQube 코드 품질 지표 개선",
-        result: "객체 생성 중복 제거 및 유지보수성·협업 효율 향상",
-        relatedPosts: [
-          { slug: "backend-code-convention-standardization", label: "4인 백엔드 코드 표준화 & PDF 컨벤션 공유기" },
-        ],
-      },
-      */
     ],
   },
 ];

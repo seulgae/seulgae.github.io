@@ -13,10 +13,14 @@ const logos = [
 
 /**
  * 기술 이름에 맞는 로고와 명칭을 목록에 표시합니다.
- * @param {object} props 기술 이름, 기본 아이콘을 선택할 분류, 선택적인 활용 설명
  * @author seulgae
  * @version 1.0, GitHub 및 GitHub Actions 아이콘 추가
- * @see "TechnologyInventory"
+ * @see "./TechnologyInventory.jsx"
+ * @param {object} props 사용 기술 항목 속성
+ * @param {string} props.name 기술 이름
+ * @param {string} props.category 기본 아이콘을 선택할 기술 분류
+ * @param {string} [props.detail] 해당 기술을 활용한 경험
+ * @returns {import("react").ReactElement} 기술 목록 항목
  */
 export default function ProjectTechnologyItem({ name, category, detail }) {
   const logo = logos.find(([pattern]) => pattern.test(name))?.[1];

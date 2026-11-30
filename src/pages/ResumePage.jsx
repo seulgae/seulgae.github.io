@@ -8,13 +8,7 @@ import { useVisibleLicenses } from "../hooks/useVisibleLicenses";
 import { assetUrl } from "../utils/text";
 import "../styles/resume.css";
 
-/**
- * A4 표지와 경력 상세로 구성한 출력용 이력서.
- * 모든 내용을 data/에서 가져오므로, 웹 화면과 이력서 내용이 어긋날 수 없습니다.
- * 성과 항목은 각 achievement의 result(결과 한 줄)를 그대로 사용합니다.
- */
-
-// A4 한 장에 들어가는 분량 기준으로 정한 값입니다. 내용이 늘면 이 숫자만 조정하세요.
+// 첫 경력 페이지에 배치할 프로젝트 수를 A4 출력 분량에 맞춥니다.
 const PROJECTS_ON_FIRST_PAGE = 2;
 
 const pages = [
@@ -22,6 +16,17 @@ const pages = [
   projects.slice(PROJECTS_ON_FIRST_PAGE),
 ];
 
+/**
+ * 이력서에 프로젝트의 역할, 사용 기술, 주요 성과를 한 항목으로 표시합니다.
+ * @author seulgae
+ * @version 1.0, 화면 역할과 사용 방법 문서화
+ * @see "../data/projects.js"
+ * @param {object} props 컴포넌트 속성
+ * @param {object} props.project 경력 프로젝트 정보
+ * @param {number} props.number 이력서에서의 표시 순서
+ * @param {boolean} [props.includeTools=false] 개발 도구 포함 여부
+ * @returns {import("react").ReactElement} 렌더링할 화면 요소
+ */
 function CareerEntry({ project, number, includeTools = false }) {
   const stack = project.skills
     .filter((group) => includeTools || group.label !== "개발 도구")
@@ -59,6 +64,13 @@ function CareerEntry({ project, number, includeTools = false }) {
   );
 }
 
+/**
+ * 프로필과 경력 데이터로 A4 이력서를 구성하고 컬러·흑백 인쇄 후 기본 모드로 돌아갑니다.
+ * @author seulgae
+ * @version 1.0, 화면 역할과 사용 방법 문서화
+ * @see "../data/profile.js"
+ * @returns {import("react").ReactElement} 렌더링할 화면 요소
+ */
 function ResumePage() {
   const licenses = useVisibleLicenses();
   const cover = profile.resumeCover;
@@ -70,6 +82,10 @@ function ResumePage() {
     return () => window.removeEventListener("afterprint", resetPrintMode);
   }, []);
 
+  /**
+   * 선택한 출력 모드를 화면에 적용한 뒤 브라우저 인쇄 창을 엽니다.
+   * @param {"color"|"monochrome"} mode 인쇄 색상 모드
+   */
   const printResume = (mode) => {
     flushSync(() => setPrintMode(mode));
     window.print();

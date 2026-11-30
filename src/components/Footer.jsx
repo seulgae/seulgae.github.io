@@ -3,7 +3,15 @@ import { paths } from "../routes";
 import profile from "../data/profile";
 import "../styles/footer.css";
 
-/** 연락처·외부 링크를 모아 둔 공용 푸터. */
+/**
+ * 연락처와 GitHub 링크를 표시하고 현재 공간에서 블로그 또는 포트폴리오로 연결합니다.
+ * @author seulgae
+ * @version 1.0, 화면 역할과 사용 방법 문서화
+ * @see "../data/profile.js"
+ * @param {object} props 컴포넌트 속성
+ * @param {boolean} [props.isBlog=false] 기술 블로그에서 표시하는지 여부
+ * @returns {import("react").ReactElement} 렌더링할 화면 요소
+ */
 function Footer({ isBlog = false }) {
   return (
     <footer className="site-footer">

@@ -95,14 +95,6 @@ const profile = {
     "원천·대상 데이터를 대사·보정한 뒤 재검증하고, 보안 검출 유형별 공통 원인 수정과 망간 동기화·서버 점검 절차 개선을 수행했습니다.",
   ],
   kpiMetrics: [
-    /*
-    {
-      value: "384만 건",
-      label: "무중단 개인정보 암호화",
-      detail: "csql · nohup 분할 커밋 패치",
-      postSlug: "csql-nohup-mass-patch",
-    },
-    */
     {
       value: "53초 → 1초 미만",
       label: "Slow Query 인덱스 튜닝",

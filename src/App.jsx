@@ -20,6 +20,7 @@ import { legacyRedirects, paths, portfolioSections } from "./routes";
 import { useScrollSpy } from "./hooks/useScrollSpy";
 import { useTheme } from "./hooks/useTheme";
 import { getHashTarget } from "./utils/text";
+import { isSideProjectAnchor } from "./data/sideProjects";
 
 const BlogLayout = lazy(() => import("./pages/BlogLayout"));
 const BlogListPage = lazy(() => import("./pages/BlogListPage"));
@@ -85,6 +86,13 @@ function App() {
   );
 }
 
+/**
+ * 경로가 바뀔 때 문서 제목을 갱신하고 주소의 해시 대상에 맞춰 화면을 이동합니다.
+ * @author seulgae
+ * @version 1.0, 경로 및 해시 이동 동작 문서화
+ * @see "./utils/text.js"
+ * @returns {null} 화면에 요소를 렌더링하지 않습니다.
+ */
 function ScrollAndTitleManager() {
   const { pathname, hash } = useLocation();
 
@@ -118,14 +126,18 @@ function ScrollAndTitleManager() {
 /**
  * 포트폴리오 공통 화면과 탭 탐색을 구성하고 사이드 프로젝트의 표시 상태를 관리합니다.
  * @author seulgae
- * @version 1.0, 방문 중에만 유지되는 사이드 프로젝트 표시 상태 추가
+ * @version 1.0, 사이드 프로젝트 목록 주소에서 접힌 섹션 펼치기
  * @see "./pages/HomePage.jsx"
  * @returns {import("react").ReactElement} 포트폴리오 공통 레이아웃
  */
 function PortfolioLayout() {
   const location = useLocation();
   const [theme, toggleTheme] = useTheme();
-  const [showSideProjects, setShowSideProjects] = useState(false);
+  const hasSideProjectAnchor = location.pathname === paths.home && isSideProjectAnchor(getHashTarget(location.hash));
+  const [showSideProjects, setShowSideProjects] = useState(hasSideProjectAnchor);
+  useEffect(() => {
+    if (hasSideProjectAnchor) setShowSideProjects(true);
+  }, [hasSideProjectAnchor, location.key]);
   const sections = useMemo(() => portfolioSections.filter(
     (section) => showSideProjects || section.id !== "side-projects",
   ), [showSideProjects]);

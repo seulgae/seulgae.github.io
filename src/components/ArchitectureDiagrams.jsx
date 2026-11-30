@@ -3,10 +3,32 @@ import diagramsBySlug from "../data/architectureDiagrams";
 import MobileArchitecture from "./MobileArchitecture";
 import "../styles/architectureDiagrams.css";
 
+/**
+ * 아키텍처 도구 이름과 등록된 로고를 표시합니다.
+ * @author seulgae
+ * @version 1.0, 화면 역할과 사용 방법 문서화
+ * @see "ArchitectureDiagrams"
+ * @param {object} props 컴포넌트 속성
+ * @param {string} props.name 기술 이름
+ * @param {string|null} props.logo 로고 파일 식별자
+ * @returns {import("react").ReactElement} 기술 이름과 로고를 담은 요소
+ */
 function Tech({ name, logo }) {
   return <span className="arch-tech">{logo && <img src={`/tech-logos/${logo}.svg`} alt="" loading="lazy" width="22" height="22" />}<span>{name}</span></span>;
 }
 
+/**
+ * 구성도와 모바일 목록에 선택 상태를 공유하고 구성 요소의 역할과 확대 보기를 표시합니다.
+ * @author seulgae
+ * @version 1.0, 화면 역할과 사용 방법 문서화
+ * @see "./MobileArchitecture.jsx"
+ * @param {object} props 컴포넌트 속성
+ * @param {object} props.figure 노드·연결·설명이 담긴 구성도
+ * @param {string} props.theme 구성도 색상 테마
+ * @param {boolean} props.expandable 확대 보기 제공 여부
+ * @param {boolean} props.showHelp 조작 도움말 표시 여부
+ * @returns {import("react").ReactElement} 렌더링할 화면 요소
+ */
 function Diagram({ figure, theme, expandable, showHelp }) {
   const [selectedId, setSelectedId] = useState(null);
   const dialog = useRef(null);
@@ -17,8 +39,17 @@ function Diagram({ figure, theme, expandable, showHelp }) {
   figure.edges.forEach((edge) => {
     if (edge.from === selectedId || edge.to === selectedId) { connected.add(edge.from); connected.add(edge.to); }
   });
+  /**
+   * 구성 요소를 선택하거나 이미 선택한 요소의 선택을 해제합니다.
+   * @param {string} id 구성 요소 ID
+   */
   const select = (id) => setSelectedId((previous) => previous === id ? null : id);
 
+  /**
+   * 기본 구성도와 확대 구성도가 서로 다른 SVG 참조 ID를 사용하도록 렌더링합니다.
+   * @param {string} suffix 보기 유형을 구분하는 ID 접미사
+   * @returns {import("react").ReactElement} 구성도 SVG
+   */
   function canvas(suffix) {
     const prefix = `${uid}-${suffix}`;
     return (
@@ -68,6 +99,19 @@ function Diagram({ figure, theme, expandable, showHelp }) {
   </figure>;
 }
 
+/**
+ * 프로젝트 구성도를 조회하고 지정한 그림과 배경 설명을 표시합니다.
+ * @author seulgae
+ * @version 1.0, 화면 역할과 사용 방법 문서화
+ * @see "../data/architectureDiagrams.js"
+ * @param {object} props 컴포넌트 속성
+ * @param {string} props.slug 프로젝트 주소 식별자
+ * @param {boolean} [props.expandable=true] 확대 보기 제공 여부
+ * @param {string[]} [props.figureIds] 표시할 구성도 ID 목록
+ * @param {boolean} [props.showContext=true] 프로젝트 및 기술 설명 표시 여부
+ * @param {boolean} [props.showHelp=true] 구성도 조작 도움말 표시 여부
+ * @returns {import("react").ReactElement|null} 표시할 화면 또는 데이터가 없을 때 null
+ */
 export default function ArchitectureDiagrams({ slug, expandable = true, figureIds, showContext = true, showHelp = true }) {
   const data = diagramsBySlug[slug];
   if (!data) return null;

@@ -157,4 +157,8 @@ export function findSideProjectBySlug(slug) {
   return sideProjects.find((project) => project.slug === slug);
 }
 
+export function isSideProjectAnchor(id) {
+  return id === "side-projects" || sideProjects.some(({ slug }) => id === `project-${slug}`);
+}
+
 export default sideProjects;
