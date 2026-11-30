@@ -31,6 +31,16 @@ const caseContext = {
   },
 };
 
+/**
+ * 아바쿠스 프로젝트의 담당 업무, 아키텍처와 개선 결과를 표시합니다.
+ * @author seulgae
+ * @version 1.0, 화면 역할과 사용 방법 문서화
+ * @see "../data/projects.js"
+ * @param {object} props 컴포넌트 속성
+ * @param {object} props.project 프로젝트 정보
+ * @param {boolean} [props.showMobileBack=false] 모바일 하단 뒤로가기 표시 여부
+ * @returns {import("react").ReactElement} 렌더링할 화면 요소
+ */
 export default function AbacusProjectDetail({ project, showMobileBack = false }) {
   const platformOnly = project.slug === "cloudxper-billing";
   const metrics = platformOnly

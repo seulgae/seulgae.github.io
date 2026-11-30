@@ -37,22 +37,6 @@ const education = [
     summary: "평점 4.05 / 4.5",
     image: "HYLOGO.jpg",
     imageLink: "https://www.hycu.ac.kr/user/maSnEx/goMain/30003/loadMap.do",
-    /*
-    links: [
-      {
-        label: "GitHub",
-        href: "https://github.com/seulgae/Leesigukgram",
-      },
-      {
-        label: "프로젝트 설명 PDF",
-        href: "https://github.com/Giltaehyeong/Leesigukgram/blob/main/LeeSigukgram(%EC%84%A4%EB%AA%85).pdf",
-      },
-      {
-        label: "동작 영상",
-        href: "https://www.youtube.com/watch?v=kE8Ci-JRsi4",
-      },
-    ],
-    */
   },
 ];
 

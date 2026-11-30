@@ -3,6 +3,13 @@ import profile, { getBirthLabel } from "../../data/profile";
 import { paths } from "../../routes";
 import TechnologyInventory from "../TechnologyInventory";
 
+/**
+ * 프로필 소개와 개발 방향을 표시하고 역할별 기술 인벤토리를 연결합니다.
+ * @author seulgae
+ * @version 1.0, 화면 역할과 사용 방법 문서화
+ * @see "../../data/profile.js"
+ * @returns {import("react").ReactElement} 렌더링할 화면 요소
+ */
 function AboutPoster() {
   const [background, strength, direction] = profile.intro.split("\n\n");
   return (

@@ -626,13 +626,14 @@ test("사이드 프로젝트 버튼이 카드와 탐색 메뉴를 펼치고 다�
   expect(screen.queryByRole("link", { name: "사이드" })).not.toBeInTheDocument();
 });
 
-test.each(["seulgae-tech-lab", "seulgae-odyssey"])("%s 상세는 OFF에서 숨겨지고 버튼으로 펼친 카드에서 열 수 있다", async (slug) => {
+test("사이드 프로젝트 카드 주소로 홈을 열면 해당 섹션이 펼쳐진다", async () => {
+  await renderAt(paths.projectAnchor("seulgae-odyssey"));
+  expect(screen.getByRole("region", { name: "Side Projects" })).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: "Side Projects" })).toHaveAttribute("aria-current", "location");
+});
+
+test.each(["seulgae-tech-lab", "seulgae-odyssey"])("%s 상세 주소를 직접 열고 사이드 프로젝트 목록으로 돌아갈 수 있다", async (slug) => {
   await renderAt(paths.projectDetail(slug));
-  expect(screen.getByRole("heading", { name: "요청한 프로젝트를 찾을 수 없습니다." })).toBeInTheDocument();
-  await userEvent.click(screen.getByRole("link", { name: "홈으로 돌아가기" }));
-  await userEvent.click(screen.getByRole("button", { name: "사이드 프로젝트" }));
-  const card = document.getElementById(`project-${slug}`);
-  await userEvent.click(within(card).getByRole("link", { name: /상세 보기/ }));
   const project = sideProjects.find((item) => item.slug === slug);
   expect(await screen.findByRole("heading", { level: 1, name: project.title })).toBeInTheDocument();
   ["프로젝트 소개", "구현 기능", "시스템 아키텍처"].forEach((name) => {
@@ -654,4 +655,8 @@ test.each(["seulgae-tech-lab", "seulgae-odyssey"])("%s 상세는 OFF에서 숨�
   expect(within(architecture).getAllByRole("heading", { level: 4 })).toHaveLength(2);
   expect(within(architecture).getByRole("heading", { name: "02 / 공통 배포 흐름" })).toBeInTheDocument();
   expect(within(architecture).getAllByRole("button", { name: "Tailscale Funnel 역할 보기" })).toHaveLength(2);
+  await userEvent.click(screen.getByRole("link", { name: /프로젝트 목록/ }));
+  expect(window.location.hash).toBe(`#project-${slug}`);
+  expect(screen.getByRole("button", { name: "사이드 프로젝트" })).toHaveAttribute("aria-expanded", "true");
+  expect(screen.getByRole("link", { name: "Side Projects" })).toHaveAttribute("aria-current", "location");
 });

@@ -1,3 +1,16 @@
+/**
+ * 구성도의 구성 요소와 연결을 모바일에서 접고 펼칠 수 있는 세로 목록으로 표시합니다.
+ * @author seulgae
+ * @version 1.0, 화면 역할과 사용 방법 문서화
+ * @see "./ArchitectureDiagrams.jsx"
+ * @param {object} props 컴포넌트 속성
+ * @param {object} props.figure 노드와 연결 목록을 가진 구성도
+ * @param {string|null} props.selectedId 현재 선택된 노드 ID
+ * @param {Set<string|null>} props.connected 선택 노드와 연결된 노드 ID 집합
+ * @param {function} props.onSelect 노드 선택 콜백
+ * @param {string} props.uid 접근성 연결에 사용할 구성도 고유 ID
+ * @returns {import("react").ReactElement} 렌더링할 화면 요소
+ */
 export default function MobileArchitecture({ figure, selectedId, connected, onSelect, uid }) {
   const groups = figure.zones.map((zone) => ({ ...zone, nodes: [] }));
   const other = { label: "연결 대상", nodes: [] };

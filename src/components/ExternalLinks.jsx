@@ -2,8 +2,14 @@ import { assetUrl } from "../utils/text";
 import "../styles/externalLinks.css";
 
 /**
- * 외부 링크 버튼 묶음. target/rel 조합을 한곳에서만 관리하기 위해 공용화했습니다.
- * links: [{ label, href }] — http(s) 외부 주소와 public/ 정적 파일 경로 모두 지원합니다.
+ * 외부 주소와 공개 정적 파일을 새 탭에서 여는 링크 목록을 표시합니다.
+ * @author seulgae
+ * @version 1.0, 화면 역할과 사용 방법 문서화
+ * @see "../utils/text.js"
+ * @param {object} props 컴포넌트 속성
+ * @param {object[]} [props.links=[]] 라벨과 주소를 가진 링크 목록
+ * @param {string} [props.label] 목록 제목
+ * @returns {import("react").ReactElement|null} 표시할 화면 또는 데이터가 없을 때 null
  */
 function ExternalLinks({ links = [], label = "" }) {
   if (!links.length) {

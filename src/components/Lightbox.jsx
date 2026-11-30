@@ -2,9 +2,15 @@ import { useEffect, useRef } from "react";
 import "../styles/lightbox.css";
 
 /**
- * 이미지 확대 보기 공용 레이어.
- * Awards / Licenses / Education이 각각 복제해서 쓰던 모달을 하나로 합친 컴포넌트입니다.
- * Esc 닫기, 배경 클릭 닫기, 열릴 때 닫기 버튼으로 포커스 이동까지 여기서 처리합니다.
+ * 선택한 증빙 이미지를 전체 화면 팝업으로 확대하고 닫기 동작을 제공합니다.
+ * @author seulgae
+ * @version 1.0, 화면 역할과 사용 방법 문서화
+ * @see "../hooks/useLightbox.js"
+ * @param {object} props 컴포넌트 속성
+ * @param {string} props.src 이미지 주소
+ * @param {string} [props.alt] 이미지 대체 문구
+ * @param {function} props.onClose 확대 화면 닫기 콜백
+ * @returns {import("react").ReactElement} 렌더링할 화면 요소
  */
 function Lightbox({ src, alt = "", onClose }) {
   const closeButtonRef = useRef(null);

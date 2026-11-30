@@ -1062,10 +1062,6 @@
   color: var(--accent-ink);
 }
 
-.project-arch-drawer {
-  margin-top: 14px;
-}
-
 /* ── 03. Credentials Poster (Education + Awards + Licenses 통합) ── */
 .credentials-group + .credentials-group {
   margin-top: 32px;

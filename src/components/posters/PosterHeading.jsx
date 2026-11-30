@@ -1,10 +1,16 @@
 import { useEffect, useId, useRef, useState } from "react";
 
 /**
- * 포스터 섹션 공통 헤더.
- * 섹션 번호와 제목을 간결하게 표시하고, 부가 설명은 우측 도움말(?) 버튼을 통해
- * 데스크톱 호버 및 모바일 터치(토글) 툴팁으로 노출합니다.
- * 외부 영역 터치/클릭 시 자동으로 닫힙니다.
+ * 포스터 제목·번호와 키보드로 열고 닫을 수 있는 도움말을 표시합니다.
+ * @author seulgae
+ * @version 1.0, 화면 역할과 사용 방법 문서화
+ * @see "../../pages/HomePage.jsx"
+ * @param {object} props 컴포넌트 속성
+ * @param {string} [props.index] 포스터 표시 번호
+ * @param {string} props.titleId 섹션 제목의 요소 ID
+ * @param {string} props.title 제목 문구
+ * @param {string} [props.helpText] 도움말 내용
+ * @returns {import("react").ReactElement} 렌더링할 화면 요소
  */
 function PosterHeading({ index, titleId, title, helpText }) {
   const [visible, setVisible] = useState(false);

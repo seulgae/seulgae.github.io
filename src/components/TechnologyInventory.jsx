@@ -72,10 +72,14 @@ function renderTechnology(name, usage) {
 
 /**
  * 기술을 아키텍처의 담당 영역 또는 개발 도구 모음에 표시합니다.
- * @param {object} props 영역 ID와 선택적인 그림 및 제목 태그
  * @author seulgae
  * @version 1.0, 역할별 기술 노드 표시
- * @see "ProjectTechnologyItem"
+ * @see "./ProjectTechnologyItem.jsx"
+ * @param {object} props 인벤토리 영역 속성
+ * @param {string} props.id 기술 영역 ID
+ * @param {import("react").ElementType} [props.icon] 영역을 나타내는 아이콘
+ * @param {string} [props.heading=h4] 영역 제목에 사용할 HTML 태그
+ * @returns {import("react").ReactElement|null} 기술 영역 또는 등록된 항목이 없을 때 null
  */
 function Zone({ id, icon: Icon, heading: Heading = "h4" }) {
   const zone = zones[id];
@@ -99,6 +103,7 @@ function Zone({ id, icon: Icon, heading: Heading = "h4" }) {
  * @author seulgae
  * @version 1.0, 모바일 기술 인벤토리 표 추가
  * @see "TechnologyInventory"
+ * @returns {import("react").ReactElement} 모바일 사용 기술 표
  */
 function InventoryTable() {
   const rows = [...Object.values(zones), { label: "기타 도구", items: etcItems }];
@@ -128,7 +133,8 @@ const mobileQuery = "(max-width: 720px)";
  * 여러 프로젝트에서 수행한 업무를 웹 서비스의 요청 흐름에 대응시킵니다.
  * @author seulgae
  * @version 1.0, 요청 경로와 데이터 연계 구조 시각화
- * @see "ProjectTechnologyItem"
+ * @see "./ProjectTechnologyItem.jsx"
+ * @returns {import("react").ReactElement} 화면 크기에 맞춘 기술 인벤토리
  */
 export default function TechnologyInventory() {
   const [mobile, setMobile] = useState(() => window.matchMedia?.(mobileQuery).matches ?? false);
