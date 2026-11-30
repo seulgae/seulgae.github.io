@@ -30,7 +30,7 @@ const sideProjects = [
     role: "개인 프로젝트 · 풀스택 개발·운영",
     links: [
       { label: "GitHub", href: "https://github.com/seulgae/seulgae-tech-lab" },
-      { label: "서비스 바로가기", href: "https://seulgae-lab.tail2fcf41.ts.net/" },
+      { label: "서비스 바로가기", href: "https://seulgae-lab.tail2fcf41.ts.net/", preview: true },
     ],
     skills: [
       { label: "핵심 기술", value: "React, Phaser, Spring Boot, WebSocket, PostgreSQL" },
@@ -89,7 +89,7 @@ const sideProjects = [
     role: "개인 프로젝트 · 풀스택 개발·운영",
     links: [
       { label: "GitHub", href: "https://github.com/seulgae/seulgae-odyssey" },
-      { label: "서비스 바로가기", href: "https://seulgae-lab.tail2fcf41.ts.net:8443/" },
+      { label: "서비스 바로가기", href: "https://seulgae-lab.tail2fcf41.ts.net:8443/", preview: true },
     ],
     skills: [
       { label: "핵심 기술", value: "React, Spring Boot, Spring Security, PostgreSQL, Flyway, Apache Kafka" },
