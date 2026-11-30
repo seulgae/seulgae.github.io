@@ -5,6 +5,31 @@ const node = (id, x, y, w, title, lines, logo, detail, owned = false, kind = "se
 const edge = (from, to, d, label, x, y, type = "data", both = false) =>
   ({ from, to, d, label, x, y, type, both });
 
+const sideProjectDelivery = {
+  id: "side-project-delivery", title: "02 / 공통 배포 흐름", height: 280,
+  summary: "각 서비스의 GitHub Actions가 main 변경을 검증하고 GHCR에 이미지를 게시합니다. 배포 작업은 Tailscale을 통해 공유 Ubuntu 서버에 접속해 해당 서비스만 갱신합니다.",
+  zones: [
+    { x: 20, y: 24, w: 648, h: 225, label: "서비스별 GitHub 저장소" },
+    { x: 695, y: 24, w: 245, h: 225, label: "공유 Ubuntu 홈 서버" },
+  ],
+  nodes: [
+    node("ci", 40, 86, 175, "GitHub Actions CI", ["테스트 · 설정 검증", "main 변경 확인"], null, "각 저장소의 CI에서 백엔드 테스트, 프런트 빌드와 운영 설정을 검증합니다."),
+    node("release", 252, 86, 175, "GHCR · Release", ["이미지 3종 · digest", "커밋 · CI 실행 ID"], null, "프런트·백엔드·Flyway 이미지를 게시하고 릴리스에 커밋, CI 실행 ID와 이미지 digest를 기록합니다."),
+    node("deploy", 464, 86, 185, "배포 워크플로", ["성공한 main CI 대상", "Tailscale · 제한 SSH"], null, "배포 작업이 Tailscale을 거쳐 접속하고, 제한된 SSH 명령으로 CI 실행 ID와 커밋 SHA를 전달합니다."),
+    node("apply", 725, 86, 195, "릴리스 적용", ["릴리스 검증 → Flyway", "앱 교체 → 헬스 확인"], null, "서버가 릴리스와 이미지 digest를 확인한 뒤 서비스별 DB에 Flyway를 적용하고 해당 Compose 프로젝트의 앱을 교체합니다."),
+  ],
+  edges: [
+    edge("ci", "release", "M215 140 H252", "①", 233, 124),
+    edge("release", "deploy", "M427 140 H464", "②", 445, 124),
+    edge("deploy", "apply", "M649 140 H725", "③ SSH", 687, 124),
+  ],
+  notes: ["① 이미지 게시", "② 성공한 CI 실행 연결", "③ 운영 적용"],
+  guide: [
+    ["공개 접속과 배포 접속", "사용자는 Funnel의 공개 HTTPS로 접속합니다. 배포 워크플로는 별도 Tailscale 네트워크에서 SSH로 서버에 접속합니다."],
+    ["DB 변경과 앱 복구", "Flyway가 실패하면 기존 앱을 유지합니다. 앱 교체 후 헬스 검증에 실패하면 서비스별 스키마 조건을 확인해 이전 앱 이미지를 복구합니다."],
+  ],
+};
+
 const diagrams = {
   "lgu-billing-gw": {
     theme: "event",
@@ -159,7 +184,7 @@ const diagrams = {
     intro: "공개 요청은 Tailscale Funnel을 거쳐 홈 서버에 도달하고, 배포 워크플로는 별도 Tailscale 경로로 운영 릴리스를 적용합니다.",
     supporting: [],
     figures: [{
-      id: "lab-overview", title: "01 / 공개 요청과 게임 상태 동기화", height: 440,
+      id: "lab-overview", title: "01 / 서비스 요청 흐름", height: 440,
       summary: "브라우저 → Funnel HTTPS 443 → 호스트 루프백 18082 → Nginx → Spring Boot. 서버는 내부 네트워크로 PostgreSQL에 연결합니다.",
       zones: [
         { x: 470, y: 24, w: 470, h: 390, label: "Ubuntu 홈 서버 · 연구소 Compose와 공유 DB" },
@@ -185,37 +210,14 @@ const diagrams = {
         ["공개 접속", "Funnel은 프런트의 루프백 포트로 전달합니다. Nginx 뒤의 Spring Boot와 PostgreSQL은 내부 경로로 통신합니다."],
         ["실시간 처리", "서버가 회의실의 위치를 판정하고 브라우저는 예측한 위치를 보정합니다. 공유 맵 정의가 화면과 서버의 충돌 기준을 맞춥니다."],
       ],
-    }, {
-      id: "lab-delivery", title: "02 / 검증 이미지 배포와 스키마 호환성", height: 280,
-      summary: "GitHub Actions에서 검증하고 GHCR에 게시한 이미지를 Ubuntu에서 digest로 가져옵니다. Flyway 적용과 헬스 검증을 거쳐 릴리스를 확정합니다.",
-      zones: [
-        { x: 20, y: 24, w: 648, h: 225, label: "GitHub · 검증 및 릴리스 게시" },
-        { x: 695, y: 24, w: 245, h: 225, label: "Ubuntu · 운영 릴리스 적용" },
-      ],
-      nodes: [
-        node("ci", 40, 86, 175, "GitHub Actions CI", ["프런트 · 백엔드", "운영 스크립트 검증"], null, "프런트 빌드와 Nginx 설정, 백엔드 테스트, 배포 스크립트를 검증합니다."),
-        node("release", 252, 86, 175, "GHCR · Release", ["이미지 3종 · digest", "CI 실행 · 스키마 범위"], null, "성공한 main CI가 프런트·백엔드·Flyway 이미지를 게시하고 릴리스 파일을 기록합니다."),
-        node("deploy", 464, 86, 185, "배포 워크플로", ["성공한 main CI 대상", "Tailscale · 제한 SSH"], null, "배포 작업이 Tailscale을 통해 접속해 CI 실행 ID와 커밋 SHA를 운영 서버에 전달합니다."),
-        node("apply", 725, 86, 195, "릴리스 적용", ["호환성 확인 → Flyway", "앱 교체 → 헬스 확인"], null, "서버가 릴리스를 검증하고 digest에 맞는 이미지를 내려받습니다. 현재 앱이 목표 스키마와 호환되는지 확인한 뒤 Flyway를 적용합니다."),
-      ],
-      edges: [
-        edge("ci", "release", "M215 140 H252", "①", 233, 124),
-        edge("release", "deploy", "M427 140 H464", "②", 445, 124),
-        edge("deploy", "apply", "M649 140 H725", "③ SSH", 687, 124),
-      ],
-      notes: ["① 이미지 게시", "② 성공한 CI 실행 연결", "③ 운영 적용"],
-      guide: [
-        ["배포 중단 조건", "현재 앱이 목표 스키마와 호환되지 않으면 진행을 중단합니다. Flyway 실패 시 기존 앱 컨테이너를 유지합니다."],
-        ["헬스 확인과 복구", "컨테이너와 응답, 실행 이미지 일치를 확인합니다. 새 앱이 실패하면 호환성을 확인하고 이전 앱 이미지를 복원합니다."],
-      ],
-    }],
+    }, sideProjectDelivery],
   },
   "seulgae-odyssey": {
     theme: "cloud",
     intro: "Nginx가 SPA와 API의 공개 진입점을 맡으며, CI에서 검증된 릴리스가 Ubuntu 홈 서버에 배포됩니다.",
     supporting: [],
     figures: [{
-      id: "odyssey-service", title: "01 / 공개 요청 · 인증 · 데이터 저장", height: 440,
+      id: "odyssey-service", title: "01 / 서비스 요청 흐름", height: 440,
       summary: "브라우저 → Funnel HTTPS 8443 → 호스트 루프백 18084 → Nginx → Spring Boot. 업무 데이터와 JDBC 세션은 오디세이 DB에 저장합니다.",
       zones: [
         { x: 470, y: 24, w: 470, h: 390, label: "Ubuntu 홈 서버 · 오디세이 Compose와 공유 DB" },
@@ -242,30 +244,7 @@ const diagrams = {
         ["세션 유지", "앱이 사용하는 로그인 세션을 PostgreSQL에 저장합니다. 컨테이너 교체 뒤에도 기존 세션을 조회할 수 있습니다."],
         ["답변 가져오기", "사용자가 붙여넣은 JSON을 서버가 검증합니다. 미리보기 이후 저장을 확정하면 변경 사항을 한 트랜잭션으로 반영합니다."],
       ],
-    }, {
-      id: "odyssey-delivery", title: "02 / 릴리스 검증 · 배포 · 복구", height: 280,
-      summary: "격리 DB에서 검증을 통과한 이미지로 릴리스를 만들고, 운영 서버가 릴리스와 이미지를 확인한 뒤 Flyway와 앱 교체를 실행합니다.",
-      zones: [
-        { x: 20, y: 24, w: 648, h: 225, label: "GitHub · 검증 및 릴리스 게시" },
-        { x: 695, y: 24, w: 245, h: 225, label: "Ubuntu · 운영 릴리스 적용" },
-      ],
-      nodes: [
-        node("ci", 40, 86, 175, "GitHub Actions CI", ["격리 DB · 권한 검증", "테스트 · 린트 · 빌드"], null, "격리 PostgreSQL에 Flyway를 적용하고 앱 계정 권한, 백엔드 테스트, 프런트 빌드, 이미지와 Compose 설정을 검사합니다."),
-        node("release", 252, 86, 175, "GHCR · Release", ["이미지 3종 · digest", "CI 실행 · 기준 스키마"], null, "프런트·백엔드·Flyway 이미지를 게시하고 커밋, CI 실행 ID, digest 및 기준 스키마를 릴리스에 기록합니다."),
-        node("deploy", 464, 86, 185, "배포 워크플로", ["성공한 main CI 대상", "Tailscale · 제한 SSH"], null, "Tailscale에 접속한 배포 작업이 제한된 SSH 명령으로 CI 실행 ID와 커밋 SHA를 전달합니다."),
-        node("apply", 725, 86, 195, "릴리스 적용", ["릴리스 검증 → Flyway", "앱 교체 → 헬스 확인"], null, "서버가 릴리스와 이미지 digest를 대조합니다. Flyway가 성공하면 앱을 교체하고 백엔드·프런트 경유 API·SPA 경로를 확인합니다."),
-      ],
-      edges: [
-        edge("ci", "release", "M215 140 H252", "①", 233, 124),
-        edge("release", "deploy", "M427 140 H464", "②", 445, 124),
-        edge("deploy", "apply", "M649 140 H725", "③ SSH", 687, 124),
-      ],
-      notes: ["① 이미지 게시", "② 성공한 CI 실행 연결", "③ 운영 적용"],
-      guide: [
-        ["실패 처리", "Flyway 실패 시 앱 교체를 중단합니다. 헬스 실패 시 직전 릴리스의 SQL과 스키마 버전이 같은 경우에 앱 이미지를 복원하며, 그 외 실패는 운영자가 확인할 수 있도록 기록합니다."],
-        ["DB 백업과 복원", "DB 백업은 별도 수동 작업입니다. 백업 목록을 읽을 수 있는지 확인하고 체크섬을 기록합니다. 이미지 복원 후에도 DB는 적용된 스키마를 유지합니다."],
-      ],
-    }],
+    }, sideProjectDelivery],
   },
 };
 
