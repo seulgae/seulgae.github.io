@@ -676,3 +676,26 @@ test("서비스 체험 창은 버튼을 누른 서비스만 불러오고 닫을 
     expect(service.queryByTitle(title)).not.toBeInTheDocument();
   }
 });
+
+test("글 본문이 로드되면 한글 딥링크로 이동하고 본문 링크마다 제목이 존재한다", async () => {
+  const id = "post-예상-꼬리-질문--저희도-운영-업무가-많은데-괜찮으시겠어요";
+  const previous = HTMLElement.prototype.scrollIntoView;
+  const scroll = vi.fn();
+  HTMLElement.prototype.scrollIntoView = scroll;
+  try {
+    await renderAt(paths.blogPost("interview-mnwise-ts-prep") + "#" + encodeURIComponent(id));
+    const link = await screen.findByRole("link", { name: "운영 업무 질문" });
+    expect(decodeURIComponent(link.hash)).toBe("#" + id);
+    expect(scroll.mock.contexts).toContain(document.getElementById(id));
+    const anchors = document.querySelectorAll(".blog-prose a[href*='#post-']");
+    expect(anchors).toHaveLength(3);
+    for (const anchor of anchors) {
+      expect(document.getElementById(decodeURIComponent(anchor.hash.slice(1)))).toBeInTheDocument();
+    }
+    await userEvent.click(anchors[1]);
+    expect(scroll.mock.contexts.at(-1)).toBe(document.getElementById(decodeURIComponent(anchors[1].hash.slice(1))));
+  } finally {
+    if (previous) HTMLElement.prototype.scrollIntoView = previous;
+    else delete HTMLElement.prototype.scrollIntoView;
+  }
+});
