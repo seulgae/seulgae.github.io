@@ -1,7 +1,7 @@
 import { useEffect } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, Navigate, useParams } from "react-router-dom";
 import { findProjectBySlug } from "../data/projects";
-import { findSideProjectBySlug } from "../data/sideProjects";
+import { findSideProjectBySlug, sideProjectInfrastructure } from "../data/sideProjects";
 import { projectStories } from "../data/projectStories";
 import { ProjectWorkScope } from "../components/posters/ProjectsPoster";
 import InlineProjectArchitecture from "../components/InlineProjectArchitecture";
@@ -10,14 +10,14 @@ import AbacusProjectDetail from "../components/AbacusProjectDetail";
 import SideProjectDetail from "../components/SideProjectDetail";
 import ProjectDetailLayout from "../components/ProjectDetailLayout";
 import NotFoundPage from "./NotFoundPage";
-import { paths } from "../routes";
+import { paths, sideProjectsSlug } from "../routes";
 import "../styles/projectDetail.css";
 import "../styles/projectReading.css";
 
 /**
  * 프로젝트 주소에 맞는 상세 화면을 표시하고 접근할 수 없는 주소는 404 화면으로 안내합니다.
  * @author seulgae
- * @version 1.0, 홈의 표시 상태와 관계없이 사이드 프로젝트 상세 주소 연결
+ * @version 1.0, 개별 사이드 프로젝트 주소를 통합 상세에 연결
  * @see "../App.jsx"
  * @returns {import("react").ReactElement} 프로젝트 상세 또는 404 화면
  */
@@ -25,14 +25,16 @@ function ProjectDetailPage() {
   const { slug } = useParams();
   const project = findProjectBySlug(slug);
   const sideProject = findSideProjectBySlug(slug);
+  const isSideProjectGroup = slug === sideProjectsSlug;
   const story = projectStories[slug];
-  const title = (project || sideProject)?.title;
+  const title = isSideProjectGroup ? sideProjectInfrastructure.title : project?.title;
 
   useEffect(() => {
     if (title) document.title = `${title} | 길태형 포트폴리오`;
   }, [title]);
 
-  if (sideProject) return <ProjectDetailLayout key={slug} slug={slug}><SideProjectDetail project={sideProject} /></ProjectDetailLayout>;
+  if (sideProject) return <Navigate to={paths.sideProjectDetail(sideProject.slug)} replace />;
+  if (isSideProjectGroup) return <ProjectDetailLayout key={slug} slug={slug}><SideProjectDetail /></ProjectDetailLayout>;
 
   if (!project || !story) {
     return <NotFoundPage message="요청한 프로젝트를 찾을 수 없습니다." />;

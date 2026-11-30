@@ -6,7 +6,7 @@ const edge = (from, to, d, label, x, y, type = "data", both = false) =>
   ({ from, to, d, label, x, y, type, both });
 
 const sideProjectDelivery = {
-  id: "side-project-delivery", title: "02 / 공통 배포 흐름", height: 280,
+  id: "side-project-delivery", title: "공통 배포 흐름", height: 280,
   summary: "각 서비스의 GitHub Actions가 main 변경을 검증하고 GHCR에 이미지를 게시합니다. 배포 작업은 Tailscale을 통해 공유 Ubuntu 서버에 접속해 해당 서비스만 갱신합니다.",
   zones: [
     { x: 20, y: 24, w: 648, h: 225, label: "서비스별 GitHub 저장소" },
@@ -179,12 +179,16 @@ const diagrams = {
     ],
   },
   // 운영 토폴로지는 각 프로젝트의 Compose, CI/CD 및 운영 문서를 기준으로 표시합니다.
+  "side-projects": {
+    theme: "cloud",
+    figures: [sideProjectDelivery],
+  },
   "seulgae-tech-lab": {
     theme: "event",
     intro: "공개 요청은 Tailscale Funnel을 거쳐 홈 서버에 도달하고, 배포 워크플로는 별도 Tailscale 경로로 운영 릴리스를 적용합니다.",
     supporting: [],
     figures: [{
-      id: "lab-overview", title: "01 / 서비스 요청 흐름", height: 440,
+      id: "lab-overview", title: "연구소 서비스 요청 흐름", height: 440,
       summary: "브라우저 → Funnel HTTPS 443 → 호스트 루프백 18082 → Nginx → Spring Boot. 서버는 내부 네트워크로 PostgreSQL에 연결합니다.",
       zones: [
         { x: 470, y: 24, w: 470, h: 390, label: "Ubuntu 홈 서버 · 연구소 Compose와 공유 DB" },
@@ -210,14 +214,14 @@ const diagrams = {
         ["공개 접속", "Funnel은 프런트의 루프백 포트로 전달합니다. Nginx 뒤의 Spring Boot와 PostgreSQL은 내부 경로로 통신합니다."],
         ["실시간 처리", "서버가 회의실의 위치를 판정하고 브라우저는 예측한 위치를 보정합니다. 공유 맵 정의가 화면과 서버의 충돌 기준을 맞춥니다."],
       ],
-    }, sideProjectDelivery],
+    }],
   },
   "seulgae-odyssey": {
     theme: "cloud",
     intro: "Nginx가 SPA와 API의 공개 진입점을 맡으며, CI에서 검증된 릴리스가 Ubuntu 홈 서버에 배포됩니다.",
     supporting: [],
     figures: [{
-      id: "odyssey-service", title: "01 / 서비스 요청 흐름", height: 440,
+      id: "odyssey-service", title: "오디세이 서비스 요청 흐름", height: 440,
       summary: "브라우저 → Funnel HTTPS 8443 → 호스트 루프백 18084 → Nginx → Spring Boot. 업무 데이터와 JDBC 세션은 오디세이 DB에 저장합니다.",
       zones: [
         { x: 470, y: 24, w: 470, h: 390, label: "Ubuntu 홈 서버 · 오디세이 Compose와 공유 DB" },
@@ -244,7 +248,7 @@ const diagrams = {
         ["세션 유지", "앱이 사용하는 로그인 세션을 PostgreSQL에 저장합니다. 컨테이너 교체 뒤에도 기존 세션을 조회할 수 있습니다."],
         ["답변 가져오기", "사용자가 붙여넣은 JSON을 서버가 검증합니다. 미리보기 이후 저장을 확정하면 변경 사항을 한 트랜잭션으로 반영합니다."],
       ],
-    }, sideProjectDelivery],
+    }],
   },
 };
 

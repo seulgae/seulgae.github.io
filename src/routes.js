@@ -1,3 +1,5 @@
+export const sideProjectsSlug = "side-projects";
+
 /**
  * 경로 및 포스터 섹션 정의의 단일 출처.
  * 포트폴리오 셸(스크롤 스파이 섹션 + 출력용 이력서)과 블로그 셸이 공유합니다.
@@ -7,6 +9,7 @@ export const paths = {
   section: (id) => (id === "about" ? "/" : `/#${id}`),
   projectAnchor: (slug) => `/#project-${slug}`,
   projectDetail: (slug) => `/projects/${slug}`,
+  sideProjectDetail: (slug) => `/projects/${sideProjectsSlug}${slug ? `#${slug}` : ""}`,
   blog: "/blog",
   blogPost: (slug) => `/blog/${slug}`,
   resume: "/resume",
