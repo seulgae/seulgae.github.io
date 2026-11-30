@@ -20,6 +20,7 @@ const sideProjects = [
     lead: "브라우저 게임 화면과 실시간 멀티플레이 서버를 직접 만들고, 홈 서버에 컨테이너로 배포해 운영했습니다.",
     links: [
       { label: "GitHub", href: "https://github.com/seulgae/seulgae-tech-lab" },
+      { label: "서비스 바로가기", href: "https://seulgae-lab.tail2fcf41.ts.net/" },
     ],
     skills: [
       { label: "핵심 기술", value: "Java, Spring Boot, WebSocket, PostgreSQL, Flyway" },
