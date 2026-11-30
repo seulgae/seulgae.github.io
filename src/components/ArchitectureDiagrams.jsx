@@ -42,7 +42,7 @@ function Diagram({ figure, theme, expandable, showHelp }) {
         }}>
           <rect className="arch-node-bg" width={node.w} height={node.h} rx="10" />
           {node.logo ? <image href={`/tech-logos/${node.logo}.svg`} x="14" y="12" width={node.logo === "oracle" ? "68" : "29"} height="29" aria-hidden="true" /> : node.kind === "database" ? <g className="arch-glyph" aria-hidden="true"><path d="M15 19 V35 C15 42 43 42 43 35 V19" /><ellipse cx="29" cy="19" rx="14" ry="5" /><path d="M15 27 C15 34 43 34 43 27" /></g> : <g className="arch-glyph" aria-hidden="true"><rect x="15" y="14" width="29" height="23" rx="4" /><path d="M20 22 H38 M20 29 H33" /></g>}
-          {node.owned && <text className="arch-ownership" x={node.w - 12} y="29" textAnchor="end">담당 개선</text>}
+          {node.owned && <text className="arch-ownership" x={node.w - 12} y="29" textAnchor="end">{figure.ownershipLabel ?? "담당 개선"}</text>}
           <text className="arch-node-title" x="14" y="59">{node.title}</text>
           {node.lines.map((line, index) => <text className="arch-node-line" key={line} x="14" y={80 + index * 17}>{line}</text>)}
         </g>)}

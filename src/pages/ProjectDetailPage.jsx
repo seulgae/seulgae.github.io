@@ -1,11 +1,13 @@
 import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import { findProjectBySlug } from "../data/projects";
+import { findSideProjectBySlug } from "../data/sideProjects";
 import { projectStories } from "../data/projectStories";
 import { ProjectWorkScope } from "../components/posters/ProjectsPoster";
 import InlineProjectArchitecture from "../components/InlineProjectArchitecture";
 import JeonseProjectDetail from "../components/JeonseProjectDetail";
 import AbacusProjectDetail from "../components/AbacusProjectDetail";
+import SideProjectDetail from "../components/SideProjectDetail";
 import ProjectDetailLayout from "../components/ProjectDetailLayout";
 import NotFoundPage from "./NotFoundPage";
 import { paths } from "../routes";
@@ -15,11 +17,15 @@ import "../styles/projectReading.css";
 function ProjectDetailPage() {
   const { slug } = useParams();
   const project = findProjectBySlug(slug);
+  const sideProject = findSideProjectBySlug(slug);
   const story = projectStories[slug];
+  const title = (project || sideProject)?.title;
 
   useEffect(() => {
-    if (project) document.title = `${project.title} | 길태형 포트폴리오`;
-  }, [project?.title]);
+    if (title) document.title = `${title} | 길태형 포트폴리오`;
+  }, [title]);
+
+  if (sideProject) return <ProjectDetailLayout key={slug} slug={slug}><SideProjectDetail project={sideProject} /></ProjectDetailLayout>;
 
   if (!project || !story) {
     return <NotFoundPage message="요청한 프로젝트를 찾을 수 없습니다." />;

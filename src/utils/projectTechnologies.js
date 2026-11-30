@@ -56,12 +56,12 @@ export function groupProjectTechnologies(skills) {
       let id = DEFAULT_TECHNOLOGY_CATEGORY;
       if (/AI/.test(group.label)) id = "ai";
       else if (/Kafka/i.test(token)) id = "messaging";
-      else if (/^(Oracle|MySQL|CUBRID|Redis)\b/i.test(token)) id = "database";
-      else if (/^(React|JSP|JSTL|JavaScript|jQuery|HTML|CSS)\b/i.test(token)) id = "frontend";
-      else if (/^(Linux|Apache Tomcat|Tomcat|JBoss)\b/i.test(token)) id = "runtime";
+      else if (/^(Oracle|MySQL|CUBRID|Redis|PostgreSQL|Flyway)\b/i.test(token)) id = "database";
+      else if (/^(React|JSP|JSTL|JavaScript|jQuery|HTML|CSS|TypeScript|Phaser|Vite|Material UI)\b/i.test(token)) id = "frontend";
+      else if (/^(Linux|Apache Tomcat|Tomcat|JBoss|Docker|nginx|Tailscale)\b/i.test(token)) id = "runtime";
       else if (/^(CodeRay|SonarQube)\b/i.test(token)) id = "quality";
       else if (/WhaTap|모니터링/i.test(token + group.label)) id = "monitoring";
-      else if (/^(Java|Spring|eGovFrame|MyBatis|JPA|Jasypt)\b/i.test(token)) id = "backend";
+      else if (/^(Java|Spring|eGovFrame|MyBatis|JPA|Jasypt|WebSocket)\b/i.test(token) || /^카카오/.test(token)) id = "backend";
       groups.get(id).items.push(token);
     });
   });

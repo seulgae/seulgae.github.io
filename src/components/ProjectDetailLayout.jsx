@@ -1,15 +1,18 @@
 import { cloneElement, useEffect, useRef, useState } from "react";
 import "../styles/projectDetailNav.css";
 import ProjectDetailActions from "./ProjectDetailActions";
+import { findSideProjectBySlug } from "../data/sideProjects";
 
 const overview = { id: "overview", label: "프로젝트 소개" };
 const features = { id: "features", label: "주요 기능" };
 const results = { id: "results", label: "결과 및 성과" };
 const jeonseSections = [overview, features, { id: "architecture", label: "시스템 아키텍처" }, { id: "cases", label: "문제 해결 사례" }, results];
 const abacusSections = [overview, features, { id: "architecture", label: "아키텍처·개선 사례" }, results];
+// 사이드 프로젝트 상세도 전세 사기 상세와 같은 다섯 구역을 씁니다.
+const caseSections = (slug) => slug === "jeonse-support-system" || findSideProjectBySlug(slug);
 
 export default function ProjectDetailLayout({ slug, children }) {
-  const sections = slug === "jeonse-support-system" ? jeonseSections : abacusSections;
+  const sections = caseSections(slug) ? jeonseSections : abacusSections;
   const [active, setActive] = useState(sections[0].id);
   const lockUntil = useRef(0);
   const [isCompact, setIsCompact] = useState(() => window.matchMedia?.("(max-width: 1024px)").matches ?? false);
