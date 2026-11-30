@@ -367,6 +367,8 @@ test("/blog 접속 시 포트폴리오 레이아웃 없이 독립된 티스토�
       within(categoryNav).getByRole("link", { name: new RegExp(`^${group.groupLabel}`) }),
     ).toBeInTheDocument();
   });
+  expect(within(categoryNav).getByRole("link", { name: /슬개 오디세이/ })).toHaveAttribute("href", "/blog?category=seulgae-odyssey");
+  expect(within(categoryNav).getByRole("link", { name: /슬개 기술 연구소/ })).toHaveAttribute("href", "/blog?category=seulgae-tech-lab");
 
   expect(
     screen.queryByRole("navigation", { name: "주요 메뉴" }),
