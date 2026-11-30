@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import sideProjects from "../../data/sideProjects";
+import sideProjects, { sideProjectInfrastructure } from "../../data/sideProjects";
 import { paths } from "../../routes";
 import PosterHeading from "./PosterHeading";
 
@@ -42,7 +42,7 @@ function SideProjectCard({ project }) {
         ))}
       </div>
       <div className="side-project-actions">
-        <Link className="project-detail-link" to={paths.projectDetail(project.slug)}>
+        <Link className="project-detail-link" to={paths.sideProjectDetail(project.slug)}>
           상세 보기 <span aria-hidden="true">→</span>
         </Link>
         {project.links.map((link) => (
@@ -56,9 +56,9 @@ function SideProjectCard({ project }) {
 }
 
 /**
- * 메인 포트폴리오에서 사이드 프로젝트 카드를 한 열로 배치합니다.
+ * 공통 운영 기반과 각 사이드 프로젝트 카드를 경력 프로젝트와 같은 그룹으로 표시합니다.
  * @author seulgae
- * @version 1.0, 사이드 프로젝트 카드 세로 배치
+ * @version 1.0, 공통 운영 정보와 개별 서비스 카드 묶기
  * @see "../../data/sideProjects.js"
  * @returns {import("react").ReactElement} 사이드 프로젝트 섹션
  */
@@ -69,10 +69,31 @@ function SideProjectsPoster() {
         index="02"
         titleId="side-projects-poster-title"
         title="Side Projects"
-        helpText="홈 서버에 배포해 운영 중인 개인 프로젝트입니다. 상세 보기에서 시스템 아키텍처를 확인할 수 있습니다."
+        helpText="같은 홈 서버에서 운영하는 개인 프로젝트입니다. 통합 상세에서 공통 배포 흐름과 서비스별 구현을 확인할 수 있습니다."
       />
-      <div className="side-project-grid">
-        {sideProjects.map((project) => <SideProjectCard key={project.slug} project={project} />)}
+      <div className="career-company-group">
+        <aside className="career-company-meta">
+          <h3 className="career-company-name">{sideProjectInfrastructure.title}</h3>
+          <p className="project-desc">{sideProjectInfrastructure.overview}</p>
+          <div className="career-track-summary">
+            <ul className="career-track-nav" aria-label="사이드 프로젝트 카드">
+              {sideProjects.map((project, index) => (
+                <li key={project.slug}>
+                  <Link className="career-track-jump" to={paths.projectAnchor(project.slug)}>
+                    <span className="track-num" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                    <span className="track-jump-text">{project.shortTitle}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <Link className="project-detail-link" to={paths.sideProjectDetail()}>
+            통합 상세 보기 <span aria-hidden="true">→</span>
+          </Link>
+        </aside>
+        <div className="career-tracks-column">
+          {sideProjects.map((project) => <SideProjectCard key={project.slug} project={project} />)}
+        </div>
       </div>
     </section>
   );

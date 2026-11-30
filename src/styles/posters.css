@@ -1254,12 +1254,6 @@
 
 }
 
-.side-project-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: clamp(1rem, 2vw, 1.5rem);
-  min-width: 0;
-}
 .side-project-skills { margin: 0; padding: 0; list-style: none; }
 .side-project-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
 .side-project-link {

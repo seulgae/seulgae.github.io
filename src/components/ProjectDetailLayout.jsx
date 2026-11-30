@@ -1,25 +1,30 @@
 import { cloneElement, useEffect, useRef, useState } from "react";
+import { useLocation } from "react-router-dom";
 import "../styles/projectDetailNav.css";
 import ProjectDetailActions from "./ProjectDetailActions";
-import { findSideProjectBySlug } from "../data/sideProjects";
+import sideProjects from "../data/sideProjects";
+import { sideProjectsSlug } from "../routes";
+import { getHashTarget } from "../utils/text";
 
 const overview = { id: "overview", label: "프로젝트 소개" };
 const features = { id: "features", label: "주요 기능" };
 const results = { id: "results", label: "결과 및 성과" };
 const jeonseSections = [overview, features, { id: "architecture", label: "시스템 아키텍처" }, { id: "cases", label: "문제 해결 사례" }, results];
 const abacusSections = [overview, features, { id: "architecture", label: "아키텍처·개선 사례" }, results];
-// 사이드 프로젝트 상세는 성과 없이 소개 · 구현 기능 · 시스템 아키텍처 세 구역을 씁니다.
-const sideSections = [overview, { id: "features", label: "구현 기능" }, { id: "architecture", label: "시스템 아키텍처" }];
+const sideSections = [
+  { id: "architecture", label: "공통 인프라 · 배포" },
+  ...sideProjects.map(({ slug, shortTitle }) => ({ id: slug, label: shortTitle })),
+];
 const sectionsFor = (slug) => {
   if (slug === "jeonse-support-system") return jeonseSections;
-  if (findSideProjectBySlug(slug)) return sideSections;
+  if (slug === sideProjectsSlug) return sideSections;
   return abacusSections;
 };
 
 /**
  * 프로젝트 종류별 목차를 만들고 스크롤 위치에 맞춰 활성 항목과 뒤로가기 위치를 조정합니다.
  * @author seulgae
- * @version 1.0, 화면 역할과 사용 방법 문서화
+ * @version 1.0, 사이드 프로젝트 통합 목차 및 직접 진입 위치 연결
  * @see "./ProjectDetailActions.jsx"
  * @param {object} props 컴포넌트 속성
  * @param {string} props.slug 프로젝트 주소 식별자
@@ -28,9 +33,20 @@ const sectionsFor = (slug) => {
  */
 export default function ProjectDetailLayout({ slug, children }) {
   const sections = sectionsFor(slug);
+  const { hash } = useLocation();
   const [active, setActive] = useState(sections[0].id);
   const lockUntil = useRef(0);
   const [isCompact, setIsCompact] = useState(() => window.matchMedia?.("(max-width: 1024px)").matches ?? false);
+
+  useEffect(() => {
+    if (slug !== sideProjectsSlug) return;
+    const id = getHashTarget(hash);
+    const target = sections.some((section) => section.id === id) && document.getElementById(id);
+    if (!target) return;
+    lockUntil.current = Date.now() + 700;
+    setActive(id);
+    target.scrollIntoView?.({ block: "start" });
+  }, [hash, sections, slug]);
 
   useEffect(() => {
     const query = window.matchMedia?.("(max-width: 1024px)");

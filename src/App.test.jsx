@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, expect, test, vi } from "vitest";
 import App from "./App";
 import projects from "./data/projects";
-import sideProjects from "./data/sideProjects";
+import sideProjects, { sideProjectInfrastructure } from "./data/sideProjects";
 import awards from "./data/awards";
 import education from "./data/education";
 import licenses, { getVisibleLicenses } from "./data/licenses";
@@ -606,6 +606,7 @@ test("사이드 프로젝트 버튼이 카드와 탐색 메뉴를 펼치고 다�
   expect(screen.getByRole("link", { name: "Side Projects" })).toBeInTheDocument();
   expect(screen.getByRole("link", { name: "사이드" })).toBeInTheDocument();
   const poster = screen.getByRole("region", { name: "Side Projects" });
+  expect(within(poster).getByRole("link", { name: /통합 상세 보기/ })).toHaveAttribute("href", paths.sideProjectDetail());
   sideProjects.forEach((project) => {
     const card = poster.querySelector(`#project-${project.slug}`);
     expect(within(card).getByRole("heading", { name: project.shortTitle })).toBeInTheDocument();
@@ -617,7 +618,7 @@ test("사이드 프로젝트 버튼이 카드와 탐색 메뉴를 펼치고 다�
       expect(within(card).getByText(group.category)).toBeInTheDocument();
       expect(within(card).getByText(group.result)).toBeInTheDocument();
     });
-    expect(within(card).getByRole("link", { name: /상세 보기/ })).toHaveAttribute("href", paths.projectDetail(project.slug));
+    expect(within(card).getByRole("link", { name: /상세 보기/ })).toHaveAttribute("href", paths.sideProjectDetail(project.slug));
   });
   await userEvent.click(toggle);
   expect(toggle).toHaveAttribute("aria-expanded", "false");
@@ -632,31 +633,29 @@ test("사이드 프로젝트 카드 주소로 홈을 열면 해당 섹션이 펼
   expect(screen.getByRole("link", { name: "Side Projects" })).toHaveAttribute("aria-current", "location");
 });
 
-test.each(["seulgae-tech-lab", "seulgae-odyssey"])("%s 상세 주소를 직접 열고 사이드 프로젝트 목록으로 돌아갈 수 있다", async (slug) => {
+test.each(["seulgae-tech-lab", "seulgae-odyssey"])("%s 기존 상세 주소는 통합 상세의 해당 서비스로 이동한다", async (slug) => {
   await renderAt(paths.projectDetail(slug));
-  const project = sideProjects.find((item) => item.slug === slug);
-  expect(await screen.findByRole("heading", { level: 1, name: project.title })).toBeInTheDocument();
-  ["프로젝트 소개", "구현 기능", "시스템 아키텍처"].forEach((name) => {
-    expect(screen.getByRole("heading", { level: 2, name })).toBeInTheDocument();
+  const activeProject = sideProjects.find((project) => project.slug === slug);
+  expect(await screen.findByRole("heading", { level: 1, name: sideProjectInfrastructure.title })).toBeInTheDocument();
+  expect(window.location.pathname + window.location.hash).toBe(paths.sideProjectDetail(slug));
+  const toc = screen.getByRole("navigation", { name: "프로젝트 상세 목차" });
+  expect(within(toc).getByRole("link", { name: activeProject.shortTitle })).toHaveAttribute("aria-current", "location");
+
+  const infrastructure = screen.getByRole("table", { name: "서비스별 운영 구성 비교" });
+  expect(screen.getByRole("heading", { name: "공통 배포 흐름" })).toBeInTheDocument();
+  sideProjects.forEach((project) => {
+    expect(within(infrastructure).getByRole("columnheader", { name: project.shortTitle })).toBeInTheDocument();
+    const service = screen.getByRole("region", { name: project.shortTitle });
+    expect(within(service).getByRole("heading", { level: 3, name: "구현 기능" })).toBeInTheDocument();
+    expect(within(service).getAllByRole("button", { name: "Tailscale Funnel 역할 보기" })).toHaveLength(2);
+    project.implementations.forEach((group) => {
+      expect(within(service).getByRole("heading", { level: 4, name: group.category })).toBeInTheDocument();
+      expect(within(service).getByText(group.detail)).toBeInTheDocument();
+      expect(within(service).getByText(group.result, { exact: false })).toBeInTheDocument();
+    });
   });
-  ["주요 문제 해결 사례", "결과 및 성과"].forEach((name) => {
-    expect(screen.queryByRole("heading", { level: 2, name })).not.toBeInTheDocument();
-  });
-  expect(screen.queryByRole("rowheader", { name: "주요 성과" })).not.toBeInTheDocument();
-  const infrastructure = screen.getByRole("table", { name: "공통 인프라와 서비스별 차이" });
-  expect(within(infrastructure).getByRole("columnheader", { name: "슬개기술연구소" })).toBeInTheDocument();
-  expect(within(infrastructure).getByRole("columnheader", { name: "슬개오디세이" })).toBeInTheDocument();
-  project.implementations.forEach((group) => {
-    expect(screen.getByRole("heading", { level: 3, name: group.category })).toBeInTheDocument();
-    expect(screen.getByText(group.detail)).toBeInTheDocument();
-    expect(screen.getByText(group.result, { exact: false })).toBeInTheDocument();
-  });
-  const architecture = await screen.findByRole("region", { name: /전체 시스템 구성 시스템 아키텍처/ });
-  expect(within(architecture).getAllByRole("heading", { level: 4 })).toHaveLength(2);
-  expect(within(architecture).getByRole("heading", { name: "02 / 공통 배포 흐름" })).toBeInTheDocument();
-  expect(within(architecture).getAllByRole("button", { name: "Tailscale Funnel 역할 보기" })).toHaveLength(2);
   await userEvent.click(screen.getByRole("link", { name: /프로젝트 목록/ }));
-  expect(window.location.hash).toBe(`#project-${slug}`);
+  expect(window.location.hash).toBe("#side-projects");
   expect(screen.getByRole("button", { name: "사이드 프로젝트" })).toHaveAttribute("aria-expanded", "true");
   expect(screen.getByRole("link", { name: "Side Projects" })).toHaveAttribute("aria-current", "location");
 });

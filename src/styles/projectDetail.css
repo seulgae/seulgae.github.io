@@ -106,7 +106,8 @@
 .project-case-note { font-size: .86rem; }
 .project-case-service-areas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .project-case-service-areas > div { border-left: 2px solid var(--accent-rule); padding-left: 16px; }
-.project-case-service-areas h3 { margin: 0 0 8px; font-size: 1rem; }
+.project-case-service-areas h3,
+.side-project-detail .project-case-service-areas h4 { margin: 0 0 8px; font-size: 1rem; }
 .project-case-service-areas p { margin: 0; color: var(--muted); font-size: .93rem; line-height: 1.8; }
 .project-case-service-areas p + p { margin-top: 10px; }
 .project-case-section > p:not(.project-case-kicker) { max-width: 76ch; }

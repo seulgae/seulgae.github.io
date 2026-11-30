@@ -7,12 +7,10 @@
 //   - seulgae-tech-lab: README.md, docs/multiplayer.md, docs/rooms.md, docs/kakao-login.md, docs/sound.md, docs/network-latency.md
 //   - seulgae-odyssey: README.md, docs/production-rebuild.md, docs/worklog/*
 
-const sharedInfrastructureStack = {
-  label: "공통 인프라 · 배포",
-  value: "Ubuntu, Tailscale Funnel, Nginx, Docker Compose, PostgreSQL, Flyway, GitHub Actions, GHCR",
-};
-
 export const sideProjectInfrastructure = {
+  title: "홈 서버 기반 서비스 운영",
+  stack: "Ubuntu · Tailscale Funnel · Nginx · Docker Compose · PostgreSQL · Flyway · GitHub Actions · GHCR",
+  figureIds: ["side-project-delivery"],
   overview: "두 서비스는 같은 Ubuntu 홈 서버, Tailscale Funnel, PostgreSQL 인스턴스를 공유합니다. 별도의 Docker Compose 프로젝트에서 실행되며, 내부 네트워크 lab-infra를 통해 각 서비스의 DB에 연결합니다.",
   comparison: [
     { label: "공개 접속", lab: "Funnel HTTPS 443 → 호스트 18082", odyssey: "Funnel HTTPS 8443 → 호스트 18084" },
@@ -25,14 +23,11 @@ export const sideProjectInfrastructure = {
 const sideProjects = [
   {
     slug: "seulgae-tech-lab",
-    title: "슬개기술연구소 — 브라우저 2D 픽셀 연구소",
-    shortTitle: "슬개기술연구소",
+    shortTitle: "슬개 기술 연구소",
     description:
       "연구 아이디어를 기록하고 회의실에서 실시간으로 만나는 2D 픽셀 웹 게임.",
     period: "2026.11.15 ~",
     role: "개인 프로젝트 · 풀스택 개발·운영",
-    eyebrow: "SIDE PROJECT · 실시간 웹 게임",
-    lead: "브라우저 게임 화면과 실시간 멀티플레이 서버를 직접 만들고, 홈 서버에 컨테이너로 배포해 운영했습니다.",
     links: [
       { label: "GitHub", href: "https://github.com/seulgae/seulgae-tech-lab" },
       { label: "서비스 바로가기", href: "https://seulgae-lab.tail2fcf41.ts.net/" },
@@ -40,7 +35,6 @@ const sideProjects = [
     skills: [
       { label: "핵심 기술", value: "React, Phaser, Spring Boot, WebSocket, PostgreSQL" },
       { label: "화면", value: "React, Phaser, TypeScript, Vite" },
-      sharedInfrastructureStack,
       { label: "인증", value: "카카오 로그인(OAuth)" },
     ],
     mainTasks: [
@@ -84,18 +78,15 @@ const sideProjects = [
         result: "DB 변경 권한을 앱 계정에서 분리하고 이미지 복구에 스키마 호환성 적용",
       },
     ],
-    architectureFigures: ["lab-overview", "side-project-delivery"],
+    architectureFigures: ["lab-overview"],
   },
   {
     slug: "seulgae-odyssey",
-    title: "슬개오디세이 — 개발자 성장·취업 기록 서비스",
-    shortTitle: "슬개오디세이",
+    shortTitle: "슬개 오디세이",
     description:
       "개발자의 학습과 채용 공고, 지원 이력을 한곳에서 관리하는 웹 서비스.",
     period: "2026.11.26 ~",
     role: "개인 프로젝트 · 풀스택 개발·운영",
-    eyebrow: "SIDE PROJECT · 웹 서비스",
-    lead: "일상의 학습과 지원 과정을 기록하는 서비스를 만들고, 검증을 거친 이미지가 운영 서버에 올라가는 배포 흐름을 구성했습니다.",
     links: [
       { label: "GitHub", href: "https://github.com/seulgae/seulgae-odyssey" },
       { label: "서비스 바로가기", href: "https://seulgae-lab.tail2fcf41.ts.net:8443/" },
@@ -104,7 +95,6 @@ const sideProjects = [
       { label: "핵심 기술", value: "React, Spring Boot, Spring Security, PostgreSQL, Flyway, Apache Kafka" },
       { label: "화면", value: "React, Material UI, React Router, Vite" },
       { label: "알림 · 메시징", value: "Spring for Apache Kafka, Transactional Outbox, Firebase Cloud Messaging, Service Worker" },
-      sharedInfrastructureStack,
       { label: "인증", value: "카카오 로그인(OAuth)" },
     ],
     mainTasks: [
@@ -149,7 +139,7 @@ const sideProjects = [
         result: "검증한 이미지로 배포하고 확인된 스키마 조건에서만 자동 복구",
       },
     ],
-    architectureFigures: ["odyssey-service", "side-project-delivery"],
+    architectureFigures: ["odyssey-service"],
   },
 ];
 
