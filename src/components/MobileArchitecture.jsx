@@ -25,7 +25,7 @@ export default function MobileArchitecture({ figure, selectedId, connected, onSe
           {group.nodes.map((node) => (
             <div key={node.id} className={`arch-mobile-component${selectedId && !connected.has(node.id) ? " arch-mobile-muted" : ""}`}>
               <button type="button" className="arch-mobile-node" aria-label={`${node.title} 역할 보기`} aria-expanded={node.id === selectedId} aria-controls={node.id === selectedId ? `${uid}-mobile-${node.id}` : undefined} onClick={() => onSelect(node.id)}>
-                <span className="arch-mobile-node-heading">{node.logo && <img src={`/tech-logos/${node.logo}.svg`} alt="" width="22" height="22" loading="lazy" />}<strong>{node.title}</strong>{node.owned && <small>담당 개선</small>}</span>
+                <span className="arch-mobile-node-heading">{node.logo && <img src={`/tech-logos/${node.logo}.svg`} alt="" width="22" height="22" loading="lazy" />}<strong>{node.title}</strong>{node.owned && <small>{figure.ownershipLabel ?? "담당 개선"}</small>}</span>
                 <span className="arch-mobile-node-lines">{node.lines.join(" · ")}</span>
               </button>
               {node.id === selectedId && <p id={`${uid}-mobile-${node.id}`} className="arch-mobile-detail">{node.detail}</p>}

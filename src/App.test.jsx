@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, expect, test, vi } from "vitest";
 import App from "./App";
 import projects from "./data/projects";
+import sideProjects from "./data/sideProjects";
 import awards from "./data/awards";
 import education from "./data/education";
 import licenses, { getVisibleLicenses } from "./data/licenses";
@@ -64,7 +65,7 @@ test("About에 기술 인벤토리를 표시하고 별도 Skills 메뉴와 카�
   expect(within(inventory).queryByRole("table")).not.toBeInTheDocument();
   expect(screen.queryByRole("heading", { name: "Core Skills & Competency" })).not.toBeInTheDocument();
   expect(screen.queryByRole("link", { name: "Skills", exact: true })).not.toBeInTheDocument();
-  expect(document.querySelectorAll(".portfolio-posters > section")).toHaveLength(3);
+  expect(document.querySelectorAll(".portfolio-posters > section")).toHaveLength(4);
 });
 
 test("출력용 이력서는 소개 표지와 경력 상세를 분리하고 자격 날짜의 의미를 표시한다", async () => {
@@ -111,12 +112,12 @@ test("출력용 이력서는 소개 표지와 경력 상세를 분리하고 자�
   expect(sqldRow).not.toHaveTextContent("합격자 발표일");
 });
 
-test("메인(/) 상단 헤더는 About·Projects·Credentials와 Resume 버튼을 표시한다", async () => {
+test("메인(/) 상단 헤더는 About·Projects·Side Projects·Credentials와 Resume 버튼을 표시한다", async () => {
   await renderAt(paths.home);
 
   const nav = screen.getByRole("navigation", { name: "주요 메뉴" });
 
-  ["About", "Projects", "Credentials"].forEach((label) => {
+  ["About", "Projects", "Side Projects", "Credentials"].forEach((label) => {
     expect(within(nav).getByRole("link", { name: label })).toBeInTheDocument();
   });
   expect(within(nav).getByRole("link", { name: /Resume/ })).toBeInTheDocument();
@@ -129,6 +130,7 @@ test("메인(/)에서 스크롤하면 상단바 메뉴의 활성 커서가 해�
   const nav = screen.getByRole("navigation", { name: "주요 메뉴" });
   const aboutLink = within(nav).getByRole("link", { name: "About" });
   const projectsLink = within(nav).getByRole("link", { name: "Projects" });
+  const sideProjectsLink = within(nav).getByRole("link", { name: "Side Projects" });
   const credentialsLink = within(nav).getByRole("link", { name: "Credentials" });
 
   // 초기 최상단에서는 About이 활성화된다
@@ -137,10 +139,11 @@ test("메인(/)에서 스크롤하면 상단바 메뉴의 활성 커서가 해�
   const sectionOffsets = {
     about: -500,
     projects: 80,
+    "side-projects": 900,
     credentials: 1400,
   };
 
-  ["about", "projects", "credentials"].forEach((id) => {
+  ["about", "projects", "side-projects", "credentials"].forEach((id) => {
     const el = document.getElementById(id);
     el.getBoundingClientRect = () => ({
       top: sectionOffsets[id],
@@ -160,8 +163,17 @@ test("메인(/)에서 스크롤하면 상단바 메뉴의 활성 커서가 해�
   expect(projectsLink).toHaveAttribute("aria-current", "location");
   expect(aboutLink).not.toHaveAttribute("aria-current");
 
-  // Credentials 포스터 구간으로 스크롤
+  // Side Projects 포스터 구간으로 스크롤
   sectionOffsets.projects = -600;
+  sectionOffsets["side-projects"] = 40;
+  act(() => {
+    window.scrollY = 1300;
+    fireEvent.scroll(window);
+  });
+  expect(sideProjectsLink).toHaveAttribute("aria-current", "location");
+
+  // Credentials 포스터 구간으로 스크롤
+  sectionOffsets["side-projects"] = -600;
   sectionOffsets.credentials = 40;
   act(() => {
     window.scrollY = 1900;
@@ -579,4 +591,25 @@ test("블로그 상세의 A4 PDF 저장 버튼은 현재 글에서 인쇄 창을
   } finally {
     print.mockRestore();
   }
+});
+
+test("Side Projects 포스터는 두 사이드 프로젝트 카드를 보여주고 상세 페이지로 이어진다", async () => {
+  await renderAt(paths.home);
+  const poster = screen.getByRole("region", { name: "Side Projects" });
+  sideProjects.forEach((project) => {
+    const card = poster.querySelector(`#project-${project.slug}`);
+    expect(within(card).getByRole("heading", { name: project.shortTitle })).toBeInTheDocument();
+    expect(within(card).getByRole("link", { name: /상세 보기/ })).toHaveAttribute("href", paths.projectDetail(project.slug));
+  });
+});
+
+test.each(["seulgae-tech-lab", "seulgae-odyssey"])("%s 상세 페이지는 경력 상세와 같은 다섯 구역과 아키텍처를 표시한다", async (slug) => {
+  await renderAt(paths.projectDetail(slug));
+  const project = sideProjects.find((item) => item.slug === slug);
+  expect(await screen.findByRole("heading", { level: 1, name: project.title })).toBeInTheDocument();
+  ["프로젝트 소개", "주요 기능", "시스템 아키텍처", "주요 문제 해결 사례", "결과 및 성과"].forEach((name) => {
+    expect(screen.getByRole("heading", { level: 2, name })).toBeInTheDocument();
+  });
+  expect(await screen.findByRole("region", { name: /전체 시스템 구성 시스템 아키텍처/ })).toBeInTheDocument();
+  project.achievements.forEach((item) => expect(screen.getAllByText(item.result).length).toBeGreaterThan(0));
 });

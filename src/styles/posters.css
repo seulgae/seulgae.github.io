@@ -1381,3 +1381,33 @@
     padding: 14px 12px 18px;
   }
 }
+
+/* Side Projects 포스터 — Project Experience 카드와 같은 카드를 두 열로 배치 */
+.side-project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.5rem);
+  min-width: 0;
+}
+.side-project-card { height: 100%; }
+.side-project-card .project-summary-results { flex: 1; align-content: start; }
+.side-project-skills { margin: 0; padding: 0; list-style: none; }
+.side-project-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.side-project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 14px;
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-pill);
+  color: var(--accent-ink);
+  font-size: .86rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.side-project-link:hover { background: var(--accent-soft); }
+.side-project-detail-links { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.side-project-detail-links a { display: inline-flex; align-items: center; gap: 4px; color: var(--accent-ink); font-weight: 700; }
+@media (max-width: 900px) {
+  .side-project-grid { grid-template-columns: minmax(0, 1fr); }
+}
