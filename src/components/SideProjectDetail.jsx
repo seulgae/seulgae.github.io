@@ -7,8 +7,14 @@ import ProjectDetailActions from "./ProjectDetailActions";
 import { paths } from "../routes";
 
 /**
- * 사이드 프로젝트 상세. 경력 상세와 같은 머리말·요약 표·구역 형식을 쓰되,
- * 성과 대신 소개 · 구현 기능(분야별) · 시스템 아키텍처 세 구역으로 구성합니다.
+ * 사이드 프로젝트의 소개, 구현 기능, 시스템 아키텍처를 표시합니다.
+ * @author seulgae
+ * @version 1.0, 구현 방식과 결과를 표시하고 운영 아키텍처 설명 보강
+ * @see "../data/sideProjects.js"
+ * @param {object} props 상세 화면 속성
+ * @param {object} props.project 표시할 사이드 프로젝트
+ * @param {boolean} [props.showMobileBack=false] 모바일 하단 탐색 버튼 표시 여부
+ * @returns {import("react").ReactElement} 사이드 프로젝트 상세 화면
  */
 export default function SideProjectDetail({ project, showMobileBack = false }) {
   return (
@@ -43,11 +49,11 @@ export default function SideProjectDetail({ project, showMobileBack = false }) {
           {project.implementations.map((group) => (
             <div key={group.category}>
               <h3>{group.category}</h3>
-              <ul className="side-project-feature-list">{group.items.map((item) => <li key={item}>{item}</li>)}</ul>
+              <p>{group.detail}</p>
+              <p><strong>구현 결과</strong> · {group.result}</p>
             </div>
           ))}
         </div>
-        {project.sharedNote && <p className="project-case-note">{project.sharedNote}</p>}
       </section>
 
       <section className="project-case-section" id="architecture" aria-labelledby="architecture-title">

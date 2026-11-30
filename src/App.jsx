@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from "react";
+import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import {
   BrowserRouter as Router,
   Navigate,
@@ -27,6 +27,13 @@ const BlogPostPage = lazy(() => import("./pages/BlogPostPage"));
 const ResumePage = lazy(() => import("./pages/ResumePage"));
 const ProjectDetailPage = lazy(() => import("./pages/ProjectDetailPage"));
 
+/**
+ * 포트폴리오와 기술 블로그의 화면 경로를 연결합니다.
+ * @author seulgae
+ * @version 1.0, 포트폴리오 사이드 프로젝트 전환 상태 연결
+ * @see "./routes.js"
+ * @returns {import("react").ReactElement} 사이트의 최상위 화면
+ */
 function App() {
   return (
     <ThemeProvider>
@@ -108,29 +115,39 @@ function ScrollAndTitleManager() {
   return null;
 }
 
-const SECTION_IDS = portfolioSections.map((section) => section.id);
-
+/**
+ * 포트폴리오 공통 화면과 탭 탐색을 구성하고 사이드 프로젝트의 표시 상태를 관리합니다.
+ * @author seulgae
+ * @version 1.0, 방문 중에만 유지되는 사이드 프로젝트 표시 상태 추가
+ * @see "./pages/HomePage.jsx"
+ * @returns {import("react").ReactElement} 포트폴리오 공통 레이아웃
+ */
 function PortfolioLayout() {
   const location = useLocation();
   const [theme, toggleTheme] = useTheme();
+  const [showSideProjects, setShowSideProjects] = useState(false);
+  const sections = useMemo(() => portfolioSections.filter(
+    (section) => showSideProjects || section.id !== "side-projects",
+  ), [showSideProjects]);
+  const sectionIds = useMemo(() => sections.map((section) => section.id), [sections]);
   const [activeSection, navigateToSection] = useScrollSpy(
-    SECTION_IDS,
+    sectionIds,
     location.pathname === paths.home,
   );
 
   return (
     <div className={`app-shell portfolio-shell${location.pathname !== paths.resume ? ` portfolio-${theme}` : ""}`}>
-      <Header activeSection={activeSection} navigateToSection={navigateToSection} theme={theme} toggleTheme={toggleTheme} />
+      <Header sections={sections} activeSection={activeSection} navigateToSection={navigateToSection} theme={theme} toggleTheme={toggleTheme} />
 
       {/* pathname이 바뀔 때만 진입 애니메이션 재생 (해시 스크롤 시에는 끊김 없이 유지) */}
       <main className="app-main page-enter" key={location.pathname}>
-        <Outlet />
+        <Outlet context={{ showSideProjects, setShowSideProjects }} />
       </main>
 
       <Footer />
 
       {/* 모바일(768px 이하) 전용 포트폴리오 하단 탭바 */}
-      <BottomNav activeSection={activeSection} navigateToSection={navigateToSection} />
+      <BottomNav sections={sections} activeSection={activeSection} navigateToSection={navigateToSection} />
     </div>
   );
 }

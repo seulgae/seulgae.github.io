@@ -1,17 +1,25 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { paths, portfolioSections } from "../routes";
+import { paths } from "../routes";
 import BrandSignature from "./BrandSignature";
 import ThemeToggle from "./ThemeToggle";
 import "../styles/header.css";
 
 
 /**
- * 포트폴리오 상단 고정 헤더.
- * 메인(/) 스크롤 위치에 따라 활성 커서(슬라이딩 인디케이터)가 각 포스터 메뉴로 이동합니다.
- * 출력용 이력서(/resume)는 우측 별도 액션 버튼으로 구분해 배치합니다.
+ * 포트폴리오 상단에서 현재 표시 중인 섹션과 이력서 탐색을 제공합니다.
+ * @author seulgae
+ * @version 1.0, 사이드 프로젝트 표시 상태에 따른 메뉴 갱신
+ * @see "../App.jsx"
+ * @param {object} props 상단 탐색 메뉴 속성
+ * @param {object[]} props.sections 현재 탐색에 표시할 포스터 섹션
+ * @param {string} props.activeSection 현재 활성화된 섹션 ID
+ * @param {(sectionId: string) => void} props.navigateToSection 섹션 이동 콜백
+ * @param {string} props.theme 현재 테마
+ * @param {() => void} props.toggleTheme 테마 전환 콜백
+ * @returns {import("react").ReactElement} 포트폴리오 상단 헤더
  */
-function Header({ activeSection, navigateToSection, theme, toggleTheme }) {
+function Header({ sections, activeSection, navigateToSection, theme, toggleTheme }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
   const isHome = location.pathname === paths.home;
@@ -60,7 +68,7 @@ function Header({ activeSection, navigateToSection, theme, toggleTheme }) {
     updateCursor();
     window.addEventListener("resize", updateCursor);
     return () => window.removeEventListener("resize", updateCursor);
-  }, [activeSection, isHome]);
+  }, [activeSection, isHome, sections]);
 
   const cursorStyle = useMemo(() => {
     if (!cursorMetrics) {
@@ -106,7 +114,7 @@ function Header({ activeSection, navigateToSection, theme, toggleTheme }) {
               style={cursorStyle}
             />
             <ul>
-              {portfolioSections.map((item) => {
+              {sections.map((item) => {
                 const isActive = isHome && activeSection === item.id;
 
                 return (
