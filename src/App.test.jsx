@@ -642,6 +642,9 @@ test.each(["seulgae-tech-lab", "seulgae-odyssey"])("%s 상세는 OFF에서 숨�
     expect(screen.queryByRole("heading", { level: 2, name })).not.toBeInTheDocument();
   });
   expect(screen.queryByRole("rowheader", { name: "주요 성과" })).not.toBeInTheDocument();
+  const infrastructure = screen.getByRole("table", { name: "공통 인프라와 서비스별 차이" });
+  expect(within(infrastructure).getByRole("columnheader", { name: "슬개기술연구소" })).toBeInTheDocument();
+  expect(within(infrastructure).getByRole("columnheader", { name: "슬개오디세이" })).toBeInTheDocument();
   project.implementations.forEach((group) => {
     expect(screen.getByRole("heading", { level: 3, name: group.category })).toBeInTheDocument();
     expect(screen.getByText(group.detail)).toBeInTheDocument();
@@ -649,5 +652,6 @@ test.each(["seulgae-tech-lab", "seulgae-odyssey"])("%s 상세는 OFF에서 숨�
   });
   const architecture = await screen.findByRole("region", { name: /전체 시스템 구성 시스템 아키텍처/ });
   expect(within(architecture).getAllByRole("heading", { level: 4 })).toHaveLength(2);
+  expect(within(architecture).getByRole("heading", { name: "02 / 공통 배포 흐름" })).toBeInTheDocument();
   expect(within(architecture).getAllByRole("button", { name: "Tailscale Funnel 역할 보기" })).toHaveLength(2);
 });

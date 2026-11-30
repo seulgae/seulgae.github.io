@@ -7,6 +7,21 @@
 //   - seulgae-tech-lab: README.md, docs/multiplayer.md, docs/rooms.md, docs/kakao-login.md, docs/sound.md, docs/network-latency.md
 //   - seulgae-odyssey: README.md, docs/production-rebuild.md, docs/worklog/*
 
+const sharedInfrastructureStack = {
+  label: "공통 인프라 · 배포",
+  value: "Ubuntu, Tailscale Funnel, Nginx, Docker Compose, PostgreSQL, Flyway, GitHub Actions, GHCR",
+};
+
+export const sideProjectInfrastructure = {
+  overview: "두 서비스는 같은 Ubuntu 홈 서버, Tailscale Funnel, PostgreSQL 인스턴스를 공유합니다. 별도의 Docker Compose 프로젝트에서 실행되며, 내부 네트워크 lab-infra를 통해 각 서비스의 DB에 연결합니다.",
+  comparison: [
+    { label: "공개 접속", lab: "Funnel HTTPS 443 → 호스트 18082", odyssey: "Funnel HTTPS 8443 → 호스트 18084" },
+    { label: "Nginx 요청 처리", lab: "게임 화면 · REST API · 회의실 WebSocket", odyssey: "SPA · REST API" },
+    { label: "PostgreSQL", lab: "연구소 DB (stlab)", odyssey: "오디세이 DB (odyssey) · JDBC 세션" },
+    { label: "앱 복구 조건", lab: "이전 앱이 목표 DB 스키마와 호환", odyssey: "직전 릴리스와 SQL·스키마 버전 일치" },
+  ],
+};
+
 const sideProjects = [
   {
     slug: "seulgae-tech-lab",
@@ -25,7 +40,7 @@ const sideProjects = [
     skills: [
       { label: "핵심 기술", value: "React, Phaser, Spring Boot, WebSocket, PostgreSQL" },
       { label: "화면", value: "React, Phaser, TypeScript, Vite" },
-      { label: "인프라·배포", value: "Docker Compose, nginx, GitHub Actions, GHCR, Tailscale" },
+      sharedInfrastructureStack,
       { label: "인증", value: "카카오 로그인(OAuth)" },
     ],
     mainTasks: [
@@ -69,8 +84,7 @@ const sideProjects = [
         result: "DB 변경 권한을 앱 계정에서 분리하고 이미지 복구에 스키마 호환성 적용",
       },
     ],
-    architectureFigures: ["lab-overview", "lab-delivery"],
-    architectureNote: "Ubuntu 홈 서버에서 Nginx와 Spring Boot를 Docker Compose로 운영합니다. 공개 요청은 Tailscale Funnel을 거쳐 Nginx에 도달하고, 운영 배포는 별도 Tailscale 네트워크 경로로 서버에 접속합니다. PostgreSQL 인스턴스는 오디세이와 공유하며, 업무 데이터는 프로젝트별 DB로 관리합니다.",
+    architectureFigures: ["lab-overview", "side-project-delivery"],
   },
   {
     slug: "seulgae-odyssey",
@@ -90,7 +104,7 @@ const sideProjects = [
       { label: "핵심 기술", value: "React, Spring Boot, Spring Security, PostgreSQL, Flyway, Apache Kafka" },
       { label: "화면", value: "React, Material UI, React Router, Vite" },
       { label: "알림 · 메시징", value: "Spring for Apache Kafka, Transactional Outbox, Firebase Cloud Messaging, Service Worker" },
-      { label: "인프라·배포", value: "Gradle, Docker Compose, Nginx, GitHub Actions, GHCR, Tailscale" },
+      sharedInfrastructureStack,
       { label: "인증", value: "카카오 로그인(OAuth)" },
     ],
     mainTasks: [
@@ -135,8 +149,7 @@ const sideProjects = [
         result: "검증한 이미지로 배포하고 확인된 스키마 조건에서만 자동 복구",
       },
     ],
-    architectureFigures: ["odyssey-service", "odyssey-delivery"],
-    architectureNote: "연구소와 같은 Ubuntu 호스트에서 별도 Docker Compose 프로젝트로 운영합니다. Funnel의 별도 HTTPS 진입점에서 Nginx를 거쳐 API를 호출합니다. 오디세이 백엔드와 Flyway는 내부 네트워크를 통해 공유 PostgreSQL의 오디세이 DB에 연결합니다.",
+    architectureFigures: ["odyssey-service", "side-project-delivery"],
   },
 ];
 
