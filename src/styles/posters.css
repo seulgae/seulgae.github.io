@@ -1066,115 +1066,6 @@
   margin-top: 14px;
 }
 
-/* ── 시스템 아키텍처 팝업 모달 ── */
-.arch-modal-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: var(--z-overlay);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px 16px;
-  background: var(--overlay);
-  backdrop-filter: blur(4px);
-  animation: modal-backdrop-in 0.16s ease-out;
-}
-
-.arch-modal-panel {
-  display: flex;
-  flex-direction: column;
-  width: min(92vw, 74rem);
-  max-height: min(90vh, 58rem);
-  border-radius: var(--radius-card);
-  background: var(--bg);
-  border: 1px solid var(--line);
-  box-shadow: var(--shadow-strong);
-  overflow: hidden;
-  animation: modal-panel-up 0.2s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.arch-modal-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 18px 24px;
-  background: var(--surface);
-  border-bottom: 1px solid var(--line);
-  flex-shrink: 0;
-}
-
-.arch-modal-title-group {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  min-width: 0;
-}
-
-.arch-modal-eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-
-.arch-modal-title {
-  margin: 0;
-  font-size: clamp(1.08rem, 2vw, 1.32rem);
-  letter-spacing: -0.02em;
-  color: var(--text);
-  word-break: keep-all;
-}
-
-.arch-modal-close {
-  flex-shrink: 0;
-  min-height: 38px;
-  padding: 0 14px;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--line);
-  background: var(--surface-soft);
-  color: var(--text);
-  font-family: inherit;
-  font-size: 0.88rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-
-.arch-modal-close:hover {
-  border-color: var(--accent);
-  background: var(--accent-soft);
-  color: var(--accent-ink);
-}
-
-.arch-modal-body {
-  padding: 22px 24px 26px;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
-
-@keyframes modal-backdrop-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes modal-panel-up {
-  from {
-    opacity: 0;
-    transform: translateY(10px) scale(0.985);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
 /* ── 03. Credentials Poster (Education + Awards + Licenses 통합) ── */
 .credentials-group + .credentials-group {
   margin-top: 32px;
@@ -1365,21 +1256,6 @@
     font-size: 1.5rem;
   }
 
-  .arch-modal-backdrop {
-    padding: 12px 8px;
-  }
-
-  .arch-modal-panel {
-    max-height: 92vh;
-  }
-
-  .arch-modal-header {
-    padding: 14px 16px;
-  }
-
-  .arch-modal-body {
-    padding: 14px 12px 18px;
-  }
 }
 
 .side-project-grid {
