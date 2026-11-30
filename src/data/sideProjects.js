@@ -87,14 +87,16 @@ const sideProjects = [
       { label: "서비스 바로가기", href: "https://seulgae-lab.tail2fcf41.ts.net:8443/" },
     ],
     skills: [
-      { label: "핵심 기술", value: "React, Spring Boot, Spring Security, PostgreSQL, Flyway" },
+      { label: "핵심 기술", value: "React, Spring Boot, Spring Security, PostgreSQL, Flyway, Apache Kafka" },
       { label: "화면", value: "React, Material UI, React Router, Vite" },
+      { label: "알림 · 메시징", value: "Spring for Apache Kafka, Transactional Outbox, Firebase Cloud Messaging, Service Worker" },
       { label: "인프라·배포", value: "Gradle, Docker Compose, Nginx, GitHub Actions, GHCR, Tailscale" },
       { label: "인증", value: "카카오 로그인(OAuth)" },
     ],
     mainTasks: [
       "할 일·학습·채용 공고·지원 현황·뽀모도로 화면과 도메인별 API 개발",
       "세션 로그인, 카카오 로그인, ChatGPT 답변 가져오기 구현",
+      "Transactional Outbox와 Kafka를 기반으로 모바일 푸시 알림 구현",
       "CI 이미지 검증·게시, Tailscale 배포, Flyway 마이그레이션 구성",
     ],
     overview: [
@@ -113,6 +115,11 @@ const sideProjects = [
         result: "저장 전 변경 내용을 확인하고 일괄 반영 중 부분 저장 방지",
       },
       {
+        category: "비동기 푸시 알림",
+        detail: "앱 알림과 발행할 푸시 이벤트를 같은 DB 트랜잭션에 저장합니다. Outbox에서 Kafka로 발행한 이벤트를 소비해 FCM으로 전송하며, 기기별 발송 이력으로 재처리 시 중복 발송을 줄입니다. 재시도 한도를 넘긴 이벤트는 DLT로 보냅니다.",
+        result: "알림 저장과 푸시 발송을 분리하고 실패 이벤트의 재시도·격리 경로 구성",
+      },
+      {
         category: "인증 · 세션 유지",
         detail: "아이디·카카오 로그인에 공통 세션 정책을 적용하고, 변경 요청에는 CSRF 토큰을 검증합니다. 로그인 세션은 Spring Session JDBC로 저장합니다.",
         result: "앱 컨테이너를 교체하거나 재시작해도 DB에 저장된 세션 유지",
@@ -123,14 +130,9 @@ const sideProjects = [
         result: "운영 배포 전에 마이그레이션과 앱 DB 권한을 함께 검증",
       },
       {
-        category: "릴리스 검증",
-        detail: "CI 검증을 통과한 프런트·백엔드·Flyway 이미지를 GHCR에 게시하고, 릴리스 파일에 커밋·CI 실행·이미지 digest를 기록합니다.",
-        result: "검증 이력과 연결된 이미지로 운영 배포 대상을 고정",
-      },
-      {
-        category: "배포 실패 처리",
-        detail: "Flyway가 실패하면 앱 교체를 중단합니다. 교체 후 헬스 검증에 실패하면 직전 릴리스의 SQL과 스키마 버전이 같을 때만 앱을 복원합니다.",
-        result: "확인된 스키마 조건에서만 자동 복구하고 나머지 실패는 운영 확인 대상으로 기록",
+        category: "릴리스 검증 · 복구",
+        detail: "CI를 통과한 이미지의 digest를 릴리스에 기록합니다. Flyway가 실패하면 앱 교체를 중단하며, 교체 후 헬스 검증에 실패하면 직전 릴리스의 SQL과 스키마 버전이 같을 때 앱을 복원합니다.",
+        result: "검증한 이미지로 배포하고 확인된 스키마 조건에서만 자동 복구",
       },
     ],
     architectureFigures: ["odyssey-service", "odyssey-delivery"],
