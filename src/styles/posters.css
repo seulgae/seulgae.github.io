@@ -1382,15 +1382,12 @@
   }
 }
 
-/* Side Projects 포스터 — Project Experience 카드와 같은 카드를 두 열로 배치 */
 .side-project-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(1rem, 2vw, 1.5rem);
   min-width: 0;
 }
-.side-project-card { height: 100%; }
-.side-project-card .side-project-features { flex: 1; align-content: start; }
 .side-project-skills { margin: 0; padding: 0; list-style: none; }
 .side-project-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
 .side-project-link {
@@ -1406,24 +1403,32 @@
   text-decoration: none;
 }
 .side-project-link:hover { background: var(--accent-soft); }
+.side-project-toggle {
+  align-self: flex-start;
+  background: var(--surface);
+  cursor: pointer;
+}
+.side-project-toggle span {
+  min-width: 3em;
+  border-radius: var(--radius-pill);
+  background: var(--line-soft);
+  text-align: center;
+}
+.side-project-toggle[aria-expanded="true"] span { background: var(--accent-soft); }
 .side-project-detail-links { display: flex; flex-wrap: wrap; gap: 8px 16px; }
 .side-project-detail-links a { display: inline-flex; align-items: center; gap: 4px; color: var(--accent-ink); font-weight: 700; }
-@media (max-width: 900px) {
-  .side-project-grid { grid-template-columns: minmax(0, 1fr); }
+.side-project-feature-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px clamp(1rem, 3vw, 2.5rem);
 }
-.side-project-features { display: grid; gap: 10px; margin: 0; }
+.side-project-features { display: grid; align-content: start; gap: 10px; margin: 0; }
 .side-project-features > div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--line-soft); }
 .side-project-features dt { color: var(--accent-ink); font-size: .82rem; font-weight: 700; line-height: 1.6; word-break: keep-all; }
 .side-project-features dd { margin: 0; color: var(--text); font-size: .86rem; line-height: 1.6; word-break: keep-all; }
-.side-project-feature-list { margin: 0; padding-left: 1.1rem; }
-.side-project-feature-list li { margin: 4px 0; line-height: 1.6; }
+@media (max-width: 800px) {
+  .side-project-feature-columns { grid-template-columns: minmax(0, 1fr); }
+}
 @media (max-width: 520px) {
   .side-project-features > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
-}
-/* 두 카드의 머리말·핵심 기술·구현 기능·버튼 줄을 서로 같은 높이로 맞춥니다(subgrid). */
-@supports (grid-template-rows: subgrid) {
-  .side-project-grid { row-gap: 1.25rem; }
-  .side-project-card { display: grid; grid-row: span 5; grid-template-rows: subgrid; gap: 1.25rem; align-content: start; }
-  .side-project-card .project-summary-heading { align-self: end; }
-  .side-project-card .side-project-actions { align-self: end; }
 }

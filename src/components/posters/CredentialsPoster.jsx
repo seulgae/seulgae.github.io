@@ -8,7 +8,16 @@ import { useLightbox } from "../../hooks/useLightbox";
 import { assetUrl } from "../../utils/text";
 import PosterHeading from "./PosterHeading";
 
-function CredentialsPoster() {
+/**
+ * 포트폴리오의 학력, 교육, 수상 및 자격증을 표시하고 증빙 이미지 확대를 지원합니다.
+ * @author seulgae
+ * @version 1.0, 사이드 프로젝트 표시 여부에 따라 섹션 번호 조정
+ * @see "../../pages/HomePage.jsx"
+ * @param {object} props 이력 및 자격 섹션 속성
+ * @param {boolean} props.showSideProjects 사이드 프로젝트 표시 여부
+ * @returns {import("react").ReactElement} 이력 및 자격 섹션
+ */
+function CredentialsPoster({ showSideProjects }) {
   const licenses = useVisibleLicenses();
   const { zoomed, open, close } = useLightbox();
 
@@ -19,7 +28,7 @@ function CredentialsPoster() {
       aria-labelledby="credentials-poster-title"
     >
       <PosterHeading
-        index="03"
+        index={showSideProjects ? "03" : "02"}
         titleId="credentials-poster-title"
         title="Credentials"
         helpText="학력 및 교육 이수, 수상 증빙, 보유 자격증과 관련 프로젝트 산출물입니다. 이미지를 누르면 크게 볼 수 있습니다."

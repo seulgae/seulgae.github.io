@@ -6,7 +6,7 @@ import {
   FaFolderOpen,
   FaUser,
 } from "react-icons/fa";
-import { paths, portfolioSections } from "../routes";
+import { paths } from "../routes";
 import "../styles/bottomNav.css";
 
 
@@ -19,10 +19,17 @@ const SECTION_ICONS = {
 
 /**
  * 모바일(768px 이하) 전용 포트폴리오 하단 탭바.
- * 스크롤 위치에 따라 4개 포스터 탭의 활성 표시가 자동으로 이동하며,
- * 우측 끝에는 출력용 이력서(/resume) 탭을 배치합니다.
+ * 공개된 포스터 섹션과 출력용 이력서 탭을 표시합니다.
+ * @author seulgae
+ * @version 1.0, 사이드 프로젝트 표시 상태에 따른 탭 갱신
+ * @see "../App.jsx"
+ * @param {object} props 탐색 메뉴 속성
+ * @param {object[]} props.sections 현재 탐색에 표시할 포스터 섹션
+ * @param {string} props.activeSection 현재 활성화된 포스터 섹션 ID
+ * @param {(sectionId: string) => void} props.navigateToSection 섹션으로 이동하는 콜백
+ * @returns {import("react").ReactElement} 모바일 하단 탐색 메뉴
  */
-function BottomNav({ activeSection, navigateToSection }) {
+function BottomNav({ sections, activeSection, navigateToSection }) {
   const location = useLocation();
   const isHome = location.pathname === paths.home;
 
@@ -36,7 +43,7 @@ function BottomNav({ activeSection, navigateToSection }) {
 
   return (
     <nav className="bottom-nav" aria-label="모바일 메뉴">
-      {portfolioSections.map((section) => {
+      {sections.map((section) => {
         const Icon = SECTION_ICONS[section.id] || FaUser;
         const isActive = isHome && activeSection === section.id;
 

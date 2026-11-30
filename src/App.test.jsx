@@ -65,7 +65,7 @@ test("About에 기술 인벤토리를 표시하고 별도 Skills 메뉴와 카�
   expect(within(inventory).queryByRole("table")).not.toBeInTheDocument();
   expect(screen.queryByRole("heading", { name: "Core Skills & Competency" })).not.toBeInTheDocument();
   expect(screen.queryByRole("link", { name: "Skills", exact: true })).not.toBeInTheDocument();
-  expect(document.querySelectorAll(".portfolio-posters > section")).toHaveLength(4);
+  expect(document.querySelectorAll(".portfolio-posters > section")).toHaveLength(3);
 });
 
 test("출력용 이력서는 소개 표지와 경력 상세를 분리하고 자격 날짜의 의미를 표시한다", async () => {
@@ -112,20 +112,24 @@ test("출력용 이력서는 소개 표지와 경력 상세를 분리하고 자�
   expect(sqldRow).not.toHaveTextContent("합격자 발표일");
 });
 
-test("메인(/) 상단 헤더는 About·Projects·Side Projects·Credentials와 Resume 버튼을 표시한다", async () => {
+test("메인(/) 탐색 메뉴는 기본 섹션과 이력서 링크를 표시한다", async () => {
   await renderAt(paths.home);
 
   const nav = screen.getByRole("navigation", { name: "주요 메뉴" });
 
-  ["About", "Projects", "Side Projects", "Credentials"].forEach((label) => {
+  ["About", "Projects", "Credentials"].forEach((label) => {
     expect(within(nav).getByRole("link", { name: label })).toBeInTheDocument();
   });
   expect(within(nav).getByRole("link", { name: /Resume/ })).toBeInTheDocument();
   expect(within(nav).queryByRole("link", { name: "Blog" })).not.toBeInTheDocument();
+  expect(within(nav).queryByRole("link", { name: "Side Projects" })).not.toBeInTheDocument();
+  const mobile = screen.getByRole("navigation", { name: "모바일 메뉴" });
+  expect(within(mobile).queryByRole("link", { name: "사이드" })).not.toBeInTheDocument();
 });
 
 test("메인(/)에서 스크롤하면 상단바 메뉴의 활성 커서가 해당 포스터 섹션으로 이동한다", async () => {
   await renderAt(paths.home);
+  await userEvent.click(screen.getByRole("button", { name: "사이드 프로젝트" }));
 
   const nav = screen.getByRole("navigation", { name: "주요 메뉴" });
   const aboutLink = within(nav).getByRole("link", { name: "About" });
@@ -163,7 +167,6 @@ test("메인(/)에서 스크롤하면 상단바 메뉴의 활성 커서가 해�
   expect(projectsLink).toHaveAttribute("aria-current", "location");
   expect(aboutLink).not.toHaveAttribute("aria-current");
 
-  // Side Projects 포스터 구간으로 스크롤
   sectionOffsets.projects = -600;
   sectionOffsets["side-projects"] = 40;
   act(() => {
@@ -593,21 +596,43 @@ test("블로그 상세의 A4 PDF 저장 버튼은 현재 글에서 인쇄 창을
   }
 });
 
-test("Side Projects 포스터는 두 사이드 프로젝트 카드에 분야별 구현 기능을 보여주고 상세 페이지로 이어진다", async () => {
+test("사이드 프로젝트 버튼이 카드와 탐색 메뉴를 펼치고 다시 접는다", async () => {
   await renderAt(paths.home);
+  const toggle = screen.getByRole("button", { name: "사이드 프로젝트" });
+  expect(toggle).toHaveAttribute("aria-expanded", "false");
+  expect(screen.queryByRole("region", { name: "Side Projects" })).not.toBeInTheDocument();
+  await userEvent.click(toggle);
+  expect(toggle).toHaveAttribute("aria-expanded", "true");
+  expect(screen.getByRole("link", { name: "Side Projects" })).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: "사이드" })).toBeInTheDocument();
   const poster = screen.getByRole("region", { name: "Side Projects" });
   sideProjects.forEach((project) => {
     const card = poster.querySelector(`#project-${project.slug}`);
     expect(within(card).getByRole("heading", { name: project.shortTitle })).toBeInTheDocument();
     expect(within(card).getByRole("heading", { name: "구현 기능" })).toBeInTheDocument();
     expect(within(card).queryByRole("heading", { name: "요약 성과" })).not.toBeInTheDocument();
-    project.implementations.forEach((group) => expect(within(card).getByText(group.category)).toBeInTheDocument());
+    const columns = [...card.querySelectorAll(".side-project-features")];
+    expect(columns.map((column) => column.querySelectorAll("dt").length)).toEqual([3, 3]);
+    project.implementations.forEach((group) => {
+      expect(within(card).getByText(group.category)).toBeInTheDocument();
+      expect(within(card).getByText(group.result)).toBeInTheDocument();
+    });
     expect(within(card).getByRole("link", { name: /상세 보기/ })).toHaveAttribute("href", paths.projectDetail(project.slug));
   });
+  await userEvent.click(toggle);
+  expect(toggle).toHaveAttribute("aria-expanded", "false");
+  expect(screen.queryByRole("region", { name: "Side Projects" })).not.toBeInTheDocument();
+  expect(screen.queryByRole("link", { name: "Side Projects" })).not.toBeInTheDocument();
+  expect(screen.queryByRole("link", { name: "사이드" })).not.toBeInTheDocument();
 });
 
-test.each(["seulgae-tech-lab", "seulgae-odyssey"])("%s 상세 페이지는 소개·구현 기능·아키텍처를 표시하고 성과 구역은 없다", async (slug) => {
+test.each(["seulgae-tech-lab", "seulgae-odyssey"])("%s 상세는 OFF에서 숨겨지고 버튼으로 펼친 카드에서 열 수 있다", async (slug) => {
   await renderAt(paths.projectDetail(slug));
+  expect(screen.getByRole("heading", { name: "요청한 프로젝트를 찾을 수 없습니다." })).toBeInTheDocument();
+  await userEvent.click(screen.getByRole("link", { name: "홈으로 돌아가기" }));
+  await userEvent.click(screen.getByRole("button", { name: "사이드 프로젝트" }));
+  const card = document.getElementById(`project-${slug}`);
+  await userEvent.click(within(card).getByRole("link", { name: /상세 보기/ }));
   const project = sideProjects.find((item) => item.slug === slug);
   expect(await screen.findByRole("heading", { level: 1, name: project.title })).toBeInTheDocument();
   ["프로젝트 소개", "구현 기능", "시스템 아키텍처"].forEach((name) => {
@@ -617,6 +642,12 @@ test.each(["seulgae-tech-lab", "seulgae-odyssey"])("%s 상세 페이지는 소�
     expect(screen.queryByRole("heading", { level: 2, name })).not.toBeInTheDocument();
   });
   expect(screen.queryByRole("rowheader", { name: "주요 성과" })).not.toBeInTheDocument();
-  project.implementations.forEach((group) => expect(screen.getByRole("heading", { level: 3, name: group.category })).toBeInTheDocument());
-  expect(await screen.findByRole("region", { name: /전체 시스템 구성 시스템 아키텍처/ })).toBeInTheDocument();
+  project.implementations.forEach((group) => {
+    expect(screen.getByRole("heading", { level: 3, name: group.category })).toBeInTheDocument();
+    expect(screen.getByText(group.detail)).toBeInTheDocument();
+    expect(screen.getByText(group.result, { exact: false })).toBeInTheDocument();
+  });
+  const architecture = await screen.findByRole("region", { name: /전체 시스템 구성 시스템 아키텍처/ });
+  expect(within(architecture).getAllByRole("heading", { level: 4 })).toHaveLength(2);
+  expect(within(architecture).getAllByRole("button", { name: "Tailscale Funnel 역할 보기" })).toHaveLength(2);
 });
