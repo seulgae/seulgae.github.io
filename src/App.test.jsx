@@ -593,23 +593,30 @@ test("블로그 상세의 A4 PDF 저장 버튼은 현재 글에서 인쇄 창을
   }
 });
 
-test("Side Projects 포스터는 두 사이드 프로젝트 카드를 보여주고 상세 페이지로 이어진다", async () => {
+test("Side Projects 포스터는 두 사이드 프로젝트 카드에 분야별 구현 기능을 보여주고 상세 페이지로 이어진다", async () => {
   await renderAt(paths.home);
   const poster = screen.getByRole("region", { name: "Side Projects" });
   sideProjects.forEach((project) => {
     const card = poster.querySelector(`#project-${project.slug}`);
     expect(within(card).getByRole("heading", { name: project.shortTitle })).toBeInTheDocument();
+    expect(within(card).getByRole("heading", { name: "구현 기능" })).toBeInTheDocument();
+    expect(within(card).queryByRole("heading", { name: "요약 성과" })).not.toBeInTheDocument();
+    project.implementations.forEach((group) => expect(within(card).getByText(group.category)).toBeInTheDocument());
     expect(within(card).getByRole("link", { name: /상세 보기/ })).toHaveAttribute("href", paths.projectDetail(project.slug));
   });
 });
 
-test.each(["seulgae-tech-lab", "seulgae-odyssey"])("%s 상세 페이지는 경력 상세와 같은 다섯 구역과 아키텍처를 표시한다", async (slug) => {
+test.each(["seulgae-tech-lab", "seulgae-odyssey"])("%s 상세 페이지는 소개·구현 기능·아키텍처를 표시하고 성과 구역은 없다", async (slug) => {
   await renderAt(paths.projectDetail(slug));
   const project = sideProjects.find((item) => item.slug === slug);
   expect(await screen.findByRole("heading", { level: 1, name: project.title })).toBeInTheDocument();
-  ["프로젝트 소개", "주요 기능", "시스템 아키텍처", "주요 문제 해결 사례", "결과 및 성과"].forEach((name) => {
+  ["프로젝트 소개", "구현 기능", "시스템 아키텍처"].forEach((name) => {
     expect(screen.getByRole("heading", { level: 2, name })).toBeInTheDocument();
   });
+  ["주요 문제 해결 사례", "결과 및 성과"].forEach((name) => {
+    expect(screen.queryByRole("heading", { level: 2, name })).not.toBeInTheDocument();
+  });
+  expect(screen.queryByRole("rowheader", { name: "주요 성과" })).not.toBeInTheDocument();
+  project.implementations.forEach((group) => expect(screen.getByRole("heading", { level: 3, name: group.category })).toBeInTheDocument());
   expect(await screen.findByRole("region", { name: /전체 시스템 구성 시스템 아키텍처/ })).toBeInTheDocument();
-  project.achievements.forEach((item) => expect(screen.getAllByText(item.result).length).toBeGreaterThan(0));
 });

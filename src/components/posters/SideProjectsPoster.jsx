@@ -5,8 +5,8 @@ import PosterHeading from "./PosterHeading";
 
 /**
  * 메인 포트폴리오의 Side Projects 포스터.
- * Project Experience 카드(project-track-card)와 같은 구성으로 기간·역할·요약 성과·상세 보기를 보여주고,
- * 저장소·서비스 링크를 함께 둡니다.
+ * Project Experience 카드(project-track-card)와 같은 틀에 기간·역할·핵심 기술을 두고,
+ * 성과 대신 분야별로 구현한 기능을 요약합니다.
  */
 function SideProjectCard({ project }) {
   return (
@@ -23,15 +23,15 @@ function SideProjectCard({ project }) {
       <ul className="project-skill-pills side-project-skills" aria-label={`${project.shortTitle} 핵심 기술`}>
         {project.skills[0].value.split(",").map((token) => <li key={token} className="project-skill-pill">{token.trim()}</li>)}
       </ul>
-      <h4 className="project-summary-heading">요약 성과</h4>
-      <ul className="project-summary-results" aria-label="대표 성과">
-        {project.achievements.map((achievement) => (
-          <li key={achievement.title} className="project-achievement-card">
-            <strong>{achievement.title}</strong>
-            <span>{achievement.result}</span>
-          </li>
+      <h4 className="project-summary-heading">구현 기능</h4>
+      <dl className="side-project-features">
+        {project.implementations.map((group) => (
+          <div key={group.category}>
+            <dt>{group.category}</dt>
+            <dd>{group.items.join(" · ")}</dd>
+          </div>
         ))}
-      </ul>
+      </dl>
       <div className="side-project-actions">
         <Link className="project-detail-link" to={paths.projectDetail(project.slug)}>
           상세 보기 <span aria-hidden="true">→</span>
@@ -53,7 +53,7 @@ function SideProjectsPoster() {
         index="02"
         titleId="side-projects-poster-title"
         title="Side Projects"
-        helpText="직접 기획·개발하고 홈 서버에 배포해 운영한 개인 프로젝트입니다. 상세 보기에서 주요 기능, 아키텍처와 문제 해결 사례를 확인할 수 있습니다."
+        helpText="직접 기획·개발하고 홈 서버에 배포해 운영한 개인 프로젝트입니다. 분야별로 구현한 기능을 정리했고, 상세 보기에서 기능 목록과 시스템 아키텍처를 확인할 수 있습니다."
       />
       <div className="side-project-grid">
         {sideProjects.map((project) => <SideProjectCard key={project.slug} project={project} />)}

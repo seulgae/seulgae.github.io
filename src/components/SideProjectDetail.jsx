@@ -7,8 +7,8 @@ import ProjectDetailActions from "./ProjectDetailActions";
 import { paths } from "../routes";
 
 /**
- * 사이드 프로젝트 상세. 경력 프로젝트 상세(JeonseProjectDetail)와 같은 다섯 구역
- * (소개 · 주요 기능 · 시스템 아키텍처 · 문제 해결 사례 · 결과)을 sideProjects.js 데이터로 그립니다.
+ * 사이드 프로젝트 상세. 경력 상세와 같은 머리말·요약 표·구역 형식을 쓰되,
+ * 성과 대신 소개 · 구현 기능(분야별) · 시스템 아키텍처 세 구역으로 구성합니다.
  */
 export default function SideProjectDetail({ project, showMobileBack = false }) {
   return (
@@ -25,7 +25,7 @@ export default function SideProjectDetail({ project, showMobileBack = false }) {
         </dl>
       </header>
 
-      <ProjectSummaryTable project={project} metrics={project.metrics} />
+      <ProjectSummaryTable project={project} />
 
       <section className="project-case-section" id="overview" aria-labelledby="overview-title">
         <p className="project-case-kicker">01 · OVERVIEW</p><h2 id="overview-title">프로젝트 소개</h2>
@@ -38,15 +38,16 @@ export default function SideProjectDetail({ project, showMobileBack = false }) {
       </section>
 
       <section className="project-case-section" id="features" aria-labelledby="features-title">
-        <p className="project-case-kicker">02 · FEATURES</p><h2 id="features-title">주요 기능</h2>
+        <p className="project-case-kicker">02 · FEATURES</p><h2 id="features-title">구현 기능</h2>
         <div className="project-case-service-areas">
-          {project.features.map((feature) => (
-            <div key={feature.title}><h3>{feature.title}</h3>{feature.lines.map((line) => <p key={line}>{line}</p>)}</div>
+          {project.implementations.map((group) => (
+            <div key={group.category}>
+              <h3>{group.category}</h3>
+              <ul className="side-project-feature-list">{group.items.map((item) => <li key={item}>{item}</li>)}</ul>
+            </div>
           ))}
         </div>
-        <ol className="project-case-workflow" aria-label={`${project.shortTitle} 이용 흐름`}>
-          {project.workflow.map((step) => <li key={step}>{step}</li>)}
-        </ol>
+        {project.sharedNote && <p className="project-case-note">{project.sharedNote}</p>}
       </section>
 
       <section className="project-case-section" id="architecture" aria-labelledby="architecture-title">
@@ -54,23 +55,6 @@ export default function SideProjectDetail({ project, showMobileBack = false }) {
         <div className="project-case-section-heading"><PosterHeading titleId="architecture-title" title="시스템 아키텍처" helpText="구성 요소를 누르면 연결된 흐름과 역할을 볼 수 있습니다. 모바일에서는 구성 요소와 연결 흐름을 세로로 확인할 수 있습니다." /></div>
         <p>{project.architectureNote}</p>
         <InlineProjectArchitecture slug={project.slug} label="전체 시스템 구성" figureIds={project.architectureFigures} showHelp={false} />
-      </section>
-
-      <section className="project-case-section" id="cases" aria-labelledby="cases-title">
-        <p className="project-case-kicker">04 · PROBLEM SOLVING</p><h2 id="cases-title">주요 문제 해결 사례</h2>
-        <div className="project-case-studies">{project.achievements.map((achievement, index) => (
-          <article className="project-case-study" key={achievement.title}>
-            <header><span>CASE 0{index + 1}</span><h3>{achievement.title}</h3></header>
-            <div className="project-case-step"><h4>발생한 문제</h4>{achievement.problem.map((line) => <p key={line}>{line}</p>)}</div>
-            <div className="project-case-step"><h4>해결 과정</h4>{achievement.detail.split("\n").map((line) => <p key={line}>{line}</p>)}</div>
-            <div className="project-case-outcome"><h4>개선 결과</h4><p>{achievement.result}</p></div>
-          </article>
-        ))}</div>
-      </section>
-
-      <section className="project-case-section" id="results" aria-labelledby="results-title">
-        <p className="project-case-kicker">05 · RESULTS</p><h2 id="results-title">결과 및 성과</h2>
-        <ul className="project-detail-results">{project.achievements.map((achievement) => <li key={achievement.title}><h3>{achievement.title}</h3><p>{achievement.result}</p></li>)}</ul>
       </section>
       {showMobileBack && <ProjectDetailActions slug={project.slug} />}
     </article>

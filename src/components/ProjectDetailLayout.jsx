@@ -8,11 +8,16 @@ const features = { id: "features", label: "주요 기능" };
 const results = { id: "results", label: "결과 및 성과" };
 const jeonseSections = [overview, features, { id: "architecture", label: "시스템 아키텍처" }, { id: "cases", label: "문제 해결 사례" }, results];
 const abacusSections = [overview, features, { id: "architecture", label: "아키텍처·개선 사례" }, results];
-// 사이드 프로젝트 상세도 전세 사기 상세와 같은 다섯 구역을 씁니다.
-const caseSections = (slug) => slug === "jeonse-support-system" || findSideProjectBySlug(slug);
+// 사이드 프로젝트 상세는 성과 없이 소개 · 구현 기능 · 시스템 아키텍처 세 구역을 씁니다.
+const sideSections = [overview, { id: "features", label: "구현 기능" }, { id: "architecture", label: "시스템 아키텍처" }];
+const sectionsFor = (slug) => {
+  if (slug === "jeonse-support-system") return jeonseSections;
+  if (findSideProjectBySlug(slug)) return sideSections;
+  return abacusSections;
+};
 
 export default function ProjectDetailLayout({ slug, children }) {
-  const sections = caseSections(slug) ? jeonseSections : abacusSections;
+  const sections = sectionsFor(slug);
   const [active, setActive] = useState(sections[0].id);
   const lockUntil = useRef(0);
   const [isCompact, setIsCompact] = useState(() => window.matchMedia?.("(max-width: 1024px)").matches ?? false);
