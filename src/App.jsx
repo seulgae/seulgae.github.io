@@ -105,6 +105,9 @@ function ScrollAndTitleManager() {
       document.title = "길태형 포트폴리오 | Developer";
     }
 
+    // 블로그 본문은 글 청크가 렌더링된 뒤 상세 화면에서 이동합니다.
+    if (hash && pathname.startsWith(`${paths.blog}/`)) return undefined;
+
     if (hash) {
       const targetId = getHashTarget(hash);
       const frame = window.requestAnimationFrame(() => {
