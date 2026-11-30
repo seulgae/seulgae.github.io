@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { FiArrowUpRight } from "react-icons/fi";
 import ArchitectureDiagrams from "./ArchitectureDiagrams";
@@ -9,7 +10,7 @@ import { paths, sideProjectsSlug } from "../routes";
 /**
  * 서비스의 역할과 구현 결과를 표시하고 서비스 전용 구성도로 연결합니다.
  * @author seulgae
- * @version 1.0, 통합 상세에서 서비스별 구현과 요청 흐름 표시
+ * @version 1.0, 상세 화면에서 운영 서비스를 열고 닫는 체험 창 추가
  * @see "../data/sideProjects.js"
  * @param {object} props 서비스 상세 속성
  * @param {object} props.project 표시할 사이드 프로젝트
@@ -17,6 +18,9 @@ import { paths, sideProjectsSlug } from "../routes";
  */
 function SideProjectService({ project }) {
   const titleId = `${project.slug}-title`;
+  const previewId = `${project.slug}-preview`;
+  const previewLink = project.links.find((link) => link.preview);
+  const [previewOpen, setPreviewOpen] = useState(false);
 
   return (
     <section className="project-case-section" id={project.slug} aria-labelledby={titleId}>
@@ -27,13 +31,34 @@ function SideProjectService({ project }) {
         <div><dt>역할</dt><dd>{project.role}</dd></div>
       </dl>
       {project.overview.map((line) => <p key={line}>{line}</p>)}
-      <p className="side-project-detail-links">
+      <div className="side-project-detail-links">
         {project.links.map((link) => (
           <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">
             {link.label} <FiArrowUpRight aria-hidden="true" />
           </a>
         ))}
-      </p>
+        {previewLink && (
+          <button
+            type="button"
+            className="side-project-link side-project-preview-toggle"
+            aria-expanded={previewOpen}
+            aria-controls={previewOpen ? previewId : undefined}
+            onClick={() => setPreviewOpen((open) => !open)}
+          >
+            {previewOpen ? "체험 창 닫기" : "이 페이지에서 체험하기"}
+          </button>
+        )}
+      </div>
+      {previewOpen && previewLink && (
+        <div id={previewId} className="side-project-preview">
+          <p>창이 열리지 않거나 로그인이 필요한 경우 서비스 바로가기를 이용해 주세요.</p>
+          <iframe
+            title={`${project.shortTitle} 서비스 체험`}
+            src={previewLink.href}
+            sandbox="allow-forms allow-popups allow-same-origin allow-scripts"
+          />
+        </div>
+      )}
 
       <ProjectSummaryTable project={project} />
 

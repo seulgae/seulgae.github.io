@@ -659,3 +659,18 @@ test.each(["seulgae-tech-lab", "seulgae-odyssey"])("%s 기존 상세 주소는 �
   expect(screen.getByRole("button", { name: "사이드 프로젝트" })).toHaveAttribute("aria-expanded", "true");
   expect(screen.getByRole("link", { name: "Side Projects" })).toHaveAttribute("aria-current", "location");
 });
+
+test("서비스 체험 창은 버튼을 누른 서비스만 불러오고 닫을 때 프레임을 제거한다", async () => {
+  await renderAt(paths.sideProjectDetail());
+
+  for (const project of sideProjects) {
+    const service = within(screen.getByRole("region", { name: project.shortTitle }));
+    const title = `${project.shortTitle} 서비스 체험`;
+    expect(service.queryByTitle(title)).not.toBeInTheDocument();
+    await userEvent.click(service.getByRole("button", { name: "이 페이지에서 체험하기" }));
+    const externalLink = service.getByRole("link", { name: /서비스 바로가기/ });
+    expect(service.getByTitle(title)).toHaveAttribute("src", externalLink.getAttribute("href"));
+    await userEvent.click(service.getByRole("button", { name: "체험 창 닫기" }));
+    expect(service.queryByTitle(title)).not.toBeInTheDocument();
+  }
+});

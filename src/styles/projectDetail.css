@@ -73,6 +73,18 @@
 .side-project-infrastructure thead th:first-child { width: 25%; }
 .side-project-infrastructure td,
 .side-project-infrastructure th { overflow-wrap: anywhere; }
+.side-project-detail-links { align-items: center; margin: 12px 0; }
+.side-project-preview-toggle { background: var(--surface); cursor: pointer; }
+.side-project-preview { margin: 16px 0 24px; }
+.side-project-preview p { margin: 0 0 8px; color: var(--muted); font-size: .875rem; }
+.side-project-preview iframe {
+  display: block;
+  width: 100%;
+  height: clamp(24rem, 70vh, 48rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-block);
+  background: var(--surface);
+}
 
 /* 전세사기 프로젝트: 요약 → 서비스 소개 → 문제 해결 사례 */
 .project-overview-table { width: 100%; margin: 8px 0 28px; border-collapse: collapse; table-layout: fixed; text-align: left; }
