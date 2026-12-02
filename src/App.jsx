@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo } from "react";
 import {
   BrowserRouter as Router,
   Navigate,
@@ -20,7 +20,7 @@ import { legacyRedirects, paths, portfolioSections } from "./routes";
 import { useScrollSpy } from "./hooks/useScrollSpy";
 import { useTheme } from "./hooks/useTheme";
 import { getHashTarget } from "./utils/text";
-import { isSideProjectAnchor } from "./data/sideProjects";
+import { siteConfig } from "./siteConfig";
 
 const BlogLayout = lazy(() => import("./pages/BlogLayout"));
 const BlogListPage = lazy(() => import("./pages/BlogListPage"));
@@ -31,7 +31,7 @@ const ProjectDetailPage = lazy(() => import("./pages/ProjectDetailPage"));
 /**
  * 포트폴리오와 기술 블로그의 화면 경로를 연결합니다.
  * @author seulgae
- * @version 1.0, 포트폴리오 사이드 프로젝트 전환 상태 연결
+ * @version 1.0, 공통 설정에 따른 사이드 프로젝트 경로 연결
  * @see "./routes.js"
  * @returns {import("react").ReactElement} 사이트의 최상위 화면
  */
@@ -127,20 +127,16 @@ function ScrollAndTitleManager() {
 }
 
 /**
- * 포트폴리오 공통 화면과 탭 탐색을 구성하고 사이드 프로젝트의 표시 상태를 관리합니다.
+ * 포트폴리오 공통 화면을 구성하고 사이트 설정에 맞춰 사이드 프로젝트 탐색 항목을 표시합니다.
  * @author seulgae
- * @version 1.0, 사이드 프로젝트 목록 주소에서 접힌 섹션 펼치기
+ * @version 1.0, 공통 설정으로 사이드 프로젝트 표시 여부 결정
  * @see "./pages/HomePage.jsx"
  * @returns {import("react").ReactElement} 포트폴리오 공통 레이아웃
  */
 function PortfolioLayout() {
   const location = useLocation();
   const [theme, toggleTheme] = useTheme();
-  const hasSideProjectAnchor = location.pathname === paths.home && isSideProjectAnchor(getHashTarget(location.hash));
-  const [showSideProjects, setShowSideProjects] = useState(hasSideProjectAnchor);
-  useEffect(() => {
-    if (hasSideProjectAnchor) setShowSideProjects(true);
-  }, [hasSideProjectAnchor, location.key]);
+  const showSideProjects = siteConfig.sideProjects === "ON";
   const sections = useMemo(() => portfolioSections.filter(
     (section) => showSideProjects || section.id !== "side-projects",
   ), [showSideProjects]);
@@ -156,7 +152,7 @@ function PortfolioLayout() {
 
       {/* pathname이 바뀔 때만 진입 애니메이션 재생 (해시 스크롤 시에는 끊김 없이 유지) */}
       <main className="app-main page-enter" key={location.pathname}>
-        <Outlet context={{ showSideProjects, setShowSideProjects }} />
+        <Outlet context={{ showSideProjects }} />
       </main>
 
       <Footer />
