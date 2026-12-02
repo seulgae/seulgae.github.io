@@ -7,28 +7,19 @@ import "../styles/pageShell.css";
 import "../styles/posters.css";
 
 /**
- * 포트폴리오 포스터를 조립하고 버튼으로 사이드 프로젝트를 펼치거나 접습니다.
+ * 포트폴리오 포스터를 조립하고 사이트 설정에 따라 사이드 프로젝트를 표시합니다.
  * @author seulgae
- * @version 1.0, 사이드 프로젝트 ON/OFF 버튼 추가
+ * @version 1.0, 공통 설정에 따른 사이드 프로젝트 표시
  * @see "../App.jsx"
  * @returns {import("react").ReactElement} 포트폴리오 홈 화면
  */
 function HomePage() {
-  const { showSideProjects, setShowSideProjects } = useOutletContext();
+  const { showSideProjects } = useOutletContext();
 
   return (
     <div className="page-shell portfolio-posters">
       <AboutPoster />
       <ProjectsPoster />
-      <button
-        type="button"
-        className="side-project-link side-project-toggle"
-        aria-expanded={showSideProjects}
-        aria-controls={showSideProjects ? "side-projects" : undefined}
-        onClick={() => setShowSideProjects((visible) => !visible)}
-      >
-        사이드 프로젝트 <span aria-hidden="true">{showSideProjects ? "ON" : "OFF"}</span>
-      </button>
       {showSideProjects && <SideProjectsPoster />}
       <CredentialsPoster showSideProjects={showSideProjects} />
     </div>

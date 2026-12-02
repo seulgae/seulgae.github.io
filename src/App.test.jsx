@@ -9,6 +9,9 @@ import education from "./data/education";
 import licenses, { getVisibleLicenses } from "./data/licenses";
 import { getAllPosts, getCategoryTree, loadAllPostBodies, loadPostBody } from "./lib/posts";
 import { paths } from "./routes";
+import { siteConfig } from "./siteConfig";
+
+vi.mock("./siteConfig", () => ({ siteConfig: { sideProjects: "OFF" } }));
 
 async function renderAt(path) {
   window.history.pushState({}, "", path);
@@ -22,6 +25,7 @@ async function renderAt(path) {
 }
 
 beforeEach(() => {
+  siteConfig.sideProjects = "OFF";
   window.history.pushState({}, "", "/");
   Object.defineProperty(window, "scrollY", {
     value: 0,
@@ -128,8 +132,8 @@ test("메인(/) 탐색 메뉴는 기본 섹션과 이력서 링크를 표시한�
 });
 
 test("메인(/)에서 스크롤하면 상단바 메뉴의 활성 커서가 해당 포스터 섹션으로 이동한다", async () => {
+  siteConfig.sideProjects = "ON";
   await renderAt(paths.home);
-  await userEvent.click(screen.getByRole("button", { name: "사이드 프로젝트" }));
 
   const nav = screen.getByRole("navigation", { name: "주요 메뉴" });
   const aboutLink = within(nav).getByRole("link", { name: "About" });
@@ -598,13 +602,10 @@ test("블로그 상세의 A4 PDF 저장 버튼은 현재 글에서 인쇄 창을
   }
 });
 
-test("사이드 프로젝트 버튼이 카드와 탐색 메뉴를 펼치고 다시 접는다", async () => {
+test("사이드 프로젝트가 ON이면 별도 버튼 없이 카드와 탐색 메뉴를 표시한다", async () => {
+  siteConfig.sideProjects = "ON";
   await renderAt(paths.home);
-  const toggle = screen.getByRole("button", { name: "사이드 프로젝트" });
-  expect(toggle).toHaveAttribute("aria-expanded", "false");
-  expect(screen.queryByRole("region", { name: "Side Projects" })).not.toBeInTheDocument();
-  await userEvent.click(toggle);
-  expect(toggle).toHaveAttribute("aria-expanded", "true");
+  expect(screen.queryByRole("button", { name: "사이드 프로젝트" })).not.toBeInTheDocument();
   expect(screen.getByRole("link", { name: "Side Projects" })).toBeInTheDocument();
   expect(screen.getByRole("link", { name: "사이드" })).toBeInTheDocument();
   const poster = screen.getByRole("region", { name: "Side Projects" });
@@ -622,20 +623,36 @@ test("사이드 프로젝트 버튼이 카드와 탐색 메뉴를 펼치고 다�
     });
     expect(within(card).getByRole("link", { name: /상세 보기/ })).toHaveAttribute("href", paths.sideProjectDetail(project.slug));
   });
-  await userEvent.click(toggle);
-  expect(toggle).toHaveAttribute("aria-expanded", "false");
-  expect(screen.queryByRole("region", { name: "Side Projects" })).not.toBeInTheDocument();
-  expect(screen.queryByRole("link", { name: "Side Projects" })).not.toBeInTheDocument();
-  expect(screen.queryByRole("link", { name: "사이드" })).not.toBeInTheDocument();
 });
 
-test("사이드 프로젝트 카드 주소로 홈을 열면 해당 섹션이 펼쳐진다", async () => {
+test.each([paths.home, paths.projectAnchor("seulgae-odyssey")])(
+  "사이드 프로젝트가 OFF이면 홈 주소 %s에서 카드와 탐색 메뉴를 숨긴다",
+  async (path) => {
+    await renderAt(path);
+    expect(screen.queryByRole("button", { name: "사이드 프로젝트" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("region", { name: "Side Projects" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Side Projects" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "사이드" })).not.toBeInTheDocument();
+  },
+);
+
+test.each([paths.sideProjectDetail(), paths.projectDetail("seulgae-odyssey")])(
+  "사이드 프로젝트가 OFF이면 상세 주소 %s를 열어도 404를 표시한다",
+  async (path) => {
+    await renderAt(path);
+    expect(await screen.findByRole("heading", { name: "요청한 프로젝트를 찾을 수 없습니다." })).toBeInTheDocument();
+  },
+);
+
+test("사이드 프로젝트가 ON이면 카드 해시로 접속했을 때 해당 메뉴가 활성화된다", async () => {
+  siteConfig.sideProjects = "ON";
   await renderAt(paths.projectAnchor("seulgae-odyssey"));
   expect(screen.getByRole("region", { name: "Side Projects" })).toBeInTheDocument();
   expect(screen.getByRole("link", { name: "Side Projects" })).toHaveAttribute("aria-current", "location");
 });
 
 test.each(["seulgae-tech-lab", "seulgae-odyssey"])("%s 기존 상세 주소는 통합 상세의 해당 서비스로 이동한다", async (slug) => {
+  siteConfig.sideProjects = "ON";
   await renderAt(paths.projectDetail(slug));
   const activeProject = sideProjects.find((project) => project.slug === slug);
   expect(await screen.findByRole("heading", { level: 1, name: sideProjectInfrastructure.title })).toBeInTheDocument();
@@ -658,11 +675,11 @@ test.each(["seulgae-tech-lab", "seulgae-odyssey"])("%s 기존 상세 주소는 �
   });
   await userEvent.click(screen.getByRole("link", { name: /프로젝트 목록/ }));
   expect(window.location.hash).toBe("#side-projects");
-  expect(screen.getByRole("button", { name: "사이드 프로젝트" })).toHaveAttribute("aria-expanded", "true");
   expect(screen.getByRole("link", { name: "Side Projects" })).toHaveAttribute("aria-current", "location");
 });
 
 test("서비스 체험 창은 버튼을 누른 서비스만 불러오고 닫을 때 프레임을 제거한다", async () => {
+  siteConfig.sideProjects = "ON";
   await renderAt(paths.sideProjectDetail());
 
   for (const project of sideProjects) {

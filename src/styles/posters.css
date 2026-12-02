@@ -1269,18 +1269,6 @@
   text-decoration: none;
 }
 .side-project-link:hover { background: var(--accent-soft); }
-.side-project-toggle {
-  align-self: flex-start;
-  background: var(--surface);
-  cursor: pointer;
-}
-.side-project-toggle span {
-  min-width: 3em;
-  border-radius: var(--radius-pill);
-  background: var(--line-soft);
-  text-align: center;
-}
-.side-project-toggle[aria-expanded="true"] span { background: var(--accent-soft); }
 .side-project-detail-links { display: flex; flex-wrap: wrap; gap: 8px 16px; }
 .side-project-detail-links a { display: inline-flex; align-items: center; gap: 4px; color: var(--accent-ink); font-weight: 700; }
 .side-project-feature-columns {
