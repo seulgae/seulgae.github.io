@@ -161,7 +161,7 @@ const projects = [
         title: "대용량 데이터 조회 병렬화 및 응답 시간 단축",
         detail:
           "서비스 계층으로 연관 조회·결과 조립 로직 통합, 병렬 스트림 적용으로 조회 대기 시간 및 API 응답 속도 개선",
-        result: "API 응답 시간 약 98% 단축 (약 480,000ms → 10,000ms 이내)",
+        result: "API 응답 시간 약 98% 단축 (약 8분 → 10초 이내)",
         relatedPosts: [
           { slug: "mybatis-builder-parallel-refactoring", label: "DB 100만 건 환경의 조회 병렬화" },
         ],

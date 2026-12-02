@@ -20,7 +20,7 @@ const caseContext = {
   },
   "대용량 데이터 조회 병렬화 및 응답 시간 단축": {
     title: "연관 조회의 순차 대기를 병렬 처리로 개선",
-    problem: ["1만 건으로 시작한 테스트에서는 드러나지 않던 지연이, DB 전체에 운영 규모의 테스트 데이터 100만 건을 적재한 뒤 발생했습니다.", "API를 호출한 시점부터 응답 완료까지 약 480,000ms가 걸려 조회 흐름을 개선해야 했습니다."],
+    problem: ["1만 건으로 시작한 테스트에서는 드러나지 않던 지연이, DB 전체에 운영 규모의 테스트 데이터 100만 건을 적재한 뒤 발생했습니다.", "API를 호출한 시점부터 응답 완료까지 약 8분이 걸려 조회 흐름을 개선해야 했습니다."],
     actions: ["반복되는 연관 조회와 결과 조립을 서비스 계층으로 모아 처리 흐름을 정리.", "병렬 스트림으로 독립적인 조회의 DB 대기 시간을 중첩하고, API 호출부터 응답 완료까지의 시간을 비교."],
     note: "SQL 호출 수를 줄인 성과가 아니라, 당시 순차 조회를 병렬화한 결과입니다.",
   },
@@ -34,7 +34,7 @@ const caseContext = {
 /**
  * 아바쿠스 프로젝트의 담당 업무, 아키텍처와 개선 결과를 표시합니다.
  * @author seulgae
- * @version 1.0, 화면 역할과 사용 방법 문서화
+ * @version 1.0, 조회 응답 시간을 분과 초로 표시
  * @see "../data/projects.js"
  * @param {object} props 컴포넌트 속성
  * @param {object} props.project 프로젝트 정보
@@ -44,7 +44,7 @@ const caseContext = {
 export default function AbacusProjectDetail({ project, showMobileBack = false }) {
   const platformOnly = project.slug === "cloudxper-billing";
   const metrics = platformOnly
-    ? [["대용량 조회 API", "480,000ms → 10,000ms 이내"], ["권한 조회", "반복 호출 → Redis 재사용"]]
+    ? [["대용량 조회 API", "약 8분 → 10초 이내"], ["권한 조회", "반복 호출 → Redis 재사용"]]
     : [["주간 연동 오류", "약 70건 → 5건"], ["인코딩 오류", "95% 감소"], ["신규 연동 실패율", "5% 미만 유지"]];
 
   return (
