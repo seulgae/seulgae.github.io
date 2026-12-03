@@ -39,13 +39,13 @@ const diagrams = {
       summary: "원부_table → Kafka → GW → gw_table → Redis DTO → 매핑 메타데이터 → 응용_table. GW가 수신한 데이터를 응용 table의 이력 형태로 변환해 gw_table에 적재하고, Redis 키 매핑으로 DTO를 조립한 뒤 메타테이블에 등록된 변환 함수(SUBSTRB 등)를 적용해 응용_table에 반영합니다.",
       zones: [{ x: 440, y: 30, w: 515, h: 400, label: "담당 영역 · 서비스 도메인 GW", owned: true }],
       nodes: [
-        node("publisher", 20, 98, 170, "원부 발행 파트", ["원부_table 변경 발행", "원부 파트 PK · 컬럼"], null, "원부 발행 파트가 원부_table의 변경을 이벤트로 발행합니다. 응용 파트와 PK·컬럼 구성이 달라 GW에서 변환해 연계합니다."),
+        node("publisher", 20, 98, 170, "원부 발행 파트", ["유큐브 화면 입력 (MS949)", "원부_table 변경 발행"], null, "유큐브 화면에서 입력한 값이 원부_table에 반영되고, 그 변경이 이벤트로 발행됩니다. 화면은 MS949로 한글을 2바이트로 세어 길이를 검증합니다. 응용 파트와 PK·컬럼 구성이 달라 GW에서 변환해 연계합니다."),
         node("kafka", 240, 98, 160, "Apache Kafka", ["테이블 / 도메인 토픽", "Pub · Sub 이벤트 전달"], "apachekafka", "Producer가 payload를 발행하고 GW가 토픽을 구독합니다. Redis는 이 메시지를 전달하는 큐가 아니라 키 매핑과 DTO 조립에 쓰는 저장소입니다."),
         node("gw", 460, 98, 220, "Spring Boot 2.x", ["Dispatcher → 변환 서비스", "MyBatis · INS/UPD/MER/DEL"], "spring", "Dispatcher가 MNO/MVNO를 분기하고 AbstractGwService의 구현체가 원천을 해석해 대상 데이터로 변환합니다. 이 연동 로직의 개발·유지보수와 정합성 대응을 담당했습니다.", true),
         node("gwtable", 740, 98, 200, "gw_table", ["응용 table 이력 형태로", "변환해 적재"], null, "수신한 원부 데이터를 응용 table의 이력 구조에 맞게 변환해 gw_table에 적재합니다.", true, "database"),
         node("redis", 740, 296, 200, "Redis · DTO 조립", ["원부 · 응용 컬럼 key 매핑", "DTO 임시 필드로 컬럼 맞춤"], "redis", "Redis에서 원부·응용 컬럼 key 매핑을 조회해 양쪽 PK를 기준으로 DTO를 조립합니다. 컬럼이 바로 대응하지 않으면 DTO의 임시 필드로 맞춥니다.", true, "database"),
         node("metadata", 460, 296, 190, "매핑 메타데이터", ["1:1 / 1:N · join 조건", "변환 함수명 상수 등록"], null, "토픽·이벤트 필드·원천/대상 컬럼, 1:1 / 1:N 관계와 join 조건을 테이블로 관리하고, 컬럼별로 적용할 변환 함수명(SUBSTRB 바이트 보정 등)을 상수값으로 등록합니다. GW의 Java 로직이 이 값을 읽어 해당 함수를 실행한 뒤 응용_table에 반영합니다. 신규 연계는 매핑 등록과 DTO·의존성 배포를 함께 처리했습니다.", true, "database"),
-        node("target", 200, 296, 200, "응용 파트 DB", ["응용_table · PK · 컬럼", "Oracle / MySQL 연동 환경"], "oracle", "변환이 끝난 데이터를 응용 파트의 PK와 컬럼에 맞춰 응용_table에 반영합니다.", false, "database"),
+        node("target", 200, 296, 200, "응용 파트 DB", ["응용_table · PK · 컬럼", "Oracle · 바이트 기준 컬럼"], "oracle", "변환이 끝난 데이터를 응용 파트의 PK와 컬럼에 맞춰 응용_table에 반영합니다.", false, "database"),
       ],
       edges: [
         edge("publisher", "kafka", "M190 152 H240", "① Pub", 215, 138),

@@ -121,7 +121,7 @@ const projects = [
         title: "GW 연동 데이터 검증 공통화 및 정합성 대응",
         architectureSlug: "lgu-billing-gw",
         detail:
-          "Oracle ↔ MySQL 연동의 문자셋·바이트 길이 문제를 Java 변환 로직과 Subscriber 검증으로 개선, 연동 검증 로직을 공통 모듈로 표준화하여 신규 연동 추가 시 자동 적용",
+          "유큐브 화면(MS949)과 응용 DB의 인코딩 차이로 생긴 바이트 길이 초과를 Java 변환 로직과 Subscriber 검증으로 개선, 연동 검증 로직을 공통 모듈로 표준화하여 신규 연동 추가 시 자동 적용",
         result: "인코딩 오류 95% 감소, 신규 연동 실패율 5% 미만 유지",
         relatedPosts: [
             { slug: "gw-encoding-byte-length-validation", label: "문자셋 차이와 Java 바이트 길이 보정" },
