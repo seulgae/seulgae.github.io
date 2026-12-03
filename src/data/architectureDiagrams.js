@@ -138,10 +138,10 @@ const diagrams = {
       zones: [{ x: 20, y: 24, w: 270, h: 555, label: "인터넷망 · 대민 서비스" }, { x: 670, y: 24, w: 270, h: 555, label: "업무망 · 내부 업무" }],
       nodes: [
         node("publicweb", 46, 84, 218, "WEB · 인터넷망", ["대민 웹 요청 진입", "Linux 서버"], "linux", "인터넷망의 대민 요청을 받아 업무 서비스로 전달합니다."),
-        node("publicwas", 46, 266, 218, "WAS · 업무 서비스", ["eGovFrame 4.1 · JSP", "JSTL · jQuery · MyBatis"], "java", "JSP·jQuery 화면과 eGovFrame 기반 업무 서비스입니다. 공통 사용 WAS는 Tomcat 9 / JBoss지만 각 망의 제품별 배치 정보는 없어 여기서는 WAS로 표기합니다."),
+        node("publicwas", 46, 266, 218, "WAS · 업무 서비스", ["eGovFrame 4.1 · JSP", "JSTL · jQuery · MyBatis"], "java", "JSP·jQuery 화면과 eGovFrame 기반 업무 서비스입니다. 공통 사용 WAS는 Tomcat 9 / JBoss지만 각 망의 제품별 배치 정보는 없어 여기서는 WAS로 표기합니다.", true),
         node("publicdb", 46, 446, 218, "CUBRID · 인터넷망", ["게시물 · 첨부파일 데이터", "명시적 컬럼 조회·반영"], null, "망간 동기화 대상 데이터입니다. 원본 존재 여부를 확인한 뒤 대상 MERGE를 수행해 빈 원본으로 인한 NULL 덮어쓰기를 방지합니다.", false, "database"),
         node("internalweb", 696, 84, 218, "WEB · 업무망", ["내부 업무 요청 진입", "Linux 서버"], "linux", "업무망의 내부 요청을 받아 업무 서비스로 전달합니다."),
-        node("internalwas", 696, 266, 218, "WAS · 업무 서비스", ["eGovFrame 4.1 · JSP", "Jasypt · MyBatis"], "java", "기능 개발·오류 분석·보안 조치를 수행한 업무 계층입니다. Jasypt 공통 유틸은 환경별 계정 정보 보호에 사용했습니다."),
+        node("internalwas", 696, 266, 218, "WAS · 업무 서비스", ["eGovFrame 4.1 · JSP", "Jasypt · MyBatis"], "java", "기능 개발·오류 분석·보안 조치를 수행한 업무 계층입니다. Jasypt 공통 유틸은 환경별 계정 정보 보호에 사용했습니다.", true),
         node("internaldb", 696, 446, 218, "CUBRID · 업무망", ["업무 데이터 · 동기화 이력", "Damo 개인정보 암호화"], null, "업무 데이터와 동기화 이력을 저장하며, 조회 실행계획 분석과 인덱스 튜닝을 수행했습니다.", false, "database"),
         node("sync", 364, 446, 232, "업무망 연계 · sync 매핑", ["업무망에서 대민망 조회", "대민 데이터 매핑·반영"], "java", "기존 연계 Service 인터페이스를 유지하면서 DAO·MyBatis Mapper를 정적 statement로 개선했습니다.", true),
         node("security", 364, 206, 232, "보안 개선 지점", ["CodeRay SAST → 재검증", "SQL 바인딩 · Jasypt · Damo"], null, "CodeRay 358→4건, 웹 취약점과 SQL Injection 개선, 계정 정보 보호 및 개인정보 암호화를 수행했습니다. 운영 데이터 흐름과 구분된 개선 범위입니다.", true),
