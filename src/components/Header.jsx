@@ -133,11 +133,6 @@ function Header({ sections, activeSection, navigateToSection, theme, toggleTheme
                   </li>
                 );
               })}
-              <li>
-                <NavLink to={paths.release} className={({ isActive }) => (isActive ? "active" : undefined)}>
-                  Release
-                </NavLink>
-              </li>
             </ul>
           </div>
 
