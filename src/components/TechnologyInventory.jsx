@@ -21,20 +21,40 @@ export const inventoryOnlySkills = [
 /**
  * 프로젝트 skills에는 있지만 About 기술 인벤토리에서는 숨길 기술입니다.
  * 프로젝트 상세의 "사용 기술"에는 그대로 표시됩니다.
+ *   - React: CloudXper에서 사용했지만 AI 의존도가 높고 생명주기·DOM을 설명하기 어려워 보유 기술에서는 제외
+ *   - eGovFrame 4.1: Spring 기반 프레임워크라 인벤토리에서는 Spring으로 충분
  */
-const inventoryExcludedSkills = new Set(["SonarQube", "Swagger"]);
+const inventoryExcludedSkills = new Set(["SonarQube", "Swagger", "React", "eGovFrame 4.1"]);
+
+/**
+ * 실무에서 깊게 쓰지 않은 기술에 붙이는 숙련도 꼬리표입니다. 꼬리표가 없으면 실무 경험입니다.
+ * 기술 이름 옆에 작은 글자로 표시되고, 구조도 아래 범례(inventoryLevelLegend)로 뜻을 설명합니다.
+ * 이력서(profile.js techStack)에는 표시하지 않습니다.
+ */
+export const inventoryLevels = {
+  JPA: "기본",
+  JBoss: "운영",
+  GitHub: "개인",
+  "GitHub Actions": "개인",
+};
+
+export const inventoryLevelLegend = [
+  ["기본", "가볍게 사용 (LGU+ GW 연동 INS·UPD)"],
+  ["운영", "로그 확인 · 환경 변수 관리"],
+  ["개인", "개인 프로젝트에서 사용"],
+];
 
 // 영역에 등록하지 않은 기술은 기타 도구로 표시합니다.
 export const inventoryZones = {
-  client: { detail: "웹 화면 분석 및 서버 데이터 연동", label: "화면", items: ["React", "JSP/JSTL", "JavaScript/jQuery", "HTML/CSS"] },
+  client: { detail: "웹 화면 분석 및 서버 데이터 연동", label: "화면", items: ["JSP/JSTL", "JavaScript/jQuery", "HTML/CSS"] },
   server: { label: "서버 · 인프라", items: ["Linux", "Apache Tomcat 9", "JBoss"] },
-  application: { detail: "REST API 설계 및 업무 로직 구현", label: "애플리케이션", items: ["Java", "Spring", "JPA", "MyBatis"] },
+  application: { detail: "REST API 설계 및 업무 로직 구현", label: "애플리케이션", items: ["Java", "Spring", "MyBatis", "JPA"] },
   storage: { detail: "실행계획 분석과 인덱스 튜닝", label: "데이터 저장소", items: ["Oracle", "MySQL", "CUBRID"] },
   cache: { detail: "캐시 설계 · TTL 및 메모리 사용량 관리", label: "캐시", items: ["Redis"] },
   messaging: { detail: "메시지 구독 로직 구현 · Kafka 환경 구축", label: "메시징", items: ["Kafka"] },
-  vcs: { label: "형상 관리", items: ["GitHub", "GitLab", "SVN"] },
+  vcs: { label: "형상 관리", items: ["GitLab", "SVN", "GitHub"] },
   build: { label: "빌드", items: ["Maven", "Gradle"] },
-  deploy: { label: "배포 자동화", items: ["GitHub Actions", "Jenkins"] },
+  deploy: { label: "배포 자동화", items: ["GitHub Actions"] },
   analysis: { label: "보안 · 정적 분석", items: ["Jasypt", "CodeRay"] },
   monitoring: { label: "모니터링", items: ["WhaTap"] },
   ai: {
@@ -51,7 +71,6 @@ export const inventoryZones = {
 const technologyGroups = groupProjectTechnologies([...projects.flatMap((project) => project.skills), ...inventoryOnlySkills].map((group) => ({
   ...group,
   value: group.value.split(",").map((token) => token.trim()).filter((token) => !inventoryExcludedSkills.has(token)).join(", ")
-    .replace(/eGovFrame 4\.1/g, "JPA")
     // 인벤토리에서는 Spring Boot·Spring Batch(버전 표기 포함)를 Spring 하나로 합칩니다.
     // 같은 이름은 groupProjectTechnologies에서 한 번만 남습니다. 프로젝트 상세에는 원래 이름이 그대로 표시됩니다.
     .replace(/Spring (?:Boot|Batch)(?:\([^)]*\))?/g, "Spring")
@@ -67,7 +86,22 @@ const etcItems = [...iconCategoryOf.keys()].filter((name) => !placed.has(name));
 
 // 데스크톱 구조도와 모바일 표에서 같은 도구별 활용 설명을 사용합니다.
 function renderTechnology(name, usage) {
-  return <ProjectTechnologyItem key={name} name={name} category={iconCategoryOf.get(name)} detail={usage?.[name]} />;
+  return <ProjectTechnologyItem key={name} name={name} category={iconCategoryOf.get(name)} detail={usage?.[name]} level={inventoryLevels[name]} />;
+}
+
+/**
+ * 숙련도 꼬리표(기본·운영·개인)의 뜻을 한 줄로 설명합니다.
+ * @returns {import("react").ReactElement} 꼬리표 범례
+ */
+function LevelLegend() {
+  return (
+    <p className="stack-level-legend">
+      <span>표시 없음: 실무 경험</span>
+      {inventoryLevelLegend.map(([level, meaning]) => (
+        <span key={level}><span className="technology-level">{level}</span>{meaning}</span>
+      ))}
+    </p>
+  );
 }
 
 /**
@@ -152,7 +186,7 @@ export default function TechnologyInventory() {
       <header>
         <h2 id="technology-inventory-title">기술 인벤토리</h2>
       </header>
-      {mobile ? <InventoryTable /> : (
+      {mobile ? <><InventoryTable /><LevelLegend /></> : (
         <>
           <section className="stack-blueprint" aria-labelledby="stack-service-title">
             <h3 id="stack-service-title">보유 기술 아키텍처</h3>
@@ -169,6 +203,7 @@ export default function TechnologyInventory() {
                 <Zone id="messaging" icon={FiShare2} />
               </div>
             </div>
+            <LevelLegend />
           </section>
           <div className="stack-toolbelt">
             <section>

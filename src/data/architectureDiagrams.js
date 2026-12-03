@@ -66,7 +66,7 @@ const diagrams = {
     supporting: [
       { title: "연동 운영", tools: [["WhaTap", null], ["GW 모니터링", null]], text: "GW 오류 확인·WhaTap 분석 → 대응 매뉴얼·보정 스크립트 정비 → 일일 메일 보고 체계 구축·운영" },
       { title: "병행 개발 업무", tools: [["Spring Batch 4.x", "spring"], ["REST API · Swagger", null]], text: "배치·리포팅 자동화, 요금·위약금 조회 API 개발" },
-      { title: "빌드·운영 환경", tools: [["GitLab", "gitlab"], ["Maven", "maven"], ["Jenkins", "jenkins"], ["CentOS", "linux"]], text: "연동 서비스 빌드·배포 및 운영 도구" },
+      { title: "빌드·운영 환경", tools: [["GitLab", "gitlab"], ["Maven", "maven"], ["CentOS", "linux"]], text: "연동 서비스 빌드·배포 및 운영 도구" },
     ],
   },
   "cloudxper-billing": {
@@ -125,7 +125,7 @@ const diagrams = {
       ],
     }],
     supporting: [
-      { title: "빌드·품질 도구", tools: [["GitLab", "gitlab"], ["Gradle", "gradle"], ["Jenkins", "jenkins"], ["SonarQube", "sonarqube"]], text: "프로젝트 빌드·배포·코드 품질 점검에 사용한 도구" },
+      { title: "빌드·품질 도구", tools: [["GitLab", "gitlab"], ["Gradle", "gradle"], ["SonarQube", "sonarqube"]], text: "프로젝트 빌드·배포·코드 품질 점검에 사용한 도구" },
       { title: "개발·검증", tools: [["Swagger", null], ["DBeaver", null], ["Ubuntu", "linux"]], text: "API 성능 반복 확인 · DTO/Model/Service 컨벤션 작성·팀 공유" },
     ],
   },

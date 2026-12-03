@@ -72,12 +72,12 @@ const profile = {
     // 인벤토리 기술을 추가·삭제·이름 변경했다면 여기도 같이 고치세요. TechnologyInventory.test.jsx가 두 목록의 차이를 검사합니다.
     // 항목 구분자는 " · "입니다.
     techStack: [
-      ["Backend", "Java · Spring · JPA · MyBatis · Jasypt"],
+      ["Backend", "Java · Spring · MyBatis · JPA · Jasypt"],
       ["Messaging", "Kafka"],
       ["Database", "Oracle · MySQL · CUBRID · Redis"],
-      ["DevOps", "Linux · Apache Tomcat 9 · JBoss · GitHub Actions · Jenkins · WhaTap"],
+      ["DevOps", "Linux · Apache Tomcat 9 · JBoss · GitHub Actions · WhaTap"],
       ["Tools", "Maven · Gradle · GitHub · GitLab · SVN · CodeRay"],
-      ["Frontend", "React · JSP/JSTL · JavaScript/jQuery · HTML/CSS"],
+      ["Frontend", "JSP/JSTL · JavaScript/jQuery · HTML/CSS"],
       ["AI Tools", "Claude · ChatGPT · Gemini"],
     ],
   },
@@ -124,7 +124,7 @@ const profile = {
   // 출력용 이력서(/resume)의 기술 스택 표가 동일한 단일 출처에서 파생됩니다.
   techStack: [
     ...skillCompetencies.map((group) => ({ label: group.resumeLabel, items: group.items })),
-    { label: "개발 도구", items: ["Git / SVN", "Maven / Gradle", "Jenkins", "GitLab", "SonarQube", "Swagger"] },
+    { label: "개발 도구", items: ["Git / SVN", "Maven / Gradle", "GitLab", "SonarQube", "Swagger"] },
   ],
 };
 
