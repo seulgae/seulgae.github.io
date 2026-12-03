@@ -120,7 +120,7 @@ export default function ReleasePage() {
       <main className="release-page">
         <h1 className="release-sr">Release</h1>
         <Link to={paths.home} className="release-home" aria-label="포트폴리오로 돌아가기">
-          <BrandSignature />
+          <BrandSignature context="release" />
         </Link>
 
         <section className="release-screen">
