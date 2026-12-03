@@ -205,9 +205,12 @@ export default function ReleasePage() {
                 onClick={() => select(post.slug)}
                 onDoubleClick={() => setOpenSlug(post.slug)}
               >
-                <span className="release-paper-no">{String(index + 1).padStart(2, "0")}</span>
-                <span className="release-paper-lines" aria-hidden="true"><i /><i /><i /><i /><i /></span>
-                <span className="release-paper-title">{post.title}</span>
+  {/* 버튼은 마우스 영역으로 고정, 안쪽 sheet만 떠오르고 커집니다 (release.css 참고) */}
+                <span className="release-paper-sheet">
+                  <span className="release-paper-no">{String(index + 1).padStart(2, "0")}</span>
+                  <span className="release-paper-lines" aria-hidden="true"><i /><i /><i /><i /><i /></span>
+                  <span className="release-paper-title">{post.title}</span>
+                </span>
               </button>
             ))}
           </div>
