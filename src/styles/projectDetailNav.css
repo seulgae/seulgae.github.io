@@ -1,4 +1,4 @@
-.project-detail-layout { display: grid; grid-template-columns: 174px minmax(0, 1fr); align-items: start; gap: 24px; width: min(90rem, 94vw); margin: 24px auto 48px; }
+.project-detail-layout { display: grid; grid-template-columns: 236px minmax(0, 1fr); align-items: start; gap: 24px; width: min(90rem, 94vw); margin: 24px auto 48px; }
 .project-detail-layout > .project-case-page { width: 100%; min-width: 0; }
 .project-detail-sidebar { position: sticky; top: calc(var(--header-height) + 24px); padding: 14px 0; }
 .project-detail-nav-label { margin: 0 0 14px 12px; font-size: .73rem; font-weight: 650; color: var(--muted); }

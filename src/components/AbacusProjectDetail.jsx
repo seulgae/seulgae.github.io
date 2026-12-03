@@ -85,7 +85,7 @@ export default function AbacusProjectDetail({ project, showMobileBack = false })
 
       <section className="project-case-section" id="architecture" aria-labelledby="architecture-title">
         <p className="project-case-kicker">03 · ARCHITECTURE</p>
-        <div className="project-case-section-heading"><PosterHeading titleId="architecture-title" title="시스템 아키텍처 및 개선 사례" helpText="구성 요소를 누르면 연결된 흐름과 역할을 볼 수 있습니다. 모바일에서는 구성 요소와 연결 흐름을 세로로 확인할 수 있습니다." /></div>
+        <div className="project-case-section-heading"><PosterHeading titleId="architecture-title" title="시스템 구조 · 문제 해결 사례" helpText="구성 요소를 누르면 연결된 흐름과 역할을 볼 수 있습니다. 모바일에서는 구성 요소와 연결 흐름을 세로로 확인할 수 있습니다." /></div>
         <div className="project-case-studies" id="cases">{project.achievements.map((achievement, index) => {
           const context = caseContext[achievement.title];
           return <Fragment key={achievement.title}>
