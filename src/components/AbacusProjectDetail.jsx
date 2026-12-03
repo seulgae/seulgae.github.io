@@ -19,15 +19,16 @@ const caseContext = {
     actions: ["Redis의 컬럼 매핑과 메타 테이블을 기준으로 발행 값을 응용 테이블에 맞게 변환하고, 필요한 중간 값은 DTO 필드로 조립.", "대상 컬럼의 바이트 길이에 맞추는 Java 함수를 공통 모듈로 만들고, 메타데이터에 함수명을 등록해 해당 컬럼의 연동에 적용.", "데이터 관리 제약으로 모든 컬럼에 일괄 적용하지는 못했으며, 남은 예외는 담당 파트와 확인·조치."],
   },
   "대용량 데이터 조회 병렬화 및 응답 시간 단축": {
-    title: "건별 반복 조회를 IN 조건 조회와 병렬 스트림으로 개선",
-    problem: ["개발 단계의 테스트 데이터(1만 건 안팎)에서는 응답이 5초 이내였지만, 권한 목록을 외부 API(전체 목록 URL 하나, 100만 건 이상)로 받아 DB에 적재한 뒤에는 건별 조회가 쌓여 응답이 10분 이상 걸렸습니다.", "청구 그룹 세부 정보를 항목마다 하나씩 조회하던 구조를 개선해야 했습니다."],
-    actions: ["반복되는 연관 조회와 결과 조립을 서비스 계층으로 모아 처리 흐름을 정리.", "청구 목록 조회에 IN 조건과 MyBatis foreach 동적 쿼리를 적용하고 병렬 스트림을 적용해, API 호출부터 응답 완료까지의 시간을 비교."],
+    title: "사용자 권한 키를 IN 조건으로 넘겨 청구 세부 그룹 조회 개선",
+    problem: ["DB에 적재한 1만 건 규모의 권한 데이터로 테스트할 때는 권한 키가 많지 않아 응답이 정상 범위였습니다.", "외부 API로 요건이 바뀌어 사용자의 권한 키가 많아지자, 사용자 전체 권한 → 청구 그룹 → 청구 상세 그룹 → 청구 세부 그룹으로 내려가는 조회에서, 마지막 명단 조회가 권한 키마다 건별로 반복되어 응답이 10초 정도 걸렸습니다."],
+    actions: ["Redis에서 꺼낸 로그인 사용자의 권한 키를 IN 조건과 MyBatis foreach 동적 쿼리로 넘겨, 건별 반복 조회를 한 번의 조회로 변경.", "조회 결과 처리에 병렬 스트림을 적용하고, API 호출부터 응답 완료까지의 시간을 비교."],
     note: "IN 조회와 병렬 스트림의 효과를 따로 나눠 측정한 기록은 없어, 개선 폭을 병렬 스트림만의 성과로 설명하지 않습니다.",
   },
   "로그인 권한 조회 캐시 구현 및 응답 개선": {
-    title: "반복되는 권한 API 호출을 Redis 재사용으로 개선",
-    problem: ["사용자 권한을 확인하기 위해 같은 권한 API를 반복 호출하면서 화면·목록 조회에 대기 시간이 쌓였습니다."],
-    actions: ["로그인·재로그인 시 권한 API에서 가져온 사용자 권한을 Redis에 저장·갱신.", "이후 요청에서는 저장된 권한을 재사용하고, 해당 권한으로 조회 가능한 업무 목록을 반환하도록 처리."],
+    title: "외부 권한 API 호출을 로그인 시 한 번으로 줄이는 Redis 캐시(TTL 12시간)",
+    problem: ["처음에는 권한 목록을 DB에 적재해 두고 조회했고, 개발 단계에서 1만 건 규모로 세부 조회까지 테스트했을 때 응답 속도는 정상 범위였습니다.", "요건이 바뀌어 권한 목록을 외부 API에서 받게 되었는데, 이 API는 조건 없이 전체 목록(100만 건 이상)을 주는 URL 하나뿐이라, 로그인할 때마다 이 목록을 받아 권한을 찾으면 10분 이상 걸렸습니다."],
+    actions: ["로그인 시 Redis 권한 캐시를 먼저 확인하고, 캐시가 없을 때만 외부 권한 API를 호출해 전체 목록을 적재(TTL 12시간).", "이후 로그인과 페이지 전환에서는 외부 API를 다시 부르지 않고, 캐시에서 로그인 사용자의 권한을 꺼내 청구 그룹 조회에 사용.", "처음 적재하는 로그인은 1분 15초 정도, 적재된 뒤의 로그인은 5초 이내."],
+    note: "전체 목록을 한 키에 담아 통째로 읽으면(HGETALL) 건수가 많을 때 Redis가 멈출 수 있어, 지금 다시 한다면 사용자별 키로 나눠 저장하고 적재 중복을 막는 락을 두겠습니다.",
   },
 };
 
@@ -44,7 +45,7 @@ const caseContext = {
 export default function AbacusProjectDetail({ project, showMobileBack = false }) {
   const platformOnly = project.slug === "cloudxper-billing";
   const metrics = platformOnly
-    ? [["대용량 조회 API", "10분 이상 → 5초 이내"], ["권한 조회", "반복 호출 → Redis 재사용"]]
+    ? [["로그인 권한 조회", "10분 이상 → 5초 이내"], ["청구 목록 조회", "10초 → 3초 이내"]]
     : [["주간 연동 오류", "약 70건 → 5건"], ["인코딩 오류", "95% 감소"], ["신규 연동 실패율", "5% 미만 유지"]];
 
   return (
@@ -78,7 +79,7 @@ export default function AbacusProjectDetail({ project, showMobileBack = false })
             <div><h3>빌링 · 청구 서비스와 배치</h3><p>청구 도메인의 업무 기능, Spring 기반 배치와 API 서비스를 개발·유지보수합니다.</p><p>청구·과금 운영 일정에 맞춰 연동 상태를 점검하고 오류에 대응합니다.</p></div>
           </>}
           {platformOnly && <><div><h3>CloudXper 플랫폼 고도화 · 기업별 대여·청구 관리</h3><p>저장소 대여 내역과 기업별 청구 정보를 관리하는 서비스입니다.</p><p>가입·청구·상품·공통 조회 API와 청구 산정 결과를 조회하는 SQL을 구현했습니다.</p></div>
-          <div><h3>CloudXper 플랫폼 고도화 · 사용자 권한 기반 조회</h3><p>권한 API에서 가져온 사용자 권한을 기준으로 조회 가능한 목록을 제공합니다.</p><p>로그인·재로그인 시 Redis 권한 정보를 갱신하고 이후 요청에서 재사용합니다.</p></div></>}
+          <div><h3>CloudXper 플랫폼 고도화 · 사용자 권한 기반 조회</h3><p>외부 권한 API의 전체 목록을 Redis에 캐시하고(TTL 12시간), 로그인 사용자의 권한을 기준으로 조회 가능한 목록을 제공합니다.</p><p>사용자 전체 권한 → 청구 그룹 → 청구 상세 그룹 → 청구 세부 그룹 순으로 단계 조회합니다.</p></div></>}
         </div>
       </section>
 
@@ -89,10 +90,10 @@ export default function AbacusProjectDetail({ project, showMobileBack = false })
           const context = caseContext[achievement.title];
           return <Fragment key={achievement.title}>
             {!platformOnly && index === 0 && <InlineProjectArchitecture slug="lgu-billing-gw" label="Kafka GW" figureIds={["gw-events"]} showHelp={false} />}
-            {platformOnly && index === 0 && <InlineProjectArchitecture slug="cloudxper-billing" label="플랫폼 고도화" figureIds={["cloud-request"]} showHelp={false} />}
+            {platformOnly && index === 0 && <InlineProjectArchitecture slug="cloudxper-billing" label="권한 캐시" figureIds={["cloud-request"]} showHelp={false} />}
             <article className="project-case-study">
             <header><span>CASE 0{index + 1} · {index < 2 && !platformOnly ? "GW 연동" : "CloudXper 플랫폼 고도화"}</span><h3>{context.title}</h3></header>
-            {achievement.title === "대용량 데이터 조회 병렬화 및 응답 시간 단축" && <InlineProjectArchitecture slug="cloudxper-billing" label="조회 병렬화" figureIds={["cloud-performance"]} showHelp={false} />}
+            {achievement.title === "대용량 데이터 조회 병렬화 및 응답 시간 단축" && <InlineProjectArchitecture slug="cloudxper-billing" label="단계 조회" figureIds={["cloud-performance"]} showHelp={false} />}
             <div className="project-case-step"><h4>발생한 문제</h4>{context.problem.map((line) => <p key={line}>{line}</p>)}</div>
             <div className="project-case-step"><h4>해결 과정</h4>
               <ProjectRelatedPosts layout="actions" posts={achievement.relatedPosts} />
