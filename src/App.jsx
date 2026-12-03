@@ -64,10 +64,12 @@ function App() {
           </Route>
 
           {/* 메인 포트폴리오 공간 (/ 원페이지 포스터 스트림 + /resume 인쇄용 이력서) */}
+          {/* 릴리스는 헤더·푸터 없이 원이 중심인 단독 화면 */}
+          <Route path={paths.release} element={<ReleasePage />} />
+
           <Route element={<PortfolioLayout />}>
             <Route path={paths.home} element={<HomePage />} />
             <Route path={paths.resume} element={<ResumePage />} />
-            <Route path={paths.release} element={<ReleasePage />} />
             <Route path="/projects/:slug" element={<ProjectDetailPage />} />
 
             {/* 통합 전 개별 메뉴 경로 및 옛 경로로 들어온 방문자를 해당 포스터 섹션으로 연결 */}
