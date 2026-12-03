@@ -70,14 +70,6 @@ function AboutPoster() {
           >
             📚 기술 블로그 ↗
           </a>
-          <a
-            href={paths.release}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="contact-pill"
-          >
-            🗂️ Release ↗
-          </a>
           <Link to={paths.resume} className="contact-pill">
             🖨️ 출력용 이력서 (A4)
           </Link>
