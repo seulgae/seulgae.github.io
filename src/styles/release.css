@@ -1,4 +1,51 @@
 /* Release — 정리를 마친 글만 원 위에 종이로 펼쳐 보여주는 화면 */
+
+/* 릴리스 노트 분위기: 포인트 색 없이 흑백만 사용 */
+.release-shell.portfolio-dark {
+  --bg: #000000;
+  --surface: #0a0a0a;
+  --surface-strong: #111111;
+  --surface-soft: #161616;
+  --line: #262626;
+  --line-soft: #1a1a1a;
+  --text: #f5f5f5;
+  --muted: #8a8a8a;
+  --accent: #ffffff;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(255, 255, 255, 0.08);
+  --accent-wash: rgba(255, 255, 255, 0.04);
+  --accent-tint: rgba(255, 255, 255, 0.14);
+  --accent-rule: rgba(255, 255, 255, 0.45);
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+  --shadow-hover: 0 8px 28px rgba(0, 0, 0, 0.7);
+  --shadow-strong: 0 18px 48px rgba(0, 0, 0, 0.85);
+}
+
+.release-shell.portfolio-light {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-strong: #ffffff;
+  --surface-soft: #f4f4f4;
+  --line: #e2e2e2;
+  --line-soft: #efefef;
+  --text: #0a0a0a;
+  --muted: #6e6e6e;
+  --accent: #000000;
+  --accent-ink: #000000;
+  --accent-soft: rgba(0, 0, 0, 0.05);
+  --accent-wash: rgba(0, 0, 0, 0.03);
+  --accent-tint: rgba(0, 0, 0, 0.1);
+  --accent-rule: rgba(0, 0, 0, 0.5);
+}
+
+.release-shell .brand-signature-brackets,
+.release-shell .brand-signature-context {
+  color: var(--text);
+}
+
+.release-shell .brand-signature-context {
+  font-style: italic;
+}
 .release-shell {
   min-height: 100vh;
   background: var(--bg);
