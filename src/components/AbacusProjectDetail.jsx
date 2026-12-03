@@ -9,7 +9,7 @@ import { paths } from "../routes";
 import abacusProjectDetails from "../data/abacusProjectDetails";
 
 /**
- * 아바쿠스 프로젝트의 담당 업무, 아키텍처와 개선 결과를 표시합니다.
+ * 애버커스 프로젝트의 담당 업무, 아키텍처와 개선 결과를 표시합니다.
  * @author seulgae
  * @version 1.1, 프로젝트별 문장과 그림 배치를 데이터 파일로 분리
  * @see "../data/projects.js"
