@@ -27,6 +27,7 @@
 .arch-node-owned .arch-node-bg { stroke: var(--arch-color); stroke-width: 2; }
 .arch-node:hover .arch-node-bg, .arch-node:focus-visible .arch-node-bg, .arch-node[aria-pressed="true"] .arch-node-bg { fill: var(--arch-wash); stroke: var(--arch-color); stroke-width: 3; }
 .arch-node:focus { outline: none; }
+.arch-decision-title { font-size: 13px; }
 .arch-node-title { font-size: 15px; font-weight: 750; fill: #192d40; }
 .arch-node-line { font-size: 12.5px; fill: #506174; }
 .arch-ownership { font-size: 11px; fill: var(--arch-color); font-weight: 700; }

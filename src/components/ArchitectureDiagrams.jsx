@@ -71,11 +71,16 @@ function Diagram({ figure, theme, expandable, showHelp }) {
         {figure.nodes.map((node) => <g key={node.id} transform={`translate(${node.x} ${node.y})`} className={`arch-node${node.owned ? " arch-node-owned" : ""}${selectedId && !connected.has(node.id) ? " arch-dim" : ""}`} role="button" tabIndex={0} aria-pressed={node.id === selectedId} aria-label={`${node.title} 역할 보기`} onClick={() => select(node.id)} onKeyDown={(event) => {
           if (event.key === "Enter" || event.key === " ") { event.preventDefault(); select(node.id); }
         }}>
+          {node.kind === "decision" ? <>
+            <polygon className="arch-node-bg" points={`${node.w / 2},0 ${node.w},${node.h / 2} ${node.w / 2},${node.h} 0,${node.h / 2}`} />
+            <text className="arch-node-title arch-decision-title" x={node.w / 2} y={node.h / 2 + 5} textAnchor="middle">{node.title}</text>
+          </> : <>
           <rect className="arch-node-bg" width={node.w} height={node.h} rx="10" />
           {node.logo ? <image href={`/tech-logos/${node.logo}.svg`} x="14" y="12" width={node.logo === "oracle" ? "68" : "29"} height="29" aria-hidden="true" /> : node.kind === "database" ? <g className="arch-glyph" aria-hidden="true"><path d="M15 19 V35 C15 42 43 42 43 35 V19" /><ellipse cx="29" cy="19" rx="14" ry="5" /><path d="M15 27 C15 34 43 34 43 27" /></g> : <g className="arch-glyph" aria-hidden="true"><rect x="15" y="14" width="29" height="23" rx="4" /><path d="M20 22 H38 M20 29 H33" /></g>}
           {node.owned && <text className="arch-ownership" x={node.w - 12} y="29" textAnchor="end">{figure.ownershipLabel ?? "담당 개선"}</text>}
           <text className="arch-node-title" x="14" y="59">{node.title}</text>
           {node.lines.map((line, index) => <text className="arch-node-line" key={line} x="14" y={80 + index * 17}>{line}</text>)}
+          </>}
         </g>)}
       </svg>
     );
