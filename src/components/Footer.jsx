@@ -1,10 +1,10 @@
-import { FaBlog, FaEnvelope, FaGithub, FaHome } from "react-icons/fa";
+import { FaBlog, FaEnvelope, FaGithub, FaHome, FaLayerGroup } from "react-icons/fa";
 import { paths } from "../routes";
 import profile from "../data/profile";
 import "../styles/footer.css";
 
 /**
- * 연락처와 GitHub 링크를 표시하고 현재 공간에서 블로그 또는 포트폴리오로 연결합니다.
+ * 연락처와 GitHub 링크를 표시하고 현재 공간에서 블로그 또는 포트폴리오, 릴리스로 연결합니다.
  * @author seulgae
  * @version 1.0, 화면 역할과 사용 방법 문서화
  * @see "../data/profile.js"
@@ -30,6 +30,9 @@ function Footer({ isBlog = false }) {
           >
             {isBlog ? <FaHome aria-hidden="true" /> : <FaBlog aria-hidden="true" />}
             {isBlog ? "Portfolio" : "Tech Blog"}
+          </a>
+          <a href={paths.release} target="_blank" rel="noopener noreferrer">
+            <FaLayerGroup aria-hidden="true" /> Release
           </a>
         </div>
         <div className="site-footer-meta">
