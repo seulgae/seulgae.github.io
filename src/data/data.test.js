@@ -4,6 +4,7 @@ import education from "./education";
 import awards from "./awards";
 import licenses from "./licenses";
 import profile, { getAge } from "./profile";
+import abacusProjectDetails from "./abacusProjectDetails";
 
 describe("projects", () => {
   test("slug는 중복되지 않고 URL로 쓸 수 있는 형태다", () => {
@@ -76,6 +77,18 @@ describe("profile", () => {
     profile.techStack.forEach((group) => {
       expect(group.label).toBeTruthy();
       expect(group.items.length).toBeGreaterThan(0);
+    });
+  });
+});
+
+describe("abacusProjectDetails", () => {
+  test("애버커스 프로젝트의 모든 성과에 상세 사례 문장이 있다", () => {
+    projects.filter((project) => project.companyId === "abacus").forEach((project) => {
+      const detail = abacusProjectDetails[project.slug];
+      expect(detail, project.slug).toBeDefined();
+      project.achievements.forEach((achievement) => {
+        expect(detail.cases[achievement.title], achievement.title).toBeDefined();
+      });
     });
   });
 });
