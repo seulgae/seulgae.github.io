@@ -4,6 +4,7 @@
 // figure: { label, figureIds } — figureBefore는 사례 카드 앞, figureInside는 사례 제목 아래에 그린다.
 const abacusProjectDetails = {
   "lgu-billing-gw": {
+    overviewTitle: "담당 시스템 소개",
     sectionTitle: "시스템 구조 · 문제 해결 사례",
     navLabel: "시스템 구조·문제 해결 사례",
     metrics: [["주간 연동 오류", "약 70건 → 5건"], ["인코딩 오류", "95% 감소"], ["신규 연동 실패율", "5% 미만 유지"]],
@@ -32,6 +33,7 @@ const abacusProjectDetails = {
     },
   },
   "cloudxper-billing": {
+    overviewTitle: "프로젝트 소개",
     sectionTitle: "시스템 구조 · 문제 해결 사례",
     navLabel: "시스템 구조·문제 해결 사례",
     metrics: [["로그인 권한 조회", "10분 이상 → 5초 이내"], ["청구 목록 조회", "10초 → 3초 이내"]],

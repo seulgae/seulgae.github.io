@@ -39,7 +39,7 @@ export default function AbacusProjectDetail({ project, showMobileBack = false })
       <ProjectSummaryTable project={project} metrics={detail.metrics} />
 
       <section className="project-case-section" id="overview" aria-labelledby="overview-title">
-        <p className="project-case-kicker">01 · OVERVIEW</p><h2 id="overview-title">프로젝트 소개</h2>
+        <p className="project-case-kicker">01 · OVERVIEW</p><h2 id="overview-title">{detail.overviewTitle}</h2>
         {detail.overview.map((line) => <p key={line}>{line}</p>)}
       </section>
 
