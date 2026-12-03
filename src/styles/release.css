@@ -1,54 +1,66 @@
 /* Release — 정리를 마친 글만 원 위에 종이로 펼쳐 보여주는 화면 */
+.release-shell {
+  min-height: 100vh;
+  background: var(--bg);
+}
+
 .release-page {
-  width: var(--page-width);
-  margin: 0 auto;
-  padding: calc(var(--header-height) + 48px) 0 96px;
   color: var(--text);
+}
+
+.release-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.release-home {
+  position: fixed;
+  top: 24px;
+  left: 32px;
+  z-index: 10;
+  color: var(--text);
+  text-decoration: none;
+  opacity: 0.7;
+  transition: opacity 0.2s ease;
+}
+
+.release-home:hover {
+  opacity: 1;
 }
 
 .release-kicker {
   margin: 0 0 8px;
   color: var(--accent-ink);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
 }
 
-.release-hero h1 {
-  margin: 0;
-  font-size: clamp(2.2rem, 5vw, 3.2rem);
-  letter-spacing: -0.02em;
-}
-
-.release-hero > p:last-child {
-  margin: 12px 0 0;
-  color: var(--muted);
-}
-
-.release-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 300px;
-  gap: 32px;
-  align-items: start;
-  margin-top: 24px;
+/* 원이 화면 한가운데, 카테고리는 오른쪽 */
+.release-screen {
+  position: relative;
+  min-height: 100vh;
 }
 
 /* ---------- 원과 종이 ---------- */
 .release-stage {
-  position: relative;
-  height: 540px;
+  position: absolute;
+  inset: 0;
   overflow: hidden;
   --hub-x: 50%;
-  --hub-y: 400px;
+  --hub-y: calc(50% + 100px);
 }
 
 .release-hub {
   position: absolute;
   left: var(--hub-x);
   top: var(--hub-y);
-  width: 220px;
-  height: 220px;
+  width: 260px;
+  height: 260px;
   display: grid;
   place-content: center;
   border: 1px solid var(--accent-rule);
@@ -92,11 +104,12 @@
   text-align: left;
   cursor: pointer;
   transform-origin: 50% 100%;
-  transform: rotate(var(--angle)) translateY(-118px);
+  transform: rotate(var(--angle)) translateY(-136px);
   transition:
     transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.3s ease,
-    border-color 0.3s ease;
+    border-color 0.3s ease,
+    opacity 0.3s ease;
   animation: release-deal 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
   animation-delay: calc(var(--order) * 70ms);
 }
@@ -107,7 +120,7 @@
   z-index: 3;
   border-color: var(--accent-rule);
   box-shadow: var(--shadow-strong);
-  transform: rotate(var(--angle)) translateY(-150px) scale(1.55);
+  transform: rotate(var(--angle)) translateY(-170px) scale(1.55);
 }
 
 .release-paper[aria-pressed="true"] {
@@ -166,6 +179,10 @@
   opacity: 1;
 }
 
+.release-paper.is-dimmed {
+  opacity: 0.25;
+}
+
 @keyframes release-deal {
   from {
     opacity: 0;
@@ -206,28 +223,56 @@
   font-weight: 700;
 }
 
-/* ---------- 오른쪽 미리보기 ---------- */
+/* ---------- 오른쪽: 카테고리 + 미리보기 ---------- */
 .release-side {
-  position: sticky;
-  top: calc(var(--header-height) + 24px);
+  position: absolute;
+  top: 50%;
+  right: clamp(24px, 5vw, 72px);
+  width: 260px;
   display: grid;
-  gap: 16px;
+  gap: 40px;
+  transform: translateY(-50%);
+  z-index: 5;
+}
+
+.release-categories {
+  display: grid;
+  border-top: 1px solid var(--line);
+}
+
+.release-categories button {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 12px 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.86rem;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.2s ease, padding 0.25s ease;
+}
+
+.release-categories button span:last-child {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.release-categories button:hover,
+.release-categories button[aria-pressed="true"] {
+  padding-left: 6px;
+  color: var(--text);
+}
+
+.release-categories button[aria-pressed="true"] span:last-child {
+  color: var(--accent-ink);
 }
 
 .release-preview {
-  min-height: 260px;
-  padding: 22px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-card);
-  background: var(--surface);
-  box-shadow: var(--shadow);
-  overflow: hidden;
-}
-
-.release-preview-empty {
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.92rem;
+  min-height: 200px;
 }
 
 .release-preview-card {
@@ -236,39 +281,37 @@
 
 .release-preview-card h2 {
   margin: 0;
-  font-size: 1.12rem;
-  line-height: 1.45;
+  font-size: 1.05rem;
+  line-height: 1.5;
 }
 
 .release-preview-summary {
-  margin: 12px 0 0;
+  margin: 10px 0 0;
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   line-height: 1.65;
 }
 
-.release-preview-date {
-  margin: 12px 0 0;
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-}
-
 .release-open {
-  margin-top: 18px;
-  padding: 9px 18px;
-  border: 1px solid var(--accent-rule);
-  border-radius: var(--radius-pill);
-  background: var(--accent-soft);
+  margin-top: 16px;
+  padding: 0 0 2px;
+  border: 0;
+  border-bottom: 1px solid var(--accent-rule);
+  background: none;
   color: var(--accent-ink);
   font: inherit;
+  font-size: 0.88rem;
   font-weight: 700;
   cursor: pointer;
-  transition: background 0.2s ease;
 }
 
-.release-open:hover {
-  background: var(--accent-tint);
+.release-open span {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.release-open:hover span {
+  transform: translateX(4px);
 }
 
 @keyframes release-slide {
@@ -278,31 +321,13 @@
   }
 }
 
-.release-counts {
-  margin: 0;
-  padding: 16px 22px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-card);
-  background: var(--surface);
-}
-
-.release-counts div {
-  display: flex;
-  justify-content: space-between;
-  padding: 5px 0;
-  font-size: 0.85rem;
-}
-
-.release-counts dt { color: var(--muted); }
-.release-counts dd { margin: 0; font-family: var(--font-mono); }
-
 /* ---------- 펼쳐지는 본문 ---------- */
 .release-reader {
   display: grid;
   grid-template-rows: 0fr;
   opacity: 0;
-  margin-top: 8px;
-  scroll-margin-top: calc(var(--header-height) + 16px);
+  padding: 0 20px;
+  scroll-margin-top: 16px;
   transition:
     grid-template-rows 0.6s cubic-bezier(0.22, 1, 0.36, 1),
     opacity 0.4s ease;
@@ -310,6 +335,8 @@
 
 .release-reader.is-open {
   grid-template-rows: 1fr;
+  /* 펼치는 즉시 스크롤할 자리를 확보해, 이동과 펼침이 함께 진행되게 함 */
+  min-height: 100vh;
   opacity: 1;
 }
 
@@ -320,7 +347,7 @@
 
 .release-reader-sheet {
   max-width: var(--prose-width);
-  margin: 24px auto 0;
+  margin: 0 auto 96px;
   padding: 40px 44px 56px;
   border: 1px solid var(--line);
   border-radius: var(--radius-card);
@@ -447,11 +474,15 @@
   border-top: 1px solid var(--line);
 }
 
+@media (max-width: 1100px) {
+  .release-stage { --hub-x: calc(50% - 140px); }
+}
+
 @media (max-width: 960px) {
-  .release-layout { grid-template-columns: 1fr; }
+  .release-screen { min-height: 0; padding: 88px 20px 40px; }
   .release-stage { display: none; }
   .release-list { display: block; }
-  .release-side { position: static; }
+  .release-side { position: static; width: auto; margin-top: 32px; transform: none; }
   .release-reader-sheet { padding: 28px 20px 40px; }
   .release-reader-head { flex-direction: column; }
 }

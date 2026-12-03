@@ -4,6 +4,8 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import rehypeSlug from "rehype-slug";
 import { getReleasePosts, loadPostBody } from "../lib/posts";
+import { useTheme } from "../hooks/useTheme";
+import BrandSignature from "../components/BrandSignature";
 import { paths } from "../routes";
 import "../styles/release.css";
 
@@ -97,12 +99,16 @@ function ReleaseReader({ post, open, onClose }) {
 }
 
 export default function ReleasePage() {
+  const theme = useTheme()?.[0] ?? "dark";
   const posts = useMemo(() => getReleasePosts(), []);
   const angles = useMemo(() => fanAngles(posts.length), [posts.length]);
+  const categories = useMemo(() => categoryCounts(posts), [posts]);
+  const [category, setCategory] = useState(null);
   const [selectedSlug, setSelectedSlug] = useState(null);
   const [openSlug, setOpenSlug] = useState(null);
   const selected = posts.find((post) => post.slug === selectedSlug) ?? null;
   const opened = posts.find((post) => post.slug === openSlug) ?? null;
+  const dimmed = (post) => category !== null && post.category?.subLabel !== category;
 
   const select = (slug) => {
     setSelectedSlug(slug);
@@ -110,76 +116,79 @@ export default function ReleasePage() {
   };
 
   return (
-    <main className="release-page">
-      <header className="release-hero">
-        <p className="release-kicker">RELEASE</p>
-        <h1>Release</h1>
-        <p>블로그에 쌓인 글 중, 직접 겪고 다시 정리해 내 것으로 만든 글만 모았습니다.</p>
-      </header>
+    <div className={`app-shell portfolio-shell portfolio-${theme} release-shell`}>
+      <main className="release-page">
+        <h1 className="release-sr">Release</h1>
+        <Link to={paths.home} className="release-home" aria-label="포트폴리오로 돌아가기">
+          <BrandSignature />
+        </Link>
 
-      <div className="release-layout">
-        <div className="release-stage" aria-label="릴리스 문서">
-          <div className="release-hub" aria-hidden="true">
-            <strong>{posts.length}</strong>
-            <span>released</span>
-          </div>
-          {posts.map((post, index) => (
-            <button
-              key={post.slug}
-              type="button"
-              className="release-paper"
-              style={{ "--angle": `${angles[index]}deg`, "--order": index }}
-              aria-pressed={post.slug === selectedSlug}
-              aria-label={post.title}
-              onClick={() => select(post.slug)}
-              onDoubleClick={() => setOpenSlug(post.slug)}
-            >
-              <span className="release-paper-no">{String(index + 1).padStart(2, "0")}</span>
-              <span className="release-paper-lines" aria-hidden="true"><i /><i /><i /><i /><i /></span>
-              <span className="release-paper-title">{post.title}</span>
-            </button>
-          ))}
-        </div>
-
-        <ul className="release-list">
-          {posts.map((post, index) => (
-            <li key={post.slug}>
-              <button type="button" aria-pressed={post.slug === selectedSlug} onClick={() => select(post.slug)}>
-                <span>{String(index + 1).padStart(2, "0")}</span>
-                {post.title}
+        <section className="release-screen">
+          <div className="release-stage" aria-label="릴리스 문서">
+            <div className="release-hub" aria-hidden="true">
+              <strong>{posts.length}</strong>
+              <span>release</span>
+            </div>
+            {posts.map((post, index) => (
+              <button
+                key={post.slug}
+                type="button"
+                className={`release-paper${dimmed(post) ? " is-dimmed" : ""}`}
+                style={{ "--angle": `${angles[index]}deg`, "--order": index }}
+                aria-pressed={post.slug === selectedSlug}
+                aria-label={post.title}
+                onClick={() => select(post.slug)}
+                onDoubleClick={() => setOpenSlug(post.slug)}
+              >
+                <span className="release-paper-no">{String(index + 1).padStart(2, "0")}</span>
+                <span className="release-paper-lines" aria-hidden="true"><i /><i /><i /><i /><i /></span>
+                <span className="release-paper-title">{post.title}</span>
               </button>
-            </li>
-          ))}
-        </ul>
-
-        <aside className="release-side">
-          <div className="release-preview" aria-live="polite">
-            {selected ? (
-              <div className="release-preview-card" key={selected.slug}>
-                <p className="release-kicker">{selected.category?.subLabel}</p>
-                <h2>{selected.title}</h2>
-                <p className="release-preview-summary">{selected.summary}</p>
-                <p className="release-preview-date">{selected.date}</p>
-                <button type="button" className="release-open" onClick={() => setOpenSlug(selected.slug)}>
-                  열기
-                </button>
-              </div>
-            ) : (
-              <p className="release-preview-empty">종이를 누르면 여기에서 미리 볼 수 있습니다.</p>
-            )}
-          </div>
-          <dl className="release-counts">
-            {categoryCounts(posts).map(([label, count]) => (
-              <div key={label}>
-                <dt>{label}</dt>
-                <dd>{count}</dd>
-              </div>
             ))}
-          </dl>
-        </aside>
-      </div>
+          </div>
 
-      <ReleaseReader post={opened} open={Boolean(opened)} onClose={() => setOpenSlug(null)} />
-    </main>
+          <ul className="release-list">
+            {posts.map((post, index) => (
+              <li key={post.slug}>
+                <button type="button" aria-pressed={post.slug === selectedSlug} onClick={() => select(post.slug)}>
+                  <span>{String(index + 1).padStart(2, "0")}</span>
+                  {post.title}
+                </button>
+              </li>
+            ))}
+          </ul>
+
+          <aside className="release-side">
+            <nav className="release-categories" aria-label="카테고리">
+              <button type="button" aria-pressed={category === null} onClick={() => setCategory(null)}>
+                <span>전체</span>
+                <span>{posts.length}</span>
+              </button>
+              {categories.map(([label, count]) => (
+                <button key={label} type="button" aria-pressed={category === label} onClick={() => setCategory(category === label ? null : label)}>
+                  <span>{label}</span>
+                  <span>{count}</span>
+                </button>
+              ))}
+            </nav>
+
+            <div className="release-preview" aria-live="polite">
+              {selected && (
+                <div className="release-preview-card" key={selected.slug}>
+                  <p className="release-kicker">{selected.category?.subLabel}</p>
+                  <h2>{selected.title}</h2>
+                  <p className="release-preview-summary">{selected.summary}</p>
+                  <button type="button" className="release-open" onClick={() => setOpenSlug(selected.slug)}>
+                    열기 <span aria-hidden="true">→</span>
+                  </button>
+                </div>
+              )}
+            </div>
+          </aside>
+        </section>
+
+        <ReleaseReader post={opened} open={Boolean(opened)} onClose={() => setOpenSlug(null)} />
+      </main>
+    </div>
   );
 }

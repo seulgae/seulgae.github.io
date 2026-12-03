@@ -29,14 +29,17 @@ describe("Release", () => {
 
     const papers = container.querySelectorAll(".release-paper");
     expect(papers).toHaveLength(getReleasePosts().length);
-    expect(screen.getByText("종이를 누르면 여기에서 미리 볼 수 있습니다.")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: new RegExp(first.category.subLabel) }));
+    expect(papers[0]).not.toHaveClass("is-dimmed");
+    expect([...papers].some((paper) => paper.classList.contains("is-dimmed"))).toBe(true);
 
     fireEvent.click(papers[0]);
     expect(papers[0]).toHaveAttribute("aria-pressed", "true");
     const preview = container.querySelector(".release-preview");
     expect(within(preview).getByRole("heading", { name: first.title })).toBeInTheDocument();
 
-    fireEvent.click(within(preview).getByRole("button", { name: "열기" }));
+    fireEvent.click(within(preview).getByRole("button", { name: /열기/ }));
     const reader = container.querySelector(".release-reader");
     expect(reader).toHaveClass("is-open");
     expect(await within(reader).findByRole("link", { name: "블로그에서 보기" })).toHaveAttribute("href", `/blog/${first.slug}`);
