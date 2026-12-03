@@ -96,7 +96,7 @@ const projects = [
     role: "SM/SI 서비스 개발 및 연동 시스템 유지보수",
     resumeKeyResult: "주간 연동 오류 약 70건 → 5건 · 인코딩 오류 95% 감소",
     skills: [
-      { label: "핵심 기술", value: "Java, Spring Boot(2.x.x), Spring Batch(4.x.x), MyBatis, Oracle, Redis, Kafka" },
+      { label: "핵심 기술", value: "Java, Spring Boot(2.x.x), Spring Batch(4.x.x), MyBatis, JPA, Oracle, Redis, Kafka" },
       { label: "개발 환경", value: "Linux(CentOS)" },
       { label: "개발 도구", value: "Maven, GitLab, Jenkins, Swagger" },
       { label: "모니터링", value: "WhaTap" },
