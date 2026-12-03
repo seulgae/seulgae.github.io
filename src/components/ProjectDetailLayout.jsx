@@ -18,8 +18,9 @@ const sideSections = [
 const sectionsFor = (slug) => {
   if (slug === "jeonse-support-system") return jeonseSections;
   if (slug === sideProjectsSlug) return sideSections;
-  const architectureLabel = abacusProjectDetails[slug]?.navLabel ?? "시스템 구조·문제 해결 사례";
-  return [overview, features, { id: "architecture", label: architectureLabel }, results];
+  const detail = abacusProjectDetails[slug];
+  const overviewSection = detail?.overviewTitle ? { ...overview, label: detail.overviewTitle } : overview;
+  return [overviewSection, features, { id: "architecture", label: detail?.navLabel ?? "시스템 구조·문제 해결 사례" }, results];
 };
 
 /**
