@@ -4,7 +4,7 @@
  * 화면 구성
  *   - 가운데: 원(hub) 위에 글 한 편당 종이 한 장을 부채꼴로 펼칩니다.
  *       · 마우스를 올리면 그 종이만 크게 확대되고, 떼면 다시 접힙니다.
- *       · 누르면 선택되어 살짝 올라온 채로 남고, 오른쪽에 미리보기가 나옵니다.
+ *       · 누르면 선택되어 살짝 올라온 채로 남고, 오른쪽 카테고리가 그 글의 분류로 바뀌며 미리보기가 나옵니다.
  *       · 더블클릭하면 바로 본문을 엽니다.
  *   - 오른쪽: 카테고리 목록(누르면 해당 종이만 강조)과 선택한 글의 미리보기·열기 버튼.
  *   - 아래: 열기를 누르면 본문이 블로그 글처럼 펼쳐집니다(ReleaseReader).
@@ -171,10 +171,12 @@ export default function ReleasePage() {
   const opened = posts.find((post) => post.slug === openSlug) ?? null;
   const dimmed = (post) => category !== null && post.category?.subLabel !== category;
 
+  // 종이(또는 목록)를 고르면 오른쪽 카테고리도 그 글의 분류로 자동으로 바뀝니다.
   // 다른 종이를 고르면 열려 있던 본문은 접습니다.
-  const select = (slug) => {
-    setSelectedSlug(slug);
-    if (openSlug && openSlug !== slug) setOpenSlug(null);
+  const select = (post) => {
+    setSelectedSlug(post.slug);
+    setCategory(post.category?.subLabel ?? null);
+    if (openSlug && openSlug !== post.slug) setOpenSlug(null);
   };
 
   return (
@@ -202,7 +204,7 @@ export default function ReleasePage() {
                 style={{ "--angle": `${angles[index]}deg`, "--order": index }}
                 aria-pressed={post.slug === selectedSlug}
                 aria-label={post.title}
-                onClick={() => select(post.slug)}
+                onClick={() => select(post)}
                 onDoubleClick={() => setOpenSlug(post.slug)}
               >
   {/* 버튼은 마우스 영역으로 고정, 안쪽 sheet만 떠오르고 커집니다 (release.css 참고) */}
@@ -219,7 +221,7 @@ export default function ReleasePage() {
           <ul className="release-list">
             {posts.map((post, index) => (
               <li key={post.slug}>
-                <button type="button" aria-pressed={post.slug === selectedSlug} onClick={() => select(post.slug)}>
+                <button type="button" aria-pressed={post.slug === selectedSlug} onClick={() => select(post)}>
                   <span>{String(index + 1).padStart(2, "0")}</span>
                   {post.title}
                 </button>

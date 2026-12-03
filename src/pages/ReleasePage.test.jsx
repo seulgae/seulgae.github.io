@@ -53,6 +53,16 @@ describe("Release", () => {
 
     fireEvent.click(papers[0]);
     expect(papers[0]).toHaveAttribute("aria-pressed", "true");
+
+    // 다른 분류를 골라 둔 상태에서 종이를 누르면 카테고리가 그 종이의 분류로 자동으로 바뀝니다.
+    const other = getReleasePosts().find((post) => post.category.subLabel !== first.category.subLabel);
+    const otherIndex = getReleasePosts().indexOf(other);
+    fireEvent.click(screen.getByRole("button", { name: new RegExp(other.category.subLabel) }));
+    expect(papers[0]).toHaveClass("is-dimmed");
+    fireEvent.click(papers[0]);
+    expect(screen.getByRole("button", { name: new RegExp(first.category.subLabel) })).toHaveAttribute("aria-pressed", "true");
+    expect(papers[0]).not.toHaveClass("is-dimmed");
+    expect(papers[otherIndex]).toHaveClass("is-dimmed");
     const preview = container.querySelector(".release-preview");
     expect(within(preview).getByRole("heading", { name: first.title })).toBeInTheDocument();
 
