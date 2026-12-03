@@ -20,9 +20,10 @@ const logos = [
  * @param {string} props.name 기술 이름
  * @param {string} props.category 기본 아이콘을 선택할 기술 분류
  * @param {string} [props.detail] 해당 기술을 활용한 경험
+ * @param {string} [props.level] 숙련도 꼬리표 (기본·운영·개인). 없으면 표시하지 않음
  * @returns {import("react").ReactElement} 기술 목록 항목
  */
-export default function ProjectTechnologyItem({ name, category, detail }) {
+export default function ProjectTechnologyItem({ name, category, detail, level }) {
   const logo = logos.find(([pattern]) => pattern.test(name))?.[1];
   const namedIcon = { GitHub: SiGithub, "GitHub Actions": SiGithubactions, Claude: SiClaude, ChatGPT: SiOpenai, Gemini: SiGooglegemini, SVN: SiSubversion }[name]
     || (/^JavaScript/.test(name) ? SiJavascript : null);
@@ -35,6 +36,7 @@ export default function ProjectTechnologyItem({ name, category, detail }) {
         : <Icon className={`technology-logo technology-icon-${name.toLowerCase()}`} aria-hidden="true" />}
       <span>
         <span className="technology-name">{name}</span>
+        {level && <span className="technology-level">{level}</span>}
         {detail && <span className="technology-usage">{detail}</span>}
       </span>
     </li>

@@ -98,7 +98,7 @@ const projects = [
     skills: [
       { label: "핵심 기술", value: "Java, Spring Boot(2.x.x), Spring Batch(4.x.x), MyBatis, JPA, Oracle, Redis, Kafka" },
       { label: "개발 환경", value: "Linux(CentOS)" },
-      { label: "개발 도구", value: "Maven, GitLab, Jenkins, Swagger" },
+      { label: "개발 도구", value: "Maven, GitLab, Swagger" },
       { label: "모니터링", value: "WhaTap" },
     ],
     mainTasks: [
@@ -148,7 +148,7 @@ const projects = [
     skills: [
       { label: "핵심 기술", value: "Java, Spring Boot(3.x.x), MyBatis, MySQL, Redis, React" },
       { label: "개발 환경", value: "Linux(Ubuntu)" },
-      { label: "개발 도구", value: "Gradle, GitLab, Jenkins, Swagger" },
+      { label: "개발 도구", value: "Gradle, GitLab, Swagger" },
       { label: "품질·보안 분석", value: "SonarQube" },
     ],
     mainTasks: [

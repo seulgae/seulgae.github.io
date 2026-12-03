@@ -57,6 +57,12 @@
 .stack-usage-list .project-technology-item { align-items: flex-start; }
 .stack-usage-list .technology-logo { margin-top: 2px; }
 .technology-usage { display: block; color: var(--muted); line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
+/* 숙련도 꼬리표(기본·운영·개인) — 실무 경험이 아닌 기술 이름 옆에 작게 표시 */
+.technology-level { margin-left: 4px; padding: 0 5px; border: 1px solid var(--line); border-radius: var(--radius-pill); color: var(--muted); font-size: .62rem; font-weight: 500; line-height: 1.5; white-space: nowrap; vertical-align: 1px; }
+/* 꼬리표 범례 — 구조도 아래 한 줄 */
+.stack-level-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 14px 0 0; color: var(--muted); font-size: .7rem; }
+.stack-level-legend > span { display: inline-flex; align-items: center; gap: 4px; }
+.stack-level-legend .technology-level { margin-left: 0; }
 @container (max-width: 720px) {
   .stack-topology { display: flex; flex-direction: column; align-items: stretch; }
   .stack-zone-client { display: flex; align-items: center; gap: 12px; }
