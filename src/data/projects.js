@@ -110,7 +110,7 @@ const projects = [
       {
         title: "GW 연동 오류 분석 및 대응 체계 개선",
         detail:
-          "WhaTap 히트맵 기반 실패 패턴 분석, 오류 유형별 대응 시나리오 매뉴얼화 및 데이터 보정 스크립트 정비로 즉시 대응 절차 마련. 파트별 오류를 종합·공유하는 일일 메일 보고 체계 구축으로 운영자 대응·PL 검토 지원",
+          "WhaTap 히트맵 기반 실패 패턴 분석, 오류 유형별 대응 시나리오 매뉴얼화 및 데이터 보정 스크립트 정비로 즉시 대응 절차 마련.\n파트별 오류를 종합·공유하는 일일 메일 보고 체계 구축으로 운영자 대응·PL 검토 지원",
         result: "주간 Kafka 연동 오류 약 70건 → 5건",
         relatedPosts: [
           { slug: "kafka-gw-data-integrity", label: "Kafka 도메인 GW 데이터 정합성 지키기" },
@@ -121,7 +121,7 @@ const projects = [
         title: "GW 연동 데이터 검증 공통화 및 정합성 대응",
         architectureSlug: "lgu-billing-gw",
         detail:
-          "유큐브 화면(MS949)과 응용 DB의 인코딩 차이로 생긴 바이트 길이 초과를 Java 변환 로직과 Subscriber 검증으로 개선, 연동 검증 로직을 공통 모듈로 표준화하여 신규 연동 추가 시 자동 적용",
+          "유큐브 화면(MS949)과 응용 DB의 인코딩 차이로 생긴 바이트 길이 초과를 Java 변환 로직과 Subscriber 검증으로 개선\n연동 검증 로직을 공통 모듈로 표준화하여 신규 연동 추가 시 자동 적용",
         result: "인코딩 오류 95% 감소, 신규 연동 실패율 5% 미만 유지",
         relatedPosts: [
             { slug: "gw-encoding-byte-length-validation", label: "문자셋 차이와 Java 바이트 길이 보정" },
