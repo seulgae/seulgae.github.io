@@ -1,4 +1,23 @@
-/* Release — 정리를 마친 글만 원 위에 종이로 펼쳐 보여주는 화면 */
+/*
+ * Release — 정리를 마친 글만 원 위에 종이로 펼쳐 보여주는 화면 (pages/ReleasePage.jsx)
+ *
+ * 구성 순서
+ *   1. 흑백 색상 토큰      — 이 화면에서만 포트폴리오 색 토큰을 흑백으로 덮어씀
+ *   2. 화면 틀            — 헤더 없는 전체 화면, 왼쪽 위 로고
+ *   3. 원과 종이          — 종이 크기·위치·확대 동작
+ *   4. 좁은 화면 목록      — 960px 이하에서 원 대신 표시
+ *   5. 오른쪽 카테고리·미리보기
+ *   6. 펼쳐지는 본문      — 열기 시 grid 높이 애니메이션 + 마크다운 본문 스타일
+ *   7. 반응형·모션 줄이기
+ *
+ * 자주 손볼 값
+ *   - 원 크기              : .release-hub width/height (260px)
+ *   - 원 위치              : .release-stage --hub-y (화면 중앙보다 100px 아래 — 위로 펼쳐지는 종이까지 합쳐 가운데로 보이게)
+ *   - 종이 크기            : .release-paper width/height (84×118px). left/top의 42px·118px도 함께 바꿔야 함
+ *   - 종이가 원에서 떨어진 거리: 기본 translateY(-136px), 선택 -150px, 마우스 올림 -172px
+ *   - 확대 배율            : 선택 1.18배, 마우스 올림 1.5배
+ *   - 종이 사이 각도       : ReleasePage.jsx의 fanAngles (26° 간격, 최대 200°)
+ */
 
 /* 릴리스 노트 분위기: 포인트 색 없이 흑백만 사용 */
 .release-shell.portfolio-dark {
@@ -63,6 +82,7 @@
   clip: rect(0 0 0 0);
 }
 
+/* 헤더 대신 쓰는 로고 링크 — 스크롤해도 왼쪽 위에 고정 */
 .release-home {
   position: fixed;
   top: 24px;
@@ -87,13 +107,17 @@
   letter-spacing: 0.12em;
 }
 
-/* 원이 화면 한가운데, 카테고리는 오른쪽 */
+/* ---------- 화면 틀: 원이 화면 한가운데, 카테고리는 오른쪽 ---------- */
 .release-screen {
   position: relative;
   min-height: 100vh;
 }
 
-/* ---------- 원과 종이 ---------- */
+/* ---------- 원과 종이 ----------
+ * 모든 종이는 밑변 가운데가 원의 중심(--hub-x, --hub-y)에 오도록 겹쳐 놓은 뒤,
+ * transform-origin(밑변 가운데)을 축으로 --angle만큼 돌리고 translateY로 원 바깥으로 밀어냅니다.
+ * 그래서 각도만 바꾸면 원 둘레를 따라 부채꼴로 펼쳐집니다.
+ */
 .release-stage {
   position: absolute;
   inset: 0;
@@ -133,6 +157,7 @@
   text-transform: uppercase;
 }
 
+/* 종이 한 장 (button) — 처음 들어올 때 release-deal 애니메이션으로 순서대로(--order × 70ms) 펼쳐짐 */
 .release-paper {
   position: absolute;
   left: calc(var(--hub-x) - 42px);
@@ -198,6 +223,7 @@
   font-weight: 700;
 }
 
+/* 종이 위 가짜 글줄 (장식) */
 .release-paper-lines {
   display: grid;
   gap: 5px;
@@ -213,6 +239,7 @@
 .release-paper-lines i:nth-child(2n) { width: 78%; }
 .release-paper-lines i:last-child { width: 52%; }
 
+/* 종이 아래 제목 — 평소엔 숨기고 마우스를 올리면 보임 */
 .release-paper-title {
   margin-top: auto;
   font-size: 0.5rem;
@@ -231,10 +258,12 @@
   opacity: 1;
 }
 
+/* 오른쪽에서 다른 카테고리를 고르면 흐리게 */
 .release-paper.is-dimmed {
   opacity: 0.25;
 }
 
+/* 처음 들어올 때 원 쪽에서 종이가 한 장씩 펼쳐지는 효과 */
 @keyframes release-deal {
   from {
     opacity: 0;
@@ -242,7 +271,7 @@
   }
 }
 
-/* 좁은 화면에서는 원 대신 목록 */
+/* ---------- 좁은 화면 목록: 평소엔 숨기고 960px 이하에서만 표시 ---------- */
 .release-list {
   display: none;
   margin: 0;
@@ -276,6 +305,7 @@
 }
 
 /* ---------- 오른쪽: 카테고리 + 미리보기 ---------- */
+/* 오른쪽 열 — 세로 가운데 고정 */
 .release-side {
   position: absolute;
   top: 50%;
@@ -287,6 +317,7 @@
   z-index: 5;
 }
 
+/* 카테고리: 상자 없이 가는 선으로만 구분, 선택하면 살짝 들여쓰기 */
 .release-categories {
   display: grid;
   border-top: 1px solid var(--line);
@@ -323,6 +354,7 @@
   color: var(--accent-ink);
 }
 
+/* 미리보기 자리 — 글을 고르기 전에도 높이를 잡아 두어 레이아웃이 흔들리지 않게 */
 .release-preview {
   min-height: 200px;
 }
@@ -366,6 +398,7 @@
   transform: translateX(4px);
 }
 
+/* 미리보기가 오른쪽에서 밀려 들어오는 효과 */
 @keyframes release-slide {
   from {
     opacity: 0;
@@ -373,7 +406,10 @@
   }
 }
 
-/* ---------- 펼쳐지는 본문 ---------- */
+/* ---------- 펼쳐지는 본문 ----------
+ * 높이를 auto로 애니메이션할 수 없어서 grid-template-rows를 0fr → 1fr로 바꿔 펼칩니다.
+ * 안쪽 .release-reader-clip이 overflow: hidden이라 펼쳐지는 동안 내용이 잘려 보입니다.
+ */
 .release-reader {
   display: grid;
   grid-template-rows: 0fr;
@@ -452,6 +488,7 @@
   color: var(--muted);
 }
 
+/* 마크다운 본문 — blog.css는 밝은 색이 고정이라 토큰 기반으로 따로 정의 */
 .release-prose {
   font-size: 1rem;
   line-height: 1.85;
@@ -526,6 +563,10 @@
   border-top: 1px solid var(--line);
 }
 
+/* ---------- 반응형 ----------
+ * 1100px 이하: 오른쪽 열과 겹치지 않게 원을 왼쪽으로 이동
+ * 960px 이하 : 원을 숨기고 목록 + 카테고리 + 미리보기를 세로로 쌓음
+ */
 @media (max-width: 1100px) {
   .release-stage { --hub-x: calc(50% - 140px); }
 }
@@ -539,6 +580,7 @@
   .release-reader-head { flex-direction: column; }
 }
 
+/* 운영체제에서 '동작 줄이기'를 켠 사용자는 애니메이션 없이 표시 */
 @media (prefers-reduced-motion: reduce) {
   .release-paper,
   .release-preview-card,

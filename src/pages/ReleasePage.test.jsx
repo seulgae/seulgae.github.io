@@ -2,7 +2,16 @@ import { describe, expect, it } from "vitest";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import ReleasePage, { fanAngles } from "./ReleasePage";
-import { getAllPosts, getReleasePosts } from "../lib/posts";
+import { CATEGORY_DEFINITIONS, getAllPosts, getReleasePosts } from "../lib/posts";
+
+// frontmatter의 category 원문을 직접 확인하기 위한 원본 (태그로 추론된 값에 가려지는 오타를 잡기 위함)
+const rawPosts = import.meta.glob("../posts/*.md", { query: "?raw", import: "default", eager: true });
+const categoryIds = new Set(CATEGORY_DEFINITIONS.flatMap((group) => group.subs.map((sub) => sub.id)));
+
+function rawCategoryOf(slug) {
+  const raw = rawPosts[`../posts/${slug}.md`] ?? "";
+  return raw.match(/^category:\s*(.+)$/m)?.[1].trim() ?? "";
+}
 
 describe("Release", () => {
   it("release: true 글만 골라 냅니다", () => {
@@ -10,6 +19,14 @@ describe("Release", () => {
     expect(released.length).toBeGreaterThanOrEqual(5);
     expect(released.length).toBeLessThan(getAllPosts().length);
     expect(released.every((post) => post.release)).toBe(true);
+  });
+
+  // 글을 추가할 때 빠뜨리기 쉬운 항목을 막습니다. (README "릴리스(Release) 글 추가" 참고)
+  it("릴리스 글은 미리보기에 쓸 요약과 등록된 카테고리를 갖습니다", () => {
+    getReleasePosts().forEach((post) => {
+      expect(post.summary, `${post.slug}: summary가 비어 있습니다`).not.toBe("");
+      expect(categoryIds.has(rawCategoryOf(post.slug)), `${post.slug}: category "${rawCategoryOf(post.slug)}"가 CATEGORY_DEFINITIONS에 없습니다`).toBe(true);
+    });
   });
 
   it("종이를 원 위에 대칭으로 펼칩니다", () => {
