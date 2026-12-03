@@ -123,6 +123,7 @@
 .project-case-service-areas p { margin: 0; color: var(--muted); font-size: .93rem; line-height: 1.8; }
 .project-case-service-areas p + p { margin-top: 10px; }
 .project-case-section > p:not(.project-case-kicker) { max-width: 76ch; }
+#overview.project-case-section > p:not(.project-case-kicker) { max-width: none; }
 .project-case-note a { color: var(--accent-ink); }
 .project-case-workflow { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 18px; margin: 24px 0 0; background: var(--surface-soft); border-radius: 10px; }
 .project-case-workflow li { font-size: .85rem; line-height: 1.8; }
