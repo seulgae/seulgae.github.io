@@ -2,16 +2,16 @@
 // 화면용 요약이며, 이력서의 기존 업무·성과 데이터와 독립적으로 확장한다.
 const projectArchitecture = {
   "cloudxper-billing": {
-    headline: "조회 대기 시간을 줄이고, 반복되는 권한 조회를 캐시로 전환하다",
+    headline: "건별 반복 조회를 IN 조건으로 바꾸고, 반복되는 권한 조회를 캐시로 전환하다",
     caption: "클라우드 저장소 대여 내역과 기업별 청구 정보를 관리하는 서비스의 백엔드 개선 영역",
     details: [
       { title: "조회 성능은 어떻게 달라졌을까?", open: true, items: [
-        { title: "개선 전 · 순차 조회", body: "부모 목록 조회 후 항목별 연관 리스트를 하나씩 조회. DB 전체 테스트 데이터 100만 건 적재 환경에서 API 호출 후 응답 완료까지 약 8분 소요." },
-        { title: "개선 후 · 병렬 조회", body: "ServiceImpl로 조회·조립을 모으고 병렬 스트림 적용. 같은 테스트 조건에서 10초 이내로 단축." },
+        { title: "개선 전 · 건별 조회", body: "외부 API 권한 목록(100만 건 이상)을 DB에 적재한 뒤, 부모 목록의 항목마다 청구 그룹 세부 정보를 하나씩 조회. 개발 단계(1만 건 안팎)에서는 5초 이내였으나 100만 건 이상 환경에서 API 호출 후 응답 완료까지 10분 이상 소요." },
+        { title: "개선 후 · IN 조건 조회 + 병렬 스트림", body: "청구 목록 조회에 IN 조건과 MyBatis foreach 동적 쿼리를 쓰고 병렬 스트림 적용. 같은 조건에서 5초 이내로 단축(약 99%)." },
       ] },
       { title: "병렬 처리의 범위와 남은 과제", items: [
-        { title: "당시 적용한 개선", body: "SQL 횟수는 그대로이며 반복 호출 자체를 제거한 것은 아닙니다. 여러 DB 조회의 대기 시간을 겹쳐 응답 시간을 줄였습니다." },
-        { title: "회고에서 정리한 다음 단계", body: "EXPLAIN 확인과 집합 단위 조회로 쿼리 수를 줄이는 방향을 검토했습니다. 커넥션 풀 부하와 작업 스레드의 트랜잭션 경계도 고려 대상입니다." },
+        { title: "당시 적용한 개선", body: "건별 반복 조회를 IN 조건 조회로 바꾸고 병렬 스트림을 적용했습니다. 두 기법의 효과를 따로 나눠 측정한 기록은 없어 병렬 스트림만의 성과로 설명하지 않습니다." },
+        { title: "지금 다시 한다면", body: "페이징으로 조회 건수를 줄이고, IN 조회는 청크로 나누며 EXPLAIN으로 확인합니다. 병렬 스트림은 큰 결과의 메모리 가공 단계에만 쓰고, 외부 API는 배치로 받아 Redis에 사용자별 키로 저장합니다." },
       ] },
       { title: "권한 캐시는 언제 갱신할까?", items: [
         { title: "조회 · 만료", body: "로그인·재로그인 시 권한 API에서 사용자 권한을 조회해 Redis에 저장·갱신하고 이후 요청에서 재사용합니다." },
@@ -19,7 +19,7 @@ const projectArchitecture = {
       ] },
     ],
     sources: [
-      { slug: "mybatis-builder-parallel-refactoring", label: "DB 100만 건 환경의 조회 성능 개선" },
+      { slug: "mybatis-builder-parallel-refactoring", label: "외부 데이터 100만 건 환경의 청구 목록 조회 개선" },
       { slug: "redis-permission-cache-ttl", label: "Redis 권한 캐시와 만료 정책" },
       { slug: "backend-code-convention-standardization", label: "4인 백엔드 코드 리팩토링과 PDF 컨벤션 표준화" },
     ],

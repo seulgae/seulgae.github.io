@@ -310,7 +310,9 @@ test("CloudXper 상세 페이지는 플랫폼 성과와 아키텍처만 표시�
   expect(screen.queryByRole("region", { name: "Kafka GW 시스템 아키텍처 및 데이터 흐름" })).not.toBeInTheDocument();
   expect(screen.getByRole("region", { name: "플랫폼 고도화 시스템 아키텍처 및 데이터 흐름" })).toBeInTheDocument();
   expect(screen.getByRole("region", { name: "조회 병렬화 시스템 아키텍처 및 데이터 흐름" })).toBeInTheDocument();
-  expect(screen.getByText("SQL 호출 수를 줄인 성과가 아니라, 당시 순차 조회를 병렬화한 결과입니다.")).toBeInTheDocument();
+  // 병렬 스트림만의 성과로 단정하지 않는다는 안내와, 개선 전·후 수치가 함께 표시된다.
+  expect(screen.getByText("IN 조회와 병렬 스트림의 효과를 따로 나눠 측정한 기록은 없어, 개선 폭을 병렬 스트림만의 성과로 설명하지 않습니다.")).toBeInTheDocument();
+  expect(screen.queryByText(/SQL 호출 수를 줄인 성과가 아니라/)).not.toBeInTheDocument();
 });
 
 test("포스터 섹션 제목 옆 도움말(?) 버튼에 마우스를 올리면 안내 툴팁이 보이고 떼면 사라진다", async () => {
