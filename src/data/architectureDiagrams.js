@@ -134,16 +134,16 @@ const diagrams = {
     intro: "인터넷망과 업무망의 데이터 동기화, 보안 개선, SSH 기반 서버 점검 흐름입니다.",
     figures: [{
       id: "public-network", title: "01 / 망 분리 환경과 데이터 동기화", height: 605,
-      summary: "인터넷망과 업무망 각각의 WEB, WAS, CUBRID DB 계층. 업무망에서 대민망을 조회할 수 있으며, 대민 데이터를 업무망으로 연계할 때 sync 테이블로 매핑·반영합니다.",
+      summary: "인터넷망과 업무망 각각의 WEB, WAS, CUBRID DB 계층. 인터넷망 DB에 접근할 수 있는 업무망의 연계 배치가 sync 테이블의 row_id로 데이터를 조회해 반대편 DB에 반영합니다. 이벤트는 60초 실시간 배치로, 전체 데이터는 매일 23시 일괄 배치로 맞춥니다.",
       zones: [{ x: 20, y: 24, w: 270, h: 555, label: "인터넷망 · 대민 서비스" }, { x: 670, y: 24, w: 270, h: 555, label: "업무망 · 내부 업무" }],
       nodes: [
         node("publicweb", 46, 84, 218, "WEB · 인터넷망", ["대민 웹 요청 진입", "Linux 서버"], "linux", "인터넷망의 대민 요청을 받아 업무 서비스로 전달합니다."),
         node("publicwas", 46, 266, 218, "WAS · 업무 서비스", ["eGovFrame 4.1 · JSP", "JSTL · jQuery · MyBatis"], "java", "JSP·jQuery 화면과 eGovFrame 기반 업무 서비스입니다. 운영 WAS는 JBoss이고, 로컬 개발 환경에서는 Tomcat 9로 구동했습니다.", true),
-        node("publicdb", 46, 446, 218, "CUBRID · 인터넷망", ["게시물 · 첨부파일 데이터", "명시적 컬럼 조회·반영"], null, "망간 동기화 대상 데이터입니다. 원본 존재 여부를 확인한 뒤 대상 MERGE를 수행해 빈 원본으로 인한 NULL 덮어쓰기를 방지합니다.", false, "database"),
+        node("publicdb", 46, 446, 218, "CUBRID · 인터넷망", ["게시물 · 첨부 · 결정문 등", "sync 테이블 · 연계 결과 반영"], null, "망간 연계 대상 데이터와 sync 테이블이 있는 DB입니다. 인터넷망 데이터는 업무망으로 넘어가고, 결정문 같은 업무망 결과는 연계 배치로 이곳에 INSERT·UPDATE됩니다. 원본이 있을 때만 MERGE해 빈 원본으로 인한 NULL 덮어쓰기를 방지합니다.", false, "database"),
         node("internalweb", 696, 84, 218, "WEB · 업무망", ["내부 업무 요청 진입", "Linux 서버"], "linux", "업무망의 내부 요청을 받아 업무 서비스로 전달합니다."),
         node("internalwas", 696, 266, 218, "WAS · 업무 서비스", ["eGovFrame 4.1 · JSP", "Jasypt · MyBatis"], "java", "기능 개발·오류 분석·보안 조치를 수행한 업무 계층입니다. 운영 WAS는 JBoss이며, Jasypt 공통 유틸은 환경별 계정 정보 보호에 사용했습니다.", true),
         node("internaldb", 696, 446, 218, "CUBRID · 업무망", ["업무 데이터 · 동기화 이력", "Damo 개인정보 암호화"], null, "업무 데이터와 동기화 이력을 저장하며, 조회 실행계획 분석과 인덱스 튜닝을 수행했습니다.", false, "database"),
-        node("sync", 364, 446, 232, "업무망 연계 · sync 매핑", ["업무망에서 대민망 조회", "대민 데이터 매핑·반영"], "java", "기존 연계 Service 인터페이스를 유지하면서 DAO·MyBatis Mapper를 정적 statement로 개선했습니다.", true),
+        node("sync", 364, 446, 232, "업무망 연계 배치 · sync", ["60초 실시간 · 23시 일괄", "row_id로 조회 → 반대편 반영"], "java", "이벤트가 발생하면 sync 테이블에 대상 테이블과 row_id가 등록됩니다. 업무망 배치가 60초마다 새 row_id로 대상 테이블을 조회해 반대편 DB에 INSERT·UPDATE하고, 매일 23시에는 전체 데이터를 일괄로 다시 맞춥니다. 연계 Service 인터페이스는 유지하고 DAO·MyBatis Mapper를 테이블별 정적 statement로 개선했습니다.", true),
         node("security", 364, 206, 232, "보안 개선 지점", ["CodeRay SAST → 재검증", "SQL 바인딩 · Jasypt · Damo"], null, "CodeRay 358→4건, 웹 취약점과 SQL Injection 개선, 계정 정보 보호 및 개인정보 암호화를 수행했습니다. 운영 데이터 흐름과 구분된 개선 범위입니다.", true),
       ],
       edges: [
@@ -151,14 +151,14 @@ const diagrams = {
         edge("publicwas", "publicdb", "M155 374 V446", "② MyBatis / SQL", 155, 415, "data", true),
         edge("internalweb", "internalwas", "M805 192 V266", "① HTTP 요청·응답", 805, 232, "data", true),
         edge("internalwas", "internaldb", "M805 374 V446", "② MyBatis / SQL", 805, 415, "data", true),
-        edge("sync", "publicdb", "M364 500 H264", "③ 조회·응답", 314, 484, "data", true),
-        edge("sync", "internaldb", "M596 500 H696", "④ 매핑·반영", 646, 484, "data"),
+        edge("sync", "publicdb", "M364 500 H264", "③ 조회·반영", 314, 484, "data", true),
+        edge("sync", "internaldb", "M596 500 H696", "④ 조회·반영", 646, 484, "data", true),
         edge("security", "sync", "M480 314 V446", "정적 SQL · 값 바인딩", 480, 389, "lookup"),
       ],
       notes: ["실선: 업무·동기화 흐름", "점선: 보안 개선 적용", "WEB → WAS → DB 업무 처리"],
       guide: [
         ["①–② 각 망의 업무 처리", "WEB을 거친 요청을 eGovFrame·JSP 서비스가 처리하고 MyBatis로 CUBRID에 접근합니다. 각 망의 서버·DB를 나눠 표시했습니다."],
-        ["③ 망간 데이터 동기화", "업무망에서 대민망으로 조회를 시작할 수 있습니다. 대민 데이터를 업무망으로 연계할 때는 sync 테이블로 매핑해 반영합니다. 조회·응답 화살표는 데이터 양방향 동기화를 뜻하지 않습니다."],
+        ["③–④ 망간 데이터 연계 배치", "이벤트가 발생하면 sync 테이블에 대상 테이블과 row_id를 등록합니다. 인터넷망 DB에 접근할 수 있는 업무망 배치가 60초마다 이를 읽어 반대편 DB에 INSERT·UPDATE하고, 매일 23시에 전체 데이터를 일괄로 맞춥니다. 인터넷망 데이터는 업무망으로, 결정문 같은 업무망 결과는 인터넷망으로 반영됩니다."],
         ["담당 개선 범위", "동적 SQL의 문자열 조립을 제거하고, 개인정보·계정 암호화와 취약점 재검증을 수행했습니다. 다음 그림은 별도 개발한 운영 수집 기능입니다."],
       ],
     }, {
