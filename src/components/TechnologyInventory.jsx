@@ -51,7 +51,7 @@ export const inventoryZones = {
   application: { detail: "REST API 설계 및 업무 로직 구현", label: "애플리케이션", items: ["Java", "Spring", "MyBatis", "JPA"] },
   storage: { detail: "실행계획 분석과 인덱스 튜닝", label: "데이터 저장소", items: ["Oracle", "MySQL", "CUBRID"] },
   cache: { detail: "캐시 설계 · TTL 및 메모리 사용량 관리", label: "캐시", items: ["Redis"] },
-  messaging: { detail: "메시지 구독 로직 구현 · Kafka 환경 구축", label: "메시징", items: ["Kafka"] },
+  messaging: { detail: "Topic 구독 로직 작성 · 이벤트 연동 기능 개발", label: "메시징", items: ["Kafka"] },
   vcs: { label: "형상 관리", items: ["GitLab", "SVN", "GitHub"] },
   build: { label: "빌드", items: ["Maven", "Gradle"] },
   deploy: { label: "배포 자동화", items: ["GitHub Actions"] },
