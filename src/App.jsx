@@ -27,6 +27,7 @@ const BlogListPage = lazy(() => import("./pages/BlogListPage"));
 const BlogPostPage = lazy(() => import("./pages/BlogPostPage"));
 const ResumePage = lazy(() => import("./pages/ResumePage"));
 const ProjectDetailPage = lazy(() => import("./pages/ProjectDetailPage"));
+const ReleasePage = lazy(() => import("./pages/ReleasePage"));
 
 /**
  * 포트폴리오와 기술 블로그의 화면 경로를 연결합니다.
@@ -66,6 +67,7 @@ function App() {
           <Route element={<PortfolioLayout />}>
             <Route path={paths.home} element={<HomePage />} />
             <Route path={paths.resume} element={<ResumePage />} />
+            <Route path={paths.release} element={<ReleasePage />} />
             <Route path="/projects/:slug" element={<ProjectDetailPage />} />
 
             {/* 통합 전 개별 메뉴 경로 및 옛 경로로 들어온 방문자를 해당 포스터 섹션으로 연결 */}
@@ -101,6 +103,8 @@ function ScrollAndTitleManager() {
       document.title = "길태형 기술 블로그 | Backend Engineering";
     } else if (pathname === paths.resume) {
       document.title = "길태형_이력_경력기술서";
+    } else if (pathname === paths.release) {
+      document.title = "Release | 길태형";
     } else if (!pathname.startsWith(`${paths.blog}/`)) {
       document.title = "길태형 포트폴리오 | Developer";
     }

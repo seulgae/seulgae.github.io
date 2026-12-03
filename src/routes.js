@@ -13,6 +13,7 @@ export const paths = {
   blog: "/blog",
   blogPost: (slug) => `/blog/${slug}`,
   resume: "/resume",
+  release: "/release",
 };
 
 /**
