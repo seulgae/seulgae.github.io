@@ -161,28 +161,34 @@
   animation-delay: calc(var(--order) * 70ms);
 }
 
-.release-paper:hover,
-.release-paper:focus-visible,
-.release-paper[aria-pressed="true"] {
-  z-index: 3;
-  border-color: var(--accent-rule);
-  box-shadow: var(--shadow-strong);
-  transform: rotate(var(--angle)) translateY(-170px) scale(1.55);
-}
-
+/* 선택한 종이: 살짝만 올라와 표시 */
 .release-paper[aria-pressed="true"] {
   z-index: 2;
-  background: linear-gradient(var(--accent-wash), var(--accent-wash)), var(--surface-strong);
+  border-color: var(--accent-rule);
+  transform: rotate(var(--angle)) translateY(-150px) scale(1.18);
 }
 
+/* 마우스를 올린 종이 한 장만 크게 확대 */
 .release-paper:hover,
 .release-paper:focus-visible {
   z-index: 4;
+  border-color: var(--accent-rule);
+  box-shadow: var(--shadow-strong);
+  transform: rotate(var(--angle)) translateY(-172px) scale(1.5);
+}
+
+.release-paper:active {
+  transform: rotate(var(--angle)) translateY(-166px) scale(1.44);
+  transition-duration: 0.12s;
+}
+
+.release-paper:focus {
+  outline: none;
 }
 
 .release-paper:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+  outline: 1px solid var(--accent-rule);
+  outline-offset: 4px;
 }
 
 .release-paper-no {
@@ -221,8 +227,7 @@
 }
 
 .release-paper:hover .release-paper-title,
-.release-paper:focus-visible .release-paper-title,
-.release-paper[aria-pressed="true"] .release-paper-title {
+.release-paper:focus-visible .release-paper-title {
   opacity: 1;
 }
 
