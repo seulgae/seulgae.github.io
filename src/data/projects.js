@@ -161,7 +161,7 @@ const projects = [
         title: "로그인 권한 조회 캐시 구현 및 응답 개선",
         architectureSlug: "cloudxper-billing",
         detail:
-          "외부 권한 API(전체 목록 100만 건 이상)를 캐시가 없을 때만 호출해 Redis에 적재(TTL 12시간), 이후 로그인은 캐시 재사용",
+          "외부 권한 API 전체 목록을 DB에 적재·조회하던 구조를 Redis 캐시(TTL 12시간)로 바꾸고, 캐시가 없을 때만 호출",
         result:
           "로그인 권한 조회 약 99% 단축 (10분 이상 → 5초 이내, 최초 적재 1분 15초)",
         relatedPosts: [
