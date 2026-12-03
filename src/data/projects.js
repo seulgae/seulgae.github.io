@@ -158,23 +158,23 @@ const projects = [
     ],
     achievements: [
       {
-        title: "대용량 데이터 조회 병렬화 및 응답 시간 단축",
-        detail:
-          "권한 목록을 외부 API(100만 건 이상)로 받으면서 데이터가 100만 건 이상으로 늘어난 환경에서, 건별로 반복하던 청구 조회를 IN 조건과 MyBatis foreach 동적 쿼리로 바꾸고 병렬 스트림을 적용해 응답 속도 개선",
-        result: "API 응답 시간 약 99% 단축 (10분 이상 → 5초 이내)",
-        relatedPosts: [
-          { slug: "mybatis-builder-parallel-refactoring", label: "외부 데이터 100만 건 환경의 청구 목록 조회 개선" },
-        ],
-      },
-      {
         title: "로그인 권한 조회 캐시 구현 및 응답 개선",
         architectureSlug: "cloudxper-billing",
         detail:
-          "로그인·재로그인 시 권한 API 조회 결과를 Redis에 저장·갱신하고, 이후 요청에서 재사용해 반복 호출 감소",
+          "외부 권한 API(전체 목록 100만 건 이상)를 캐시가 없을 때만 호출해 Redis에 적재(TTL 12시간), 이후 로그인은 캐시 재사용",
         result:
-          "인증·권한 조회 병목을 제거하여 페이지 전환 및 렌더링 응답 속도 개선(10초 -> 0.10초 이내)",
+          "로그인 권한 조회 약 99% 단축 (10분 이상 → 5초 이내, 최초 적재 1분 15초)",
         relatedPosts: [
           { slug: "redis-permission-cache-ttl", label: "Redis 권한 캐시와 TTL·무효화" },
+        ],
+      },
+      {
+        title: "대용량 데이터 조회 병렬화 및 응답 시간 단축",
+        detail:
+          "Redis 권한 키를 IN·foreach 동적 쿼리로 한 번에 넘겨 건별 반복 조회를 제거하고 병렬 스트림 적용",
+        result: "청구 목록 조회 약 70% 단축 (10초 → 3초 이내) · 화면 렌더링 대기 개선",
+        relatedPosts: [
+          { slug: "mybatis-builder-parallel-refactoring", label: "사용자 권한 키로 청구 명단 조회 개선" },
         ],
       },
     ],
