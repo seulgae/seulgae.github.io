@@ -24,55 +24,31 @@
 
 로컬에서 `npm test`와 `npm run build`를 확인한 뒤 변경 사항을 커밋하고 `main`에 push합니다. GitHub Actions가 테스트·빌드 후 GitHub Pages에 자동 배포합니다.
 
-## 릴리스(Release) 글 추가
+## 릴리스(Release) 화면
 
-릴리스(`/release`)는 블로그 글 중 **직접 겪고 다시 정리해 내 것으로 만든 글**만 모아 보여주는 화면입니다. 블로그는 그대로 두고, 글에 표시 한 줄만 붙여서 고릅니다. 화면에 들어가는 길은 푸터의 **Tech Blog** 옆에 있는 **Release** 링크입니다.
+릴리스(`/release`)는 블로그와 **따로 관리하는 문서**를 모아 보여주는 화면입니다. 블로그 글(`src/posts/*.md`)과는 연결하지 않습니다. 앞으로 문서마다 A4 크기 웹페이지를 만들어 연결할 예정이며, 지금은 화면 구조(원·종이·분류·미리보기)만 있습니다. 화면에 들어가는 길은 푸터의 **Tech Blog** 옆에 있는 **Release** 링크입니다.
 
-### 글 추가 (한 줄이면 끝)
+### 문서 추가
 
-1. `src/posts/`에서 올릴 글(`*.md`)을 엽니다.
-2. 맨 위 `---` 사이(frontmatter)의 `category:` 아래에 `release: true` 한 줄을 넣습니다.
+`src/data/releases.js`의 `releases` 배열에 항목을 넣으면 종이가 한 장 늘어납니다.
 
-   ```yaml
-   ---
-   title: 글 제목                      # 종이에 마우스를 올리면, 미리보기·본문 제목으로 표시
-   date: 2026-12-03                    # 본문 위 날짜
-   createdAt: 2026-12-03T00:00:00+09:00  # 순서 기준 (최신 글이 01번 종이)
-   tags: Java, Redis
-   summary: 한두 문장 요약              # 오른쪽 미리보기에 그대로 표시되므로 꼭 채우기
-   category: redis-cache               # 오른쪽 카테고리 목록의 분류
-   release: true                       # ← 이 줄 추가
-   releaseGroup: CloudXper 고도화      # ← 릴리스 분류 (프로젝트별 묶음)
-   ---
-   ```
+```js
+{ slug: "redis-permission-cache", title: "문서 제목", group: "CloudXper 고도화", summary: "미리보기 요약", date: "2026-12-04" }
+```
 
-3. `npm run dev`로 띄워 `http://localhost:5173/release`에서 종이가 한 장 늘었는지 확인합니다.
-4. `npm test`, `npm run build` 통과 후 커밋하고 `main`에 push합니다.
-
-### 올리기 전 확인
-
-- `summary`가 비어 있지 않은지 (미리보기가 비어 보입니다. 테스트가 막습니다)
-- `category`가 `src/lib/posts.js`의 `CATEGORY_DEFINITIONS`에 있는 id인지 (테스트가 막습니다)
-- `releaseGroup`이 `src/pages/ReleasePage.jsx`의 `RELEASE_GROUP_ORDER`에 있는 이름인지 (테스트가 막습니다)
-- 값은 정확히 `true`인지. `yes`, `True`, `"true"`는 포함되지 않습니다.
-- 본문의 수치·사실이 포트폴리오와 같은지
-
-### 빼기·순서·분류
-
-- **빼기**: `release: true` 줄을 지우면 릴리스에서만 빠지고 블로그에는 그대로 남습니다.
-- **순서**: 블로그 목록과 같은 최신순(`createdAt`, 없으면 `date`)입니다. 가장 최근 글이 01번 종이입니다.
-- **분류**: 오른쪽 카테고리 목록은 `releaseGroup`(프로젝트별 묶음: 전세사기 지원관리시스템 · LGU+ 빌링 GW · CloudXper 고도화 · 기업 면접 준비)으로 만들어지고, `RELEASE_GROUP_ORDER` 순서로 표시됩니다. `releaseGroup`이 없으면 `category` 라벨로 묶입니다. 새 분류를 만들려면 `RELEASE_GROUP_ORDER`에 이름을 추가합니다.
-- **종이 수**: 글이 늘면 종이 사이 각도가 자동으로 좁아집니다(최대 200° 안에서 펼침). 각도·크기 조정은 `src/styles/release.css` 맨 위 "자주 손볼 값"을 참고합니다.
+- `group`은 같은 파일의 `releaseGroups` 중 하나여야 합니다. (테스트가 막습니다)
+- 배열 순서가 종이 번호 순서입니다.
+- 분류를 늘리려면 `releaseGroups`에 이름을 추가합니다. 문서가 없는 분류도 0으로 표시됩니다.
+- 종이가 늘면 종이 사이 각도가 자동으로 좁아집니다(최대 200° 안에서 펼침). 각도·크기 조정은 `src/styles/release.css` 맨 위 "자주 손볼 값"을 참고합니다.
 
 ### 관련 파일
 
 | 파일 | 역할 |
 | --- | --- |
-| `src/posts/*.md` | 글 원문. `release: true`로 릴리스 대상 지정 |
-| `src/lib/posts.js` | `getReleasePosts()` — `release: true` 글만 골라 최신순 반환 |
-| `src/pages/ReleasePage.jsx` | 원·종이·카테고리·미리보기·본문 펼침 화면 |
-| `src/styles/release.css` | 흑백 색상, 종이 위치·확대 동작, 본문 스타일 |
-| `src/pages/ReleasePage.test.jsx` | 릴리스 글 선별·필수 항목·화면 동작 테스트 |
+| `src/data/releases.js` | 릴리스 문서 목록과 분류(`releaseGroups`) |
+| `src/pages/ReleasePage.jsx` | 원·종이·카테고리·미리보기 화면 |
+| `src/styles/release.css` | 흑백 색상, 종이 위치·확대 동작 |
+| `src/pages/ReleasePage.test.jsx` | 블로그와 분리, 분류 검사, 화면 구조 테스트 |
 
 ## 배포 방식
 
@@ -160,6 +136,6 @@ src/
     ProjectDetailPage.jsx     프로젝트별 소개·기능·아키텍처·개선 사례
     ResumePage.jsx            A4 출력용 이력서
     BlogListPage.jsx / BlogPostPage.jsx
-    ReleasePage.jsx           정리를 마친 글(release: true)만 원 위 종이로 보여주는 릴리스 화면
+    ReleasePage.jsx           릴리스 문서(data/releases.js)를 원 위 종이로 보여주는 화면
   posts/                      블로그 마크다운 원문 (*.md)
 ```
