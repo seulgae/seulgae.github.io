@@ -1,8 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
-import ReleasePage, { fanAngles } from "./ReleasePage";
+import ReleasePage, { fanAngles, releaseGroupOf, RELEASE_GROUP_ORDER } from "./ReleasePage";
 import { CATEGORY_DEFINITIONS, getAllPosts, getReleasePosts } from "../lib/posts";
+
+// 분류 이름에 "+" 같은 정규식 기호가 있어도 글자 그대로 찾도록 포함 여부로 비교합니다.
+const nameOf = (label) => (accessibleName) => accessibleName.includes(label);
 
 // frontmatter의 category 원문을 직접 확인하기 위한 원본 (태그로 추론된 값에 가려지는 오타를 잡기 위함)
 const rawPosts = import.meta.glob("../posts/*.md", { query: "?raw", import: "default", eager: true });
@@ -26,6 +29,9 @@ describe("Release", () => {
     getReleasePosts().forEach((post) => {
       expect(post.summary, `${post.slug}: summary가 비어 있습니다`).not.toBe("");
       expect(categoryIds.has(rawCategoryOf(post.slug)), `${post.slug}: category "${rawCategoryOf(post.slug)}"가 CATEGORY_DEFINITIONS에 없습니다`).toBe(true);
+      if (post.releaseGroup) {
+        expect(RELEASE_GROUP_ORDER, `${post.slug}: releaseGroup "${post.releaseGroup}"가 RELEASE_GROUP_ORDER에 없습니다`).toContain(post.releaseGroup);
+      }
     });
   });
 
@@ -47,7 +53,7 @@ describe("Release", () => {
     const papers = container.querySelectorAll(".release-paper");
     expect(papers).toHaveLength(getReleasePosts().length);
 
-    fireEvent.click(screen.getByRole("button", { name: new RegExp(first.category.subLabel) }));
+    fireEvent.click(screen.getByRole("button", { name: nameOf(releaseGroupOf(first)) }));
     expect(papers[0]).not.toHaveClass("is-dimmed");
     expect([...papers].some((paper) => paper.classList.contains("is-dimmed"))).toBe(true);
 
@@ -55,12 +61,12 @@ describe("Release", () => {
     expect(papers[0]).toHaveAttribute("aria-pressed", "true");
 
     // 다른 분류를 골라 둔 상태에서 종이를 누르면 카테고리가 그 종이의 분류로 자동으로 바뀝니다.
-    const other = getReleasePosts().find((post) => post.category.subLabel !== first.category.subLabel);
+    const other = getReleasePosts().find((post) => releaseGroupOf(post) !== releaseGroupOf(first));
     const otherIndex = getReleasePosts().indexOf(other);
-    fireEvent.click(screen.getByRole("button", { name: new RegExp(other.category.subLabel) }));
+    fireEvent.click(screen.getByRole("button", { name: nameOf(releaseGroupOf(other)) }));
     expect(papers[0]).toHaveClass("is-dimmed");
     fireEvent.click(papers[0]);
-    expect(screen.getByRole("button", { name: new RegExp(first.category.subLabel) })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("button", { name: nameOf(releaseGroupOf(first)) })).toHaveAttribute("aria-pressed", "true");
     expect(papers[0]).not.toHaveClass("is-dimmed");
     expect(papers[otherIndex]).toHaveClass("is-dimmed");
     const preview = container.querySelector(".release-preview");
