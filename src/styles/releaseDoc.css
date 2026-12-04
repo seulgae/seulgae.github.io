@@ -55,3 +55,40 @@
 .rdoc-list { margin: 0; padding-left: 18px; }
 .rdoc-list li + li { margin-top: 6px; }
 .rdoc-source { margin-top: 24px !important; color: #888; font-size: 11px; }
+
+/* ---------- PDF 인쇄 ----------
+   팝업이 열린 상태에서 인쇄하면 A4 종이만 한 장씩 출력합니다. */
+/* 왜 Redis인가: 판단 흐름 */
+.rdoc-chain { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 8px 0 10px; padding: 0; list-style: none; counter-reset: none; }
+.rdoc-chain li { position: relative; display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border: 1px solid #999; border-radius: 6px; font-size: 12px; }
+.rdoc-chain li:not(:last-child)::after { content: "→"; position: absolute; top: 50%; right: -13px; transform: translateY(-50%); color: #555; }
+.rdoc-chain span { color: #666; font-size: 11px; }
+.rdoc-chain em { color: #555; font-style: normal; font-size: 11px; }
+.rdoc-chain .is-key { background: #111; color: #fff; border-color: #111; }
+.rdoc-chain .is-key span, .rdoc-chain .is-key em { color: #ccc; }
+.rdoc-compare tr.is-key td { font-weight: 700; background: #f6f6f6; }
+
+@page {
+  size: A4;
+  margin: 0;
+}
+
+@media print {
+  html, body { background: #fff !important; overflow: visible !important; }
+  .release-page { display: none !important; }
+  .release-shell { background: #fff !important; min-height: 0 !important; }
+  .release-modal { position: static; display: block; padding: 0; background: none; animation: none; }
+  .release-modal-window { width: auto; height: auto; border: 0; border-radius: 0; background: #fff; overflow: visible; animation: none; }
+  .release-modal-bar { display: none; }
+  .release-modal-scroll { overflow: visible; padding: 0; }
+  .release-a4 {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 !important;
+    box-shadow: none;
+    break-after: page;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .release-a4:last-child { break-after: auto; }
+}

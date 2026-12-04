@@ -53,6 +53,7 @@ export function categoryCounts(items) {
  * 열기를 누르면 뜨는 팝업입니다. 화면 위에 겹쳐 뜨고, 문서는 팝업 안에서 스크롤해 봅니다.
  * A4 크기(210 × 297mm 비율) 종이에 문서를 그립니다. 지금은 제목·분류·날짜·요약만 있는 자리이며,
  * 문서별 A4 웹페이지가 만들어지면 이 종이 안에 연결합니다.
+ * 오른쪽 위 PDF 인쇄: 브라우저 인쇄 창을 열어 A4 종이만 쪽마다 인쇄·PDF 저장합니다.
  * 닫기: 닫기 버튼, 바깥(어두운 배경) 클릭, Esc 키. 열려 있는 동안 뒤 화면은 스크롤되지 않습니다.
  * @param {object} props 컴포넌트 속성
  * @param {object} props.doc 열린 문서
@@ -79,7 +80,11 @@ function ReleaseModal({ doc, onClose }) {
       <div className="release-modal-window" role="dialog" aria-modal="true" aria-label={doc.title}>
         <div className="release-modal-bar">
           <span>{doc.group}</span>
-          <button ref={closeRef} type="button" onClick={onClose}>닫기</button>
+          <div className="release-modal-actions">
+            {/* 브라우저 인쇄 창을 엽니다. 대상에서 "PDF로 저장"을 고르면 A4 PDF가 됩니다 (인쇄 스타일: releaseDoc.css) */}
+            <button type="button" onClick={() => window.print()}>PDF 인쇄</button>
+            <button ref={closeRef} type="button" onClick={onClose}>닫기</button>
+          </div>
         </div>
         <div className="release-modal-scroll">
           {doc.Component ? <doc.Component /> : (

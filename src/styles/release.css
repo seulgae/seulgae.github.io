@@ -522,6 +522,11 @@
   font-size: 0.8rem;
 }
 
+.release-modal-actions {
+  display: flex;
+  gap: 8px;
+}
+
 .release-modal-bar button {
   padding: 4px 12px;
   border: 1px solid var(--line);

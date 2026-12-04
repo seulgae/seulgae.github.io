@@ -1,9 +1,10 @@
 /**
  * 릴리스 문서 — 전체 권한 목록 Redis 캐시 (CloudXper 고도화)
- * 블로그 글 redis-permission-cache-ttl의 내용을 A4 3장으로 다시 그린 문서입니다.
+ * 블로그 글 redis-permission-cache-ttl의 내용을 A4 4장으로 다시 그린 문서입니다.
  *   1장: 개요·성과, 두 가지 권한 API, AS-IS 구조
- *   2장: TO-BE 구조도, Redis 저장 구조, 로그인 조회 흐름
- *   3장: TTL, 결과, 한계와 대응, 배운 점
+ *   2장: 왜 DB가 아니라 Redis인가(맥락·비교), TO-BE 구조도
+ *   3장: Redis 저장 구조, 로그인 때 읽는 양, TTL
+ *   4장: 결과, 한계와 대응, 배운 점
  *
  * @author seulgae
  * @version 1.0, 블로그 글을 A4 문서로 재구성
@@ -24,7 +25,7 @@ export default function RedisPermissionCacheDoc() {
     <>
       {/* ---------- 1장 ---------- */}
       <article className="release-a4 rdoc">
-        <PageHead no={1} total={3} />
+        <PageHead no={1} total={4} />
         <p className="rdoc-kicker">RELEASE · Redis · Cache-Aside</p>
         <h2 className="rdoc-title">전체 권한 목록을 캐시가 없을 때만 받아 Redis에 담다</h2>
         <p className="rdoc-lead">
@@ -66,8 +67,27 @@ export default function RedisPermissionCacheDoc() {
 
       {/* ---------- 2장 ---------- */}
       <article className="release-a4 rdoc">
-        <PageHead no={2} total={3} />
-        <h3 className="rdoc-h">3. TO-BE 구조 — 캐시가 없을 때만 한 번 부른다</h3>
+        <PageHead no={2} total={4} />
+        <h3 className="rdoc-h">3. 왜 DB가 아니라 Redis인가</h3>
+        <p>권한 목록의 원본은 우리 DB가 아니라 외부 OAuth 서버에 있습니다. 우리 쪽은 원본을 보관할 필요 없이, 다음 갱신 때까지 빠르게 꺼내 쓰기만 하면 됐습니다.</p>
+        <ol className="rdoc-chain" aria-label="Redis를 고른 판단 흐름">
+          <li><span>데이터 성격</span><strong>원본은 외부 API</strong><em>우리는 사본만 가진다</em></li>
+          <li><span>갱신 방식</span><strong>12시간마다 다시 받아도 됨</strong><em>영구 보관·무결성 부담 낮음</em></li>
+          <li><span>필요한 것</span><strong>빠른 조회 + 자동 만료</strong><em>권한 코드로 바로 찾기 · TTL</em></li>
+          <li className="is-key"><span>선택</span><strong>Redis 캐시</strong><em>DB 적재 대신</em></li>
+        </ol>
+        <table className="rdoc-table rdoc-compare">
+          <thead><tr><th>기준</th><th>DB 적재 (MySQL)</th><th>Redis 캐시</th><th>이 데이터에 필요했나</th></tr></thead>
+          <tbody>
+            <tr><td>저장</td><td>디스크, 영구 저장</td><td>메모리 중심, 빠른 읽기·쓰기</td><td>영구 보관 불필요 — 원본이 외부에 있음</td></tr>
+            <tr><td>조회</td><td>SQL·인덱스로 조건 조회</td><td>키로 바로 조회 (Hash)</td><td>권한 코드로 바로 찾으면 충분</td></tr>
+            <tr><td>무결성·트랜잭션</td><td>제약 조건, ACID·롤백</td><td>애플리케이션이 보장, 롤백 없음</td><td>낮음 — 틀리면 다시 받으면 됨</td></tr>
+            <tr><td>만료</td><td>삭제 배치를 따로 만듦</td><td>TTL로 자동 만료</td><td>12시간마다 새 목록으로 교체</td></tr>
+            <tr className="is-key"><td>이 사례 결과</td><td>적재·재조회 10분 이상</td><td>적재 후 키 조회 5초 이내</td><td>→ 조회 속도와 자동 만료가 더 중요</td></tr>
+          </tbody>
+        </table>
+
+        <h3 className="rdoc-h">4. TO-BE 구조 — 캐시가 없을 때만 한 번 부른다</h3>
         <figure className="rdoc-figure">
           <svg viewBox="0 0 640 330" role="img" aria-label="TO-BE 구조: 로그인 시 사용자 권한 API 호출과 Redis 캐시 확인, 없을 때만 전체 목록 적재">
             <ArrowDefs />
@@ -87,8 +107,12 @@ export default function RedisPermissionCacheDoc() {
           </svg>
           <figcaption>사용자 권한은 로그인마다 받고, 무거운 전체 목록만 캐시에 둡니다. 캐시가 있으면 전체 목록 API를 부르지 않습니다.</figcaption>
         </figure>
+      </article>
 
-        <h3 className="rdoc-h">4. Redis 저장 구조 — 권한 코드로 바로 찾는 Hash</h3>
+      {/* ---------- 3장 ---------- */}
+      <article className="release-a4 rdoc">
+        <PageHead no={3} total={4} />
+        <h3 className="rdoc-h">5. Redis 저장 구조 — 권한 코드로 바로 찾는 Hash</h3>
         <figure className="rdoc-figure">
           <svg viewBox="0 0 640 170" role="img" aria-label="Redis Hash 구조: permissions 키 안에 권한 코드별 권한 정보">
             <ArrowDefs />
@@ -108,7 +132,7 @@ export default function RedisPermissionCacheDoc() {
           <figcaption>적재할 때 권한 코드를 필드로 담아 두면, 로그인할 때 전체를 읽지 않고 자기 권한 코드만 HMGET으로 꺼낼 수 있습니다. 코드 예시와 값은 구조를 보여 주기 위한 것입니다.</figcaption>
         </figure>
 
-        <h3 className="rdoc-h">5. 로그인할 때 읽는 양</h3>
+        <h3 className="rdoc-h">6. 로그인할 때 읽는 양</h3>
         <table className="rdoc-table">
           <thead><tr><th>항목</th><th>전체를 읽고 거르기</th><th>권한 코드로 필요한 항목만</th></tr></thead>
           <tbody>
@@ -116,15 +140,15 @@ export default function RedisPermissionCacheDoc() {
             <tr><td>거르는 곳</td><td>애플리케이션이 전체를 돌며</td><td>Redis가 키로 바로 찾음(HMGET)</td></tr>
           </tbody>
         </table>
+
+        <h3 className="rdoc-h">7. 캐시 보관 기간 — TTL 12시간</h3>
+        <p>12시간이 지나 캐시가 만료되면, 다음에 로그인한 사용자가 캐시가 없음을 확인하고 전체 권한 목록 API를 다시 호출해 적재합니다. 외부 권한이 바뀌어도 늦어도 12시간 안에는 새 목록으로 교체됩니다. 캐시 TTL은 로그인 세션·토큰 유효시간과 별개입니다.</p>
       </article>
 
-      {/* ---------- 3장 ---------- */}
+      {/* ---------- 4장 ---------- */}
       <article className="release-a4 rdoc">
-        <PageHead no={3} total={3} />
-        <h3 className="rdoc-h">6. 캐시 보관 기간 — TTL 12시간</h3>
-        <p>12시간이 지나 캐시가 만료되면, 다음에 로그인한 사용자가 캐시가 없음을 확인하고 전체 권한 목록 API를 다시 호출해 적재합니다. 외부 권한이 바뀌어도 늦어도 12시간 안에는 새 목록으로 교체됩니다. 캐시 TTL은 로그인 세션·토큰 유효시간과 별개입니다.</p>
-
-        <h3 className="rdoc-h">7. 결과</h3>
+        <PageHead no={4} total={4} />
+        <h3 className="rdoc-h">8. 결과</h3>
         <figure className="rdoc-figure">
           <svg viewBox="0 0 640 140" role="img" aria-label="결과 막대: 개선 전 10분 이상, 최초 적재 1분 15초, 이후 5초 이내">
             {[
@@ -142,7 +166,7 @@ export default function RedisPermissionCacheDoc() {
           <figcaption>막대는 대략적인 비율입니다. 5초 안의 구간별 시간(Redis 조회, 화면 표시, 이어지는 청구 조회)은 따로 재지 않았습니다.</figcaption>
         </figure>
 
-        <h3 className="rdoc-h">8. 한계와 대응</h3>
+        <h3 className="rdoc-h">9. 한계와 대응</h3>
         <table className="rdoc-table">
           <thead><tr><th>지점</th><th>문제</th><th>대응</th></tr></thead>
           <tbody>
@@ -154,7 +178,7 @@ export default function RedisPermissionCacheDoc() {
         </table>
         <p className="rdoc-note">권한 변경 즉시 반영은 당시 요구사항이 아니었습니다. 필요해지면 캐시 무효화와 변경 알림 수단을 합의하고, TTL은 보조 정책으로 둡니다.</p>
 
-        <h3 className="rdoc-h">9. 배운 점</h3>
+        <h3 className="rdoc-h">10. 배운 점</h3>
         <ul className="rdoc-list">
           <li><strong>외부 API의 제약이 설계를 정한다.</strong> 전체 목록만 주는 큰 API는 요청 경로 밖(캐시·배치)으로 뺀다.</li>
           <li><strong>캐시는 비었을 때를 따로 설계한다.</strong> 동시 적재와 첫 사용자의 대기가 그 지점에서 생긴다.</li>
