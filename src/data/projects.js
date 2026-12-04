@@ -171,7 +171,7 @@ const projects = [
       {
         title: "대용량 데이터 조회 병렬화 및 응답 시간 단축",
         detail:
-          "Redis 권한 키를 IN·foreach 동적 쿼리로 한 번에 넘겨 건별 반복 조회를 제거하고 병렬 스트림 적용",
+          "권한 키 목록을 IN 쿼리 일괄 조회로 전환(N+1 제거) 및 결과 가공 병렬화",
         result: "청구 목록 조회 약 70% 단축 (10초 → 3초 이내) · 화면 렌더링 대기 개선",
         relatedPosts: [
           { slug: "mybatis-builder-parallel-refactoring", label: "사용자 권한 키로 청구 명단 조회 개선" },
