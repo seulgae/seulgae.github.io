@@ -12,6 +12,7 @@ import RedisPermissionCacheDoc from "../release-docs/RedisPermissionCacheDoc";
 import BillingInQueryDoc from "../release-docs/BillingInQueryDoc";
 import KafkaGwIntegrityDoc from "../release-docs/KafkaGwIntegrityDoc";
 import GwDailyReportDoc from "../release-docs/GwDailyReportDoc";
+import GwByteLengthDoc from "../release-docs/GwByteLengthDoc";
 import SecureCodingCweDoc from "../release-docs/SecureCodingCweDoc";
 import SyncStaticQueryDoc from "../release-docs/SyncStaticQueryDoc";
 import RemediationVerificationDoc from "../release-docs/RemediationVerificationDoc";
@@ -51,6 +52,14 @@ const releases = [
     summary: "GW 미처리 오류를 파트별 표로 정리해 운영자에게 매일 메일로 보내고 PL·PM을 참조에 넣어, 운영 데이터 판단은 담당 파트에 두면서 조치로 이어지게 한 방식. 보고 흐름·역할 구분·재발행 대응을 A4 3장으로 정리했습니다.",
     date: "2025-02-10",
     Component: GwDailyReportDoc,
+  },
+  {
+    slug: "gw-byte-length",
+    title: "같은 한글인데 왜 길이 초과가 날까 — 바이트 길이 보정을 메타데이터 규칙으로",
+    group: "LGU+ 빌링 GW",
+    summary: "유큐브 화면(MS949)에서 통과한 한글이 응용 DB 바이트 제한 컬럼에서 실패하던 문제를, 문자 경계를 지키는 Java 보정 함수를 GW 매핑 메타데이터에 등록해 대응한 기록. 바이트 비교 그림·적용 구조·한계를 A4 3장으로 정리했습니다.",
+    date: "2025-03-27",
+    Component: GwByteLengthDoc,
   },
   {
     slug: "secure-coding-cwe",
