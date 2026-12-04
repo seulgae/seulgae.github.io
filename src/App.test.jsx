@@ -77,7 +77,7 @@ test("About에 기술 인벤토리를 표시하고 별도 Skills 메뉴와 카�
   expect(within(inventory).queryByRole("table")).not.toBeInTheDocument();
   expect(screen.queryByRole("heading", { name: "Core Skills & Competency" })).not.toBeInTheDocument();
   expect(screen.queryByRole("link", { name: "Skills", exact: true })).not.toBeInTheDocument();
-  expect(document.querySelectorAll(".portfolio-posters > section")).toHaveLength(3);
+  expect(document.querySelectorAll(".portfolio-posters > .bus-stop > section")).toHaveLength(3);
 });
 
 test("출력용 이력서는 소개 표지와 경력 상세를 분리하고 자격 날짜의 의미를 표시한다", async () => {

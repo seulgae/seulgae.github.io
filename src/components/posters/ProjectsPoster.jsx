@@ -1,3 +1,4 @@
+import ProjectReleaseStack from "../bus/ProjectReleaseStack";
 import { Fragment, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { getCareerGroups } from "../../data/projects";
@@ -155,6 +156,7 @@ function ProjectTrackCard({ project, isGrouped }) {
           </li>
         ))}
       </ul>
+      <ProjectReleaseStack projectSlug={project.slug} />
       <Link className="project-detail-link" to={paths.projectDetail(project.slug)}>
         상세 보기 <span aria-hidden="true">→</span>
       </Link>
