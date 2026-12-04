@@ -70,20 +70,22 @@
 .rdoc-chain .is-key span, .rdoc-chain .is-key em { color: #ccc; }
 .rdoc-compare tr.is-key td { font-weight: 700; background: #f6f6f6; }
 
-@page {
+/* 인쇄: 팝업이 열려 있을 때(body.release-modal-open)만 팝업 속 A4 종이를 쪽마다 인쇄합니다.
+   블로그·이력서 인쇄와 겹치지 않도록 이름 있는 페이지(release-doc)를 씁니다. */
+@page release-doc {
   size: A4;
   margin: 0;
 }
 
 @media print {
-  html, body { background: #fff !important; overflow: visible !important; }
-  .release-page { display: none !important; }
-  .release-shell { background: #fff !important; min-height: 0 !important; }
+  body.release-modal-open { background: #fff !important; overflow: visible !important; }
+  body.release-modal-open > *:not(.release-portal) { display: none !important; }
   .release-modal { position: static; display: block; padding: 0; background: none; animation: none; }
   .release-modal-window { width: auto; height: auto; border: 0; border-radius: 0; background: #fff; overflow: visible; animation: none; }
   .release-modal-bar { display: none; }
   .release-modal-scroll { overflow: visible; padding: 0; }
   .release-a4 {
+    page: release-doc;
     width: 210mm;
     min-height: 297mm;
     margin: 0 !important;

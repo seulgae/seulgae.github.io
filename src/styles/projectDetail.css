@@ -139,16 +139,16 @@
 .project-case-outcome { border-left: 3px solid var(--accent); background: var(--accent-wash); padding: 16px 18px; }
 .project-case-outcome p { margin: 0; color: var(--accent-ink); font-weight: 650; line-height: 1.8; }
 .project-case-related { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; padding-top: 18px; border-top: 1px dashed var(--line); }
-.project-case-related a { display: inline-flex; align-items: center; gap: 8px; max-width: 100%; padding: 8px 12px; border: 1px solid var(--accent-border); border-radius: 8px; background: var(--accent-wash); color: var(--accent-ink); font-size: .84rem; line-height: 1.6; text-decoration: none; transition: background-color .16s ease, border-color .16s ease; }
-.project-case-related a:hover { background: var(--accent-soft); border-color: var(--accent-rule); }
+.project-case-related :is(a, button) { font: inherit; text-align: left; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; max-width: 100%; padding: 8px 12px; border: 1px solid var(--accent-border); border-radius: 8px; background: var(--accent-wash); color: var(--accent-ink); font-size: .84rem; line-height: 1.6; text-decoration: none; transition: background-color .16s ease, border-color .16s ease; }
+.project-case-related :is(a, button):hover { background: var(--accent-soft); border-color: var(--accent-rule); }
 .project-case-related svg { flex-shrink: 0; width: 15px; height: 15px; }
 .project-case-related-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 12px 0 20px; padding: 0; border: none; }
-.project-case-related-actions a { width: 100%; padding: 11px 14px; }
-.project-case-related-featured a:first-child { grid-column: 1 / -1; background: var(--accent-soft); }
-.project-case-related-actions a > svg:last-child { margin-left: auto; }
+.project-case-related-actions :is(a, button) { width: 100%; padding: 11px 14px; }
+.project-case-related-featured > :first-child { grid-column: 1 / -1; background: var(--accent-soft); }
+.project-case-related-actions :is(a, button) > svg:last-child { margin-left: auto; }
 @media (max-width: 600px) {
   .project-case-related-actions { grid-template-columns: 1fr; gap: 8px; }
-  .project-case-related-actions a { padding: 10px 12px; }
+  .project-case-related-actions :is(a, button) { padding: 10px 12px; }
 }
 @media (max-width: 800px) {
   .project-overview-table th { width: 95px; padding-right: 16px; font-size: .82rem; }

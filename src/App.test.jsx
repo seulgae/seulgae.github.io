@@ -42,7 +42,14 @@ test("처음에는 어두운 화면으로 시작하고 전환한 테마는 페�
   const project = screen.getByRole("heading", { name: projects[0].title }).closest("article");
   await userEvent.click(within(project).getByRole("link", { name: "상세 보기" }));
   expect(document.querySelector(".portfolio-shell")).toHaveClass("portfolio-light");
-  await userEvent.click(await screen.findByRole("link", { name: /Claude 세션 분리/ }));
+  // 해결 과정 문서 팝업도 바꾼 테마를 따른다
+  await userEvent.click(await screen.findByRole("button", { name: /Claude 세션 분리/ }));
+  expect(document.querySelector(".release-portal")).toHaveClass("portfolio-light");
+  await userEvent.click(screen.getByRole("button", { name: "닫기" }));
+  act(() => {
+    window.history.pushState({}, "", paths.blog);
+    window.dispatchEvent(new PopStateEvent("popstate"));
+  });
   await screen.findByRole("navigation", { name: "블로그 메뉴" });
   expect(document.querySelector(".blog-shell")).not.toHaveClass("blog-dark");
   unmount();
@@ -234,7 +241,14 @@ test("메인은 프로젝트를 요약하고 상세 보기에서 STAR 사례와 
   });
   projects[0].achievements[0].detail.split("\n").forEach((line) => expect(screen.getByText(line)).toBeInTheDocument());
   expect(screen.getAllByText(projects[0].achievements[0].result)).toHaveLength(2);
-  expect(screen.getByRole("link", { name: /Claude 세션 분리/ })).toHaveAttribute("href", paths.blogPost("claude-assisted-security-remediation"));
+  // 해결 과정 버튼은 블로그로 이동하지 않고 릴리스 A4 문서 팝업을 엽니다
+  expect(screen.queryByRole("link", { name: /Claude 세션 분리/ })).not.toBeInTheDocument();
+  expect(screen.getAllByRole("button", { name: /CWE-79·476·209·330·489·615/ })).toHaveLength(1);
+  await userEvent.click(screen.getByRole("button", { name: /Claude 세션 분리/ }));
+  const releaseDialog = screen.getByRole("dialog", { name: /Claude와 검토하고/ });
+  expect(within(releaseDialog).getByRole("button", { name: "PDF 인쇄" })).toBeInTheDocument();
+  await userEvent.click(within(releaseDialog).getByRole("button", { name: "닫기" }));
+  expect(screen.queryByRole("dialog", { name: /Claude와 검토하고/ })).not.toBeInTheDocument();
   const overview = await screen.findByRole("region", { name: "전체 시스템 구성 시스템 아키텍처 및 데이터 흐름" });
   expect(within(overview).getByRole("heading", { name: "01 / 망 분리 환경과 데이터 동기화" })).toBeInTheDocument();
   expect(within(overview).queryByRole("heading", { name: "02 / SSH 기반 서버 점검과 이력 조회" })).not.toBeInTheDocument();
