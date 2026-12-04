@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import { FiArrowUpRight, FiFileText } from "react-icons/fi";
 import { findReleaseBySource } from "../data/releases";
 import { paths } from "../routes";
@@ -43,11 +42,11 @@ export default function ProjectRelatedPosts({ posts = [], layout = "links", feat
             <FiArrowUpRight aria-hidden="true" />
           </button>
         ) : (
-          <Link key={key} to={paths.blogPost(post.slug)}>
+          <a key={key} href={paths.techBlogPost(post.slug)} target="_blank" rel="noopener noreferrer">
             <FiFileText aria-hidden="true" />
             <span>{post.label}</span>
             <FiArrowUpRight aria-hidden="true" />
-          </Link>
+          </a>
         ))}
       </nav>
       {openDoc && <ReleaseModal doc={openDoc} onClose={() => setOpenDoc(null)} />}

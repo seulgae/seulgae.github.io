@@ -53,7 +53,7 @@ export default function BillingArchitecture({ expanded = false }) {
         </div>
         <p className="billing-source">관련 기술 블로그<br />
           <a
-            href={paths.blogPost("kafka-gw-data-integrity")}
+            href={paths.techBlogPost("kafka-gw-data-integrity")}
             target="_blank"
             rel="noopener noreferrer"
           >

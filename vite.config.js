@@ -1,9 +1,8 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
-import postMetaPlugin from "./scripts/postMetaPlugin.js";
 
 export default defineConfig({
-  plugins: [postMetaPlugin(), react()],
+  plugins: [react()],
   build: {
     outDir: "build",
   },

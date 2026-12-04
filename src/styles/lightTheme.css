@@ -51,23 +51,4 @@
   .portfolio-light .project-summary-results strong { color: #293e35; }
   .portfolio-light .project-summary-results span { color: #245644; }
 
-  .blog-shell:not(.blog-dark) {
-    color-scheme: light;
-    --blog-bg: #eef1f2;
-    --blog-surface: #fafbf9;
-    --blog-ink: #303b42;
-    --blog-muted: #52616a;
-    --blog-line: #dce3e5;
-    --blog-line-soft: #edf1f2;
-    --blog-soft: #edf2f7;
-    --blog-primary: #35659a;
-    --blog-primary-dark: #2c5685;
-  }
-
-  .blog-shell:not(.blog-dark) .blog-prose { color: #3e4d56; line-height: 1.95; }
-  .blog-shell:not(.blog-dark) .site-footer {
-    background: var(--blog-surface);
-    color: var(--blog-muted);
-    --muted: var(--blog-muted);
-  }
 }

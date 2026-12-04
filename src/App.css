@@ -57,9 +57,7 @@
   }
 
   .site-header,
-  .site-footer,
-  .blog-header,
-  .blog-footer {
+  .site-footer {
     display: none !important;
   }
 }

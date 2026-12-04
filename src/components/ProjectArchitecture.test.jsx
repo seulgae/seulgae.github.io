@@ -3,7 +3,7 @@ import { MemoryRouter } from "react-router-dom";
 import { expect, test } from "vitest";
 import ProjectArchitecture from "./ProjectArchitecture";
 import architectureBySlug from "../data/projectArchitecture";
-import { findPostBySlug } from "../lib/posts";
+import { paths } from "../routes";
 
 test.each(Object.keys(architectureBySlug))("%s의 상세 설명과 새 탭 원문 링크가 동작한다", (slug) => {
   const data = architectureBySlug[slug];
@@ -18,9 +18,8 @@ test.each(Object.keys(architectureBySlug))("%s의 상세 설명과 새 탭 원�
   fireEvent.click(summary);
   expect(summary.closest("details")).toHaveAttribute("open");
   data.sources.forEach((source) => {
-    expect(findPostBySlug(source.slug)).toBeTruthy();
     const link = screen.getByRole("link", { name: `${source.label} ↗` });
-    expect(link).toHaveAttribute("href", `/blog/${source.slug}`);
+    expect(link).toHaveAttribute("href", paths.techBlogPost(source.slug));
     expect(link).toHaveAttribute("target", "_blank");
   });
 });
