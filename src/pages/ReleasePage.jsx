@@ -24,6 +24,7 @@ import { useTheme } from "../hooks/useTheme";
 import BrandSignature from "../components/BrandSignature";
 import { paths } from "../routes";
 import "../styles/release.css";
+import "../styles/releaseDoc.css";
 
 /**
  * 원 위에 종이를 부채꼴로 펼칠 각도를 계산합니다.
@@ -75,18 +76,20 @@ function ReleaseModal({ doc, onClose }) {
 
   return (
     <div className="release-modal" onClick={(event) => event.target === event.currentTarget && onClose()}>
-      <div className="release-modal-window" role="dialog" aria-modal="true" aria-labelledby="release-modal-title">
+      <div className="release-modal-window" role="dialog" aria-modal="true" aria-label={doc.title}>
         <div className="release-modal-bar">
           <span>{doc.group}</span>
           <button ref={closeRef} type="button" onClick={onClose}>닫기</button>
         </div>
         <div className="release-modal-scroll">
-          <article className="release-a4">
-            <p className="release-kicker">{doc.group}</p>
-            <h2 id="release-modal-title">{doc.title}</h2>
-            {doc.date && <p className="release-a4-date">{doc.date}</p>}
-            <p className="release-a4-summary">{doc.summary}</p>
-          </article>
+          {doc.Component ? <doc.Component /> : (
+            <article className="release-a4">
+              <p className="release-kicker">{doc.group}</p>
+              <h2>{doc.title}</h2>
+              {doc.date && <p className="release-a4-date">{doc.date}</p>}
+              <p className="release-a4-summary">{doc.summary}</p>
+            </article>
+          )}
         </div>
       </div>
     </div>
