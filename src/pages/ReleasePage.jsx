@@ -152,7 +152,7 @@ export default function ReleasePage() {
                 style={{ "--angle": `${angles[index]}deg`, "--order": index }}
                 aria-pressed={post.slug === selectedSlug}
                 aria-label={post.title}
-                onClick={() => select(post)}
+                onClick={() => (post.slug === selectedSlug ? setOpenSlug(post.slug) : select(post))}
                 onDoubleClick={() => setOpenSlug(post.slug)}
               >
                 {/* 버튼은 마우스 영역으로 고정, 안쪽 sheet만 떠오르고 커집니다 (release.css 참고) */}
