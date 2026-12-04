@@ -379,6 +379,52 @@
   color: var(--accent-ink);
 }
 
+/* 고른 분류 아래 펼쳐지는 글 목록 — 길면 이 안에서만 스크롤 */
+.release-category-posts {
+  max-height: 248px;
+  margin: 0;
+  padding: 6px 0 8px;
+  overflow-y: auto;
+  list-style: none;
+  border-bottom: 1px solid var(--line);
+  animation: release-slide 0.3s ease both;
+}
+
+.release-categories .release-category-posts button {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 0 6px 12px;
+  border: 0;
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.release-categories .release-category-posts button span:last-child {
+  overflow: hidden;
+  font-family: inherit;
+  font-size: inherit;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.release-categories .release-category-posts button span:first-child {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.release-categories .release-category-posts button:hover,
+.release-categories .release-category-posts button[aria-current="true"] {
+  padding-left: 16px;
+  color: var(--text);
+}
+
+.release-categories .release-category-posts button[aria-current="true"] span:first-child {
+  color: var(--accent-ink);
+}
+
 /* 미리보기 자리 — 글을 고르기 전에도 높이를 잡아 두어 레이아웃이 흔들리지 않게 */
 .release-preview {
   min-height: 200px;

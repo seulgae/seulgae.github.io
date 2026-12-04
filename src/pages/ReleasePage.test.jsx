@@ -42,6 +42,32 @@ describe("Release", () => {
     expect(angles[2]).toBe(0);
   });
 
+  it("분류를 고르면 그 아래에 분류의 글 목록이 펼쳐지고, 목록에서 글을 고를 수 있습니다", () => {
+    const posts = getReleasePosts();
+    const label = releaseGroupOf(posts[0]);
+    const members = posts.filter((post) => releaseGroupOf(post) === label);
+    const { container } = render(
+      <MemoryRouter>
+        <ReleasePage />
+      </MemoryRouter>,
+    );
+
+    expect(container.querySelector(".release-category-posts")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: nameOf(label) }));
+    const list = screen.getByRole("list", { name: `${label} 글 목록` });
+    expect(within(list).getAllByRole("button")).toHaveLength(members.length);
+
+    const target = members[members.length - 1];
+    fireEvent.click(within(list).getByRole("button", { name: nameOf(target.title) }));
+    expect(within(list).getByRole("button", { name: nameOf(target.title) })).toHaveAttribute("aria-current", "true");
+    const preview = container.querySelector(".release-preview");
+    expect(within(preview).getByRole("heading", { name: target.title })).toBeInTheDocument();
+
+    // 같은 분류를 다시 누르면 전체로 돌아가며 목록이 접힙니다.
+    fireEvent.click(screen.getByRole("button", { name: nameOf(label) }));
+    expect(container.querySelector(".release-category-posts")).toBeNull();
+  });
+
   it("종이를 누르면 미리보기, 열기를 누르면 본문을 펼칩니다", async () => {
     const [first] = getReleasePosts();
     const { container } = render(
