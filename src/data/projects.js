@@ -158,7 +158,7 @@ const projects = [
     ],
     achievements: [
       {
-        title: "로그인 권한 조회 캐시 구현 및 응답 개선",
+        title: "로그인 권한 조회 Redis 캐시 전환 및 응답 단축",
         architectureSlug: "cloudxper-billing",
         detail:
           "권한 데이터 저장소를 DB에서 Redis 캐시(TTL 12h, Cache-Aside)로 전환",
@@ -169,7 +169,7 @@ const projects = [
         ],
       },
       {
-        title: "대용량 데이터 조회 병렬화 및 응답 시간 단축",
+        title: "청구 목록 조회 N+1 제거 및 응답 시간 단축",
         detail:
           "권한 키 목록을 IN 쿼리 일괄 조회로 전환(N+1 제거) 및 결과 가공 병렬화",
         result: "청구 목록 조회 약 70% 단축 (10초 → 3초 이내) · 화면 렌더링 대기 개선",
