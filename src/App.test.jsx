@@ -215,8 +215,8 @@ test("메인은 프로젝트를 요약하고 상세 보기에서 STAR 사례와 
   expect(within(platformSummary).getByRole("link", { name: "상세 보기" })).toHaveAttribute("href", paths.projectDetail("cloudxper-billing"));
   expect(within(billingSummary).getByRole("link", { name: "상세 보기" })).toHaveAttribute("href", paths.projectDetail("lgu-billing-gw"));
   expect(within(summary).queryByRole("region", { name: "사용 기술" })).not.toBeInTheDocument();
-  expect(within(platformSummary).getByText("로그인 권한 조회 캐시 구현 및 응답 개선")).toBeInTheDocument();
-  expect(within(billingSummary).queryByText("로그인 권한 조회 캐시 구현 및 응답 개선")).not.toBeInTheDocument();
+  expect(within(platformSummary).getByText("로그인 권한 조회 Redis 캐시 전환 및 응답 단축")).toBeInTheDocument();
+  expect(within(billingSummary).queryByText("로그인 권한 조회 Redis 캐시 전환 및 응답 단축")).not.toBeInTheDocument();
   expect(within(summary).queryByText(projects[0].achievements[0].detail.replace(/\s+/g, " "))).not.toBeInTheDocument();
   expect(within(summary).queryByRole("link", { name: /技術|기술 블로그/ })).not.toBeInTheDocument();
   expect(screen.queryByRole("button", { name: /시스템 아키텍처/ })).not.toBeInTheDocument();
