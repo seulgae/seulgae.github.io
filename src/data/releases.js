@@ -116,19 +116,6 @@ const releases = [
   },
 ];
 
-/** 포트폴리오 프로젝트(projects.js slug)와 릴리스 분류의 연결. 홈 프로젝트 카드에 문서 종이 묶음을 붙일 때 씁니다 */
-export const projectReleaseGroups = {
-  "jeonse-support-system": "전세사기 지원관리시스템",
-  "lgu-billing-gw": "LGU+ 빌링 GW",
-  "cloudxper-billing": "CloudXper 고도화",
-};
-
-/** 프로젝트 slug로 그 프로젝트의 릴리스 문서들을 찾습니다. 종이 번호(배열 순서 + 1)도 함께 돌려줍니다 */
-export const getReleasesForProject = (projectSlug) =>
-  releases
-    .map((doc, index) => ({ doc, no: index + 1 }))
-    .filter(({ doc }) => doc.group === projectReleaseGroups[projectSlug]);
-
 /** 블로그 글 slug로 그 글을 바탕으로 만든 릴리스 문서를 찾습니다. 없으면 undefined */
 export const findReleaseBySource = (postSlug) => releases.find((doc) => doc.sources?.includes(postSlug));
 

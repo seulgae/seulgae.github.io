@@ -14,7 +14,6 @@ export const paths = {
   blogPost: (slug) => `/blog/${slug}`,
   resume: "/resume",
   release: "/release",
-  portfolio1: "/portfolio1",
 };
 
 /**

@@ -1,4 +1,3 @@
-import ProjectReleaseStack from "../bus/ProjectReleaseStack";
 import { Fragment, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { getCareerGroups } from "../../data/projects";
@@ -132,10 +131,9 @@ export function ProjectWorkScope({ project, showContext = true, showResults = tr
  * @param {object} props 컴포넌트 속성
  * @param {object} props.project 표시할 경력 프로젝트
  * @param {boolean} props.isGrouped 같은 회사의 프로젝트 묶음에 포함되는지 여부
- * @param {boolean} [props.showReleaseStack] 사례 문서 묶음 표시 여부 (/portfolio1 시안 전용)
  * @returns {import("react").ReactElement} 렌더링할 화면 요소
  */
-function ProjectTrackCard({ project, isGrouped, showReleaseStack }) {
+function ProjectTrackCard({ project, isGrouped }) {
   return (
     <article className={`project-track-card ${isGrouped ? "is-grouped" : ""}`} id={`project-${project.slug}`}>
       <header className="project-track-header">
@@ -157,7 +155,6 @@ function ProjectTrackCard({ project, isGrouped, showReleaseStack }) {
           </li>
         ))}
       </ul>
-      {showReleaseStack && <ProjectReleaseStack projectSlug={project.slug} />}
       <Link className="project-detail-link" to={paths.projectDetail(project.slug)}>
         상세 보기 <span aria-hidden="true">→</span>
       </Link>
@@ -170,11 +167,9 @@ function ProjectTrackCard({ project, isGrouped, showReleaseStack }) {
  * @author seulgae
  * @version 1.0, 화면 역할과 사용 방법 문서화
  * @see "../../data/projects.js"
- * @param {object} props 컴포넌트 속성
- * @param {boolean} [props.showReleaseStack=false] 프로젝트 카드에 사례 문서 묶음을 표시할지 여부
  * @returns {import("react").ReactElement} 렌더링할 화면 요소
  */
-function ProjectsPoster({ showReleaseStack = false }) {
+function ProjectsPoster() {
   const careerGroups = useMemo(() => getCareerGroups({ splitProjects: true }), []);
 
   return (
@@ -240,7 +235,6 @@ function ProjectsPoster({ showReleaseStack = false }) {
                     key={project.slug}
                     project={project}
                     isGrouped={isMultiTrack}
-                    showReleaseStack={showReleaseStack}
                   />
                 ))}
               </div>
