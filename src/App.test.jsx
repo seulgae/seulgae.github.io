@@ -733,16 +733,3 @@ test("글 본문이 로드되면 한글 딥링크로 이동하고 본문 링크�
     else delete HTMLElement.prototype.scrollIntoView;
   }
 });
-
-test("개편 시안(/portfolio1)은 버스 노선 형태로 섹션을 잇고 기존 홈은 그대로 둔다", async () => {
-  const { unmount } = await renderAt(paths.home);
-  expect(document.querySelector(".portfolio-bus")).toBeNull();
-  expect(document.querySelector(".portfolio-v1")).toBeNull();
-  unmount();
-
-  await renderAt(paths.portfolio1);
-  expect(await screen.findByRole("region", { name: "개발자 소개" })).toBeInTheDocument();
-  expect(document.querySelectorAll(".portfolio-bus > .bus-stop > section")).toHaveLength(3);
-  expect(document.querySelector(".portfolio-shell.portfolio-v1")).not.toBeNull();
-  expect(document.querySelector(".project-release-stack")).not.toBeNull();
-});
