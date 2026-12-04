@@ -46,4 +46,12 @@ describe("Release 팝업", () => {
     fireEvent.click(screen.getByRole("button", { name: (name) => name.includes("CloudXper 고도화") }));
     expect(container.querySelectorAll(".release-category-posts li")).toHaveLength(1);
   });
+  it("선택된 종이를 한 번 더 누르면 팝업이 열린다", () => {
+    const { container } = render(<MemoryRouter><ReleasePage /></MemoryRouter>);
+    const paper = container.querySelectorAll(".release-paper")[0];
+    fireEvent.click(paper);
+    expect(screen.queryByRole("dialog")).toBeNull();
+    fireEvent.click(paper);
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+  });
 });
