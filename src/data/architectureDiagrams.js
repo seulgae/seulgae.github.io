@@ -104,7 +104,7 @@ const diagrams = {
       summary: "사용자 전체 권한 → 청구 그룹 → 청구 상세 그룹 → 청구 세부 그룹 순으로, 화면에서 선택한 값으로 다음 목록을 조회합니다. 세 단계의 조회 모두 건별 반복을 IN 조건(foreach 동적 쿼리)으로 바꾸고 병렬 스트림을 적용했습니다.",
       zones: [{ x: 10, y: 24, w: 940, h: 360, label: "ServiceImpl · MyBatis · MySQL", owned: true }],
       nodes: [
-        node("perms", 20, 90, 200, "사용자 전체 권한", ["사용자 권한 키", "IN + foreach 조회"], "java", "로그인 사용자의 권한 키를 IN 조건과 MyBatis foreach 동적 쿼리로 넘겨 권한 목록을 한 번에 조회합니다."),
+        node("perms", 20, 90, 200, "사용자 전체 권한", ["Redis에서 권한 코드로 조회", "01 로그인 권한 결과"], "redis", "01 흐름에서 로그인 사용자의 권한 코드로 Redis 전체 권한 목록에서 꺼낸(HMGET) 권한입니다. 이 권한 키가 청구 그룹 조회의 IN 조건으로 넘어갑니다."),
         node("group", 260, 90, 200, "청구 그룹", ["① 선택한 권한으로 select", "IN + foreach"], "mysql", "화면에서 선택한 권한으로 청구 그룹 목록을 조회합니다. 건별 반복 대신 IN 조건과 foreach 동적 쿼리로 한 번에 조회합니다.", true, "database"),
         node("detail", 500, 90, 200, "청구 상세 그룹", ["② 선택한 그룹으로 select", "IN + foreach"], "mysql", "선택한 청구 그룹으로 청구 상세 그룹 목록을 조회합니다. 건별 반복 대신 IN 조건과 foreach 동적 쿼리로 한 번에 조회합니다.", true, "database"),
         node("sub", 740, 90, 200, "청구 세부 그룹", ["③ 최종 명단 select", "IN + foreach"], "mysql", "조회 버튼을 누르면 청구 그룹에 대한 상세 명단을 가져옵니다. 건별 반복 대신 IN 조건과 foreach 동적 쿼리로 한 번에 조회합니다.", true, "database"),
