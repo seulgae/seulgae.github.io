@@ -117,6 +117,20 @@ export default function ReleasePage() {
   const [category, setCategory] = useState(null);
   const [selectedSlug, setSelectedSlug] = useState(null);
   const [openSlug, setOpenSlug] = useState(null);
+  // 닫히는 중인 서랍. 닫힘 애니메이션(release.css release-drawer-close)이 끝날 때까지 서랍 속을 남겨 둡니다
+  const [closingDrawer, setClosingDrawer] = useState(null);
+
+  useEffect(() => {
+    if (!closingDrawer) return undefined;
+    const timer = setTimeout(() => setClosingDrawer(null), 320);
+    return () => clearTimeout(timer);
+  }, [closingDrawer]);
+
+  /** 분류 선택. 열려 있던 서랍은 닫힘 애니메이션을 거칩니다. 같은 분류를 다시 고르면 전체(null)로 */
+  const chooseCategory = (label) => {
+    if (category) setClosingDrawer(category);
+    setCategory(category === label ? null : label);
+  };
   const opened = posts.find((post) => post.slug === openSlug) ?? null;
   const selected = posts.find((post) => post.slug === selectedSlug) ?? null;
   const dimmed = (post) => category !== null && post.group !== category;
@@ -181,20 +195,20 @@ export default function ReleasePage() {
             {/* 카테고리: 서랍장. 분류 하나가 서랍 하나이고, 고르면 서랍이 앞으로 빠지며 안의 문서 폴더가 보입니다.
                 같은 분류를 다시 누르면 서랍이 닫히고 전체로 돌아갑니다. (release.css "서랍장" 참고) */}
             <nav className="release-categories release-cabinet" aria-label="카테고리">
-              <button type="button" className="release-drawer-front" aria-pressed={category === null} onClick={() => setCategory(null)}>
+              <button type="button" className="release-drawer-front" aria-pressed={category === null} onClick={() => chooseCategory(null)}>
                 <span className="release-drawer-label">전체</span>
                 <span className="release-drawer-handle" aria-hidden="true" />
                 <span className="release-drawer-count">{posts.length}</span>
               </button>
               {categories.map(([label, count]) => (
-                <div key={label} className={`release-drawer${category === label && count > 0 ? " is-open" : ""}`}>
-                  <button type="button" className="release-drawer-front" aria-pressed={category === label} onClick={() => setCategory(category === label ? null : label)}>
+                <div key={label} className={`release-drawer${category === label && count > 0 ? " is-open" : ""}${closingDrawer === label && category !== label ? " is-closing" : ""}`}>
+                  <button type="button" className="release-drawer-front" aria-pressed={category === label} onClick={() => chooseCategory(label)}>
                     <span className="release-drawer-label">{label}</span>
                     <span className="release-drawer-handle" aria-hidden="true" />
                     <span className="release-drawer-count">{count}</span>
                   </button>
                   {/* 서랍 안: 문서마다 탭이 달린 폴더 한 장. 번호는 종이 번호와 같습니다 */}
-                  {category === label && count > 0 && (
+                  {(category === label || closingDrawer === label) && count > 0 && (
                     <ol className="release-category-posts" aria-label={`${label} 글 목록`}>
                       {posts.map((post, index) => post.group === label && (
                         <li key={post.slug}>
