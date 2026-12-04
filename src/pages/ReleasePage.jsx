@@ -4,7 +4,8 @@
  *
  * 화면 구성
  *   - 가운데: 원(hub) 위에 문서 한 편당 종이 한 장을 부채꼴로 펼칩니다.
- *       · 마우스를 올리면 그 종이만 크게 확대되고, 누르면 선택되어 미리보기가 나옵니다.
+ *       · 마우스를 올리면 그 종이만 크게 확대되고, 누르면 선택되어 미리보기가 나옵니다. 더블클릭하면 바로 엽니다.
+ *   - 열기: 미리보기의 열기를 누르면 A4 문서 팝업(ReleaseModal)이 뜨고, 팝업 안에서 스크롤해 봅니다.
  *   - 오른쪽: 카테고리 목록(누르면 해당 종이만 강조, 아래에 그 분류의 문서 목록)과 선택한 문서의 미리보기.
  *   - 960px 이하: 원 대신 문서 목록(.release-list)으로 보여 줍니다.
  *
@@ -16,7 +17,7 @@
  * @see "../data/releases.js" — 문서 목록과 분류
  * @see "../styles/release.css"
  */
-import { Fragment, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import releases, { releaseGroups } from "../data/releases";
 import { useTheme } from "../hooks/useTheme";
@@ -48,6 +49,51 @@ export function categoryCounts(items) {
 }
 
 /**
+ * 열기를 누르면 뜨는 팝업입니다. 화면 위에 겹쳐 뜨고, 문서는 팝업 안에서 스크롤해 봅니다.
+ * A4 크기(210 × 297mm 비율) 종이에 문서를 그립니다. 지금은 제목·분류·날짜·요약만 있는 자리이며,
+ * 문서별 A4 웹페이지가 만들어지면 이 종이 안에 연결합니다.
+ * 닫기: 닫기 버튼, 바깥(어두운 배경) 클릭, Esc 키. 열려 있는 동안 뒤 화면은 스크롤되지 않습니다.
+ * @param {object} props 컴포넌트 속성
+ * @param {object} props.doc 열린 문서
+ * @param {() => void} props.onClose 닫기 처리
+ * @returns {import("react").ReactElement} 문서 팝업
+ */
+function ReleaseModal({ doc, onClose }) {
+  const closeRef = useRef(null);
+
+  useEffect(() => {
+    const onKey = (event) => event.key === "Escape" && onClose();
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.addEventListener("keydown", onKey);
+    closeRef.current?.focus();
+    return () => {
+      document.body.style.overflow = previous;
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [onClose]);
+
+  return (
+    <div className="release-modal" onClick={(event) => event.target === event.currentTarget && onClose()}>
+      <div className="release-modal-window" role="dialog" aria-modal="true" aria-labelledby="release-modal-title">
+        <div className="release-modal-bar">
+          <span>{doc.group}</span>
+          <button ref={closeRef} type="button" onClick={onClose}>닫기</button>
+        </div>
+        <div className="release-modal-scroll">
+          <article className="release-a4">
+            <p className="release-kicker">{doc.group}</p>
+            <h2 id="release-modal-title">{doc.title}</h2>
+            {doc.date && <p className="release-a4-date">{doc.date}</p>}
+            <p className="release-a4-summary">{doc.summary}</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/**
  * 릴리스 화면 전체를 조립합니다.
  * 상태는 두 가지입니다.
  *   - category: 오른쪽에서 고른 분류 (null이면 전체). 다른 분류의 종이는 흐리게 표시
@@ -62,6 +108,8 @@ export default function ReleasePage() {
   const categories = useMemo(() => categoryCounts(posts), [posts]);
   const [category, setCategory] = useState(null);
   const [selectedSlug, setSelectedSlug] = useState(null);
+  const [openSlug, setOpenSlug] = useState(null);
+  const opened = posts.find((post) => post.slug === openSlug) ?? null;
   const selected = posts.find((post) => post.slug === selectedSlug) ?? null;
   const dimmed = (post) => category !== null && post.group !== category;
 
@@ -97,6 +145,7 @@ export default function ReleasePage() {
                 aria-pressed={post.slug === selectedSlug}
                 aria-label={post.title}
                 onClick={() => select(post)}
+                onDoubleClick={() => setOpenSlug(post.slug)}
               >
                 {/* 버튼은 마우스 영역으로 고정, 안쪽 sheet만 떠오르고 커집니다 (release.css 참고) */}
                 <span className="release-paper-sheet">
@@ -134,7 +183,7 @@ export default function ReleasePage() {
                     <span>{count}</span>
                   </button>
                   {/* 고른 분류 바로 아래에 그 분류의 글 목록을 펼칩니다. 번호는 종이 번호와 같습니다 */}
-                  {category === label && (
+                  {category === label && count > 0 && (
                     <ol className="release-category-posts" aria-label={`${label} 글 목록`}>
                       {posts.map((post, index) => post.group === label && (
                         <li key={post.slug}>
@@ -158,12 +207,16 @@ export default function ReleasePage() {
                   <p className="release-kicker">{selected.group}</p>
                   <h2>{selected.title}</h2>
                   <p className="release-preview-summary">{selected.summary}</p>
+                  <button type="button" className="release-open" onClick={() => setOpenSlug(selected.slug)}>
+                    열기 <span aria-hidden="true">→</span>
+                  </button>
                 </div>
               )}
             </div>
           </aside>
         </section>
       </main>
+      {opened && <ReleaseModal doc={opened} onClose={() => setOpenSlug(null)} />}
     </div>
   );
 }
