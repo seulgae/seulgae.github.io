@@ -12,6 +12,9 @@ import RedisPermissionCacheDoc from "../release-docs/RedisPermissionCacheDoc";
 import BillingInQueryDoc from "../release-docs/BillingInQueryDoc";
 import KafkaGwIntegrityDoc from "../release-docs/KafkaGwIntegrityDoc";
 import GwDailyReportDoc from "../release-docs/GwDailyReportDoc";
+import SecureCodingCweDoc from "../release-docs/SecureCodingCweDoc";
+import SyncStaticQueryDoc from "../release-docs/SyncStaticQueryDoc";
+import RemediationVerificationDoc from "../release-docs/RemediationVerificationDoc";
 export const releaseGroups = ["전세사기 지원관리시스템", "LGU+ 빌링 GW", "CloudXper 고도화", "기업 면접 준비"];
 
 const releases = [
@@ -46,6 +49,30 @@ const releases = [
     summary: "GW 미처리 오류를 파트별 표로 정리해 운영자에게 매일 메일로 보내고 PL·PM을 참조에 넣어, 운영 데이터 판단은 담당 파트에 두면서 조치로 이어지게 한 방식. 보고 흐름·역할 구분·재발행 대응을 A4 3장으로 정리했습니다.",
     date: "2025-02-10",
     Component: GwDailyReportDoc,
+  },
+  {
+    slug: "secure-coding-cwe",
+    title: "검출 358건을 CWE 패턴별로 묶어 근원부터 고치다",
+    group: "전세사기 지원관리시스템",
+    summary: "CodeRay SAST 검출을 CWE-79·476·209·330/489/497·615 패턴별로 묶어 근원 수정, 원칙 통일, 증명 후 삭제로 358건을 4건으로 줄인 기록. 블로그 글 다섯 편을 A4 3장 하나로 합쳤습니다.",
+    date: "2026-06-17",
+    Component: SecureCodingCweDoc,
+  },
+  {
+    slug: "sync-static-query",
+    title: "망간 동기화의 범용 동적 SQL을 테이블별 정적 SQL로 바꾸다",
+    group: "전세사기 지원관리시스템",
+    summary: "업무망↔인터넷망 동기화 매퍼의 ${} 범용 SQL을 9개 테이블·97개 컬럼의 정적 statement로 재설계해 SQL Injection 14건을 해소하고, 대상 목록 누락 사고를 수습한 기록. 망간 구조도·화이트리스트 흐름을 A4 3장으로 정리했습니다.",
+    date: "2026-06-17",
+    Component: SyncStaticQueryDoc,
+  },
+  {
+    slug: "remediation-verification",
+    title: "취약점을 유형별로 나눠 Claude와 검토하고, 화면·데이터로 검증하다",
+    group: "전세사기 지원관리시스템",
+    summary: "CodeRay 결과를 유형별로 나눠 Claude 세션으로 분석·조치안을 검토하고, 브라우저 확인·직접 재테스트·AS-IS 데이터 대조를 거쳐 반영한 과정. 작업 흐름 8단계와 검증 4단계를 A4 2장으로 정리했습니다.",
+    date: "2026-11-13",
+    Component: RemediationVerificationDoc,
   },
 ];
 
