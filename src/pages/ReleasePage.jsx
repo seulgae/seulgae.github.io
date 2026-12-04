@@ -22,7 +22,7 @@
  * @see "../lib/posts.js" getReleasePosts — 릴리스 글 선별
  * @see "../styles/release.css"
  */
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -257,10 +257,25 @@ export default function ReleasePage() {
                 <span>{posts.length}</span>
               </button>
               {categories.map(([label, count]) => (
-                <button key={label} type="button" aria-pressed={category === label} onClick={() => setCategory(category === label ? null : label)}>
-                  <span>{label}</span>
-                  <span>{count}</span>
-                </button>
+                <Fragment key={label}>
+                  <button type="button" aria-pressed={category === label} onClick={() => setCategory(category === label ? null : label)}>
+                    <span>{label}</span>
+                    <span>{count}</span>
+                  </button>
+                  {/* 고른 분류 바로 아래에 그 분류의 글 목록을 펼칩니다. 번호는 종이 번호와 같습니다 */}
+                  {category === label && (
+                    <ol className="release-category-posts" aria-label={`${label} 글 목록`}>
+                      {posts.map((post, index) => releaseGroupOf(post) === label && (
+                        <li key={post.slug}>
+                          <button type="button" title={post.title} aria-current={post.slug === selectedSlug ? "true" : undefined} onClick={() => select(post)}>
+                            <span>{String(index + 1).padStart(2, "0")}</span>
+                            <span>{post.title}</span>
+                          </button>
+                        </li>
+                      ))}
+                    </ol>
+                  )}
+                </Fragment>
               ))}
             </nav>
 
