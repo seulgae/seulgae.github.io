@@ -1,3 +1,7 @@
+import { siteConfig } from "./siteConfig";
+
+const techBlogUrl = siteConfig.techBlogUrl;
+
 export const sideProjectsSlug = "side-projects";
 
 /**
@@ -10,8 +14,10 @@ export const paths = {
   projectAnchor: (slug) => `/#project-${slug}`,
   projectDetail: (slug) => `/projects/${slug}`,
   sideProjectDetail: (slug) => `/projects/${sideProjectsSlug}${slug ? `#${slug}` : ""}`,
-  blog: "/blog",
-  blogPost: (slug) => `/blog/${slug}`,
+  // 기술 블로그는 별도 서비스(seulgae-tech-blog)로 옮겼습니다. 글 링크는 새 블로그로 연결합니다.
+  techBlog: techBlogUrl,
+  techBlogPost: (slug) => `${techBlogUrl}/posts/${slug}`,
+  legacyBlog: "/blog",
   resume: "/resume",
   release: "/release",
 };
@@ -27,10 +33,6 @@ export const portfolioSections = [
   { id: "credentials", label: "Credentials", mobileLabel: "이력·자격" },
 ];
 
-/** 독립된 블로그 공간(/blog/*) 전용 상단 메뉴 구성. */
-export const blogNavigation = [
-  { label: "전체 글", to: paths.blog, end: true },
-];
 
 /**
  * 통합 전 개별 페이지 경로 및 구 버전 경로 리다이렉트.

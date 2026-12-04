@@ -62,14 +62,6 @@ function AboutPoster() {
           >
             💻 GitHub (@seulgae) ↗
           </a>
-          <a
-            href={paths.blog}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="contact-pill primary"
-          >
-            📚 기술 블로그 ↗
-          </a>
           <Link to={paths.resume} className="contact-pill">
             🖨️ 출력용 이력서 (A4)
           </Link>

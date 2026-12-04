@@ -7,11 +7,12 @@ import sideProjects, { sideProjectInfrastructure } from "./data/sideProjects";
 import awards from "./data/awards";
 import education from "./data/education";
 import licenses, { getVisibleLicenses } from "./data/licenses";
-import { getAllPosts, getCategoryTree, loadAllPostBodies, loadPostBody } from "./lib/posts";
 import { paths } from "./routes";
 import { siteConfig } from "./siteConfig";
 
-vi.mock("./siteConfig", () => ({ siteConfig: { sideProjects: "OFF" } }));
+vi.mock("./siteConfig", () => ({
+  siteConfig: { sideProjects: "OFF", techBlogUrl: "https://seulgae-lab.tail2fcf41.ts.net:10000" },
+}));
 
 async function renderAt(path) {
   window.history.pushState({}, "", path);
@@ -46,15 +47,9 @@ test("처음에는 어두운 화면으로 시작하고 전환한 테마는 페�
   await userEvent.click(await screen.findByRole("button", { name: /Claude 세션 분리/ }));
   expect(document.querySelector(".release-portal")).toHaveClass("portfolio-light");
   await userEvent.click(screen.getByRole("button", { name: "닫기" }));
-  act(() => {
-    window.history.pushState({}, "", paths.blog);
-    window.dispatchEvent(new PopStateEvent("popstate"));
-  });
-  await screen.findByRole("navigation", { name: "블로그 메뉴" });
-  expect(document.querySelector(".blog-shell")).not.toHaveClass("blog-dark");
   unmount();
-  await renderAt(paths.blog);
-  expect(document.querySelector(".blog-shell")).toHaveClass("blog-dark");
+  await renderAt(paths.home);
+  expect(document.querySelector(".portfolio-shell")).toHaveClass("portfolio-dark");
 });
 
 test.each(["/#%", "/#%E0%A4%A"])("잘못 인코딩된 해시 %s로 접속해도 홈을 표시한다", async (path) => {
@@ -368,214 +363,6 @@ test("없는 프로젝트 slug는 404 화면을 보여준다", async () => {
   expect(screen.getByText("404")).toBeInTheDocument();
 });
 
-test("/blog 접속 시 포트폴리오 레이아웃 없이 독립된 티스토리형 좌측 카테고리 사이드바가 렌더링된다", async () => {
-  await renderAt(paths.blog);
-
-  expect(screen.getByRole("navigation", { name: "블로그 메뉴" })).toBeInTheDocument();
-  expect(screen.getByRole("link", { name: /길태형 기술 블로그/ })).toHaveAttribute(
-    "href",
-    paths.blog,
-  );
-
-  const categoryNav = screen.getByRole("navigation", { name: "블로그 카테고리" });
-  expect(
-    within(categoryNav).getByRole("link", { name: /분류 전체보기/ }),
-  ).toBeInTheDocument();
-
-  getCategoryTree().forEach((group) => {
-    expect(
-      // 대분류 이름이 소분류 이름에 포함될 수 있으므로(면접 준비 ⊂ 기업 면접 준비) 이름의 시작으로 찾습니다.
-      within(categoryNav).getByRole("link", { name: new RegExp(`^${group.groupLabel}`) }),
-    ).toBeInTheDocument();
-  });
-  expect(within(categoryNav).getByRole("link", { name: /슬개 오디세이/ })).toHaveAttribute("href", "/blog?category=seulgae-odyssey");
-  expect(within(categoryNav).getByRole("link", { name: /슬개 기술 연구소/ })).toHaveAttribute("href", "/blog?category=seulgae-tech-lab");
-
-  expect(
-    screen.queryByRole("navigation", { name: "주요 메뉴" }),
-  ).not.toBeInTheDocument();
-  expect(
-    screen.queryByRole("navigation", { name: "모바일 메뉴" }),
-  ).not.toBeInTheDocument();
-});
-
-test("데스크톱 사이드바를 접으면 본문을 확장하고 다시 펼칠 수 있다", async () => {
-  await renderAt(paths.blog);
-  const toggle = screen.getByRole("button", { name: "카테고리 메뉴 닫기" });
-  expect(toggle).toHaveAttribute("aria-expanded", "true");
-  await userEvent.click(toggle);
-  expect(toggle).toHaveAttribute("aria-expanded", "false");
-  expect(screen.queryByRole("complementary", { name: "블로그 사이드바" })).not.toBeInTheDocument();
-  expect(document.querySelector(".blog-container")).toHaveClass("sidebar-collapsed");
-  await userEvent.click(screen.getByRole("link", { name: "전체 글", exact: true }));
-  expect(toggle).toHaveAttribute("aria-expanded", "false");
-  await userEvent.click(toggle);
-  expect(screen.getByRole("complementary", { name: "블로그 사이드바" })).toBeVisible();
-  expect(document.querySelector(".blog-container")).not.toHaveClass("sidebar-collapsed");
-  fireEvent.keyDown(document, { key: "Escape" });
-  expect(toggle).toHaveAttribute("aria-expanded", "false");
-  expect(toggle).toHaveFocus();
-});
-
-test("모바일 사이드바는 닫힌 상태로 시작하고 메뉴 이동 후 다시 닫힌다", async () => {
-  vi.stubGlobal("matchMedia", vi.fn(() => ({ matches: true, addEventListener: vi.fn(), removeEventListener: vi.fn() })));
-  try {
-    await renderAt(paths.blog);
-    const toggle = screen.getByRole("button", { name: "카테고리 메뉴 열기" });
-    expect(toggle).toHaveAttribute("aria-expanded", "false");
-    await userEvent.click(toggle);
-    expect(screen.getByRole("complementary", { name: "블로그 사이드바" })).toBeVisible();
-    expect(document.querySelector(".blog-sidebar-backdrop")).toBeInTheDocument();
-    const nav = screen.getByRole("navigation", { name: "블로그 카테고리" });
-    await userEvent.click(within(nav).getByRole("link", { name: /분류 전체보기/ }));
-    expect(toggle).toHaveAttribute("aria-expanded", "false");
-    expect(document.querySelector(".blog-sidebar-backdrop")).not.toBeInTheDocument();
-  } finally {
-    vi.unstubAllGlobals();
-  }
-});
-
-test("좌측 카테고리 소분류를 클릭하면 해당 카테고리 글만 필터링된다", async () => {
-  await renderAt(paths.blog);
-
-  const categoryNav = screen.getByRole("navigation", { name: "블로그 카테고리" });
-  const targetSub = getCategoryTree()
-    .flatMap((group) => group.subs)
-    .find((sub) => sub.count > 0 && sub.count < getAllPosts().length);
-
-  const subLink = within(categoryNav).getByRole("link", {
-    name: new RegExp(targetSub.label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")),
-  });
-
-  await userEvent.click(subLink);
-
-  expect(
-    screen.getByRole("heading", { level: 1, name: targetSub.label }),
-  ).toBeInTheDocument();
-  expect(screen.getByText(`검색 결과 ${targetSub.count}건`)).toBeInTheDocument();
-});
-
-test("/blog 목록은 10개씩 페이징된다", async () => {
-  await renderAt(paths.blog);
-
-  const posts = getAllPosts();
-  const firstPage = posts.slice(0, 10);
-
-  firstPage.forEach((post) => {
-    expect(
-      screen.getByRole("heading", { level: 2, name: post.title }),
-    ).toBeInTheDocument();
-  });
-
-  if (posts.length > 10) {
-    expect(
-      screen.queryByRole("heading", { level: 2, name: posts[10].title }),
-    ).not.toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "2" })).toBeInTheDocument();
-  }
-});
-
-test("/blog 페이지 버튼을 누르면 다음 글 묶음이 보인다", async () => {
-  const posts = getAllPosts();
-
-  if (posts.length <= 10) {
-    return;
-  }
-
-  await renderAt(paths.blog);
-
-  await userEvent.click(screen.getByRole("button", { name: "2" }));
-
-  expect(
-    screen.getByRole("heading", { level: 2, name: posts[10].title }),
-  ).toBeInTheDocument();
-  expect(
-    screen.queryByRole("heading", { level: 2, name: posts[0].title }),
-  ).not.toBeInTheDocument();
-});
-
-test("/blog 검색어를 입력하면 목록이 필터링된다", async () => {
-  await renderAt(paths.blog);
-
-  const [first] = getAllPosts();
-  const searchBox = screen.getByRole("searchbox", { name: "블로그 글 검색" });
-
-  await userEvent.type(searchBox, first.title.slice(0, 8).replace(/\[/g, "[["));
-
-  expect(
-    screen.getByRole("heading", { level: 2, name: first.title }),
-  ).toBeInTheDocument();
-  expect(screen.getByText(/검색 결과 \d+건/)).toBeInTheDocument();
-});
-
-test("/blog/:slug에서 마크다운 본문과 같은 카테고리 다른 글 위젯이 렌더링되고 좌측 카테고리가 활성화된다", async () => {
-  const posts = getAllPosts();
-  const postWithSiblings =
-    posts.find(
-      (candidate) =>
-        posts.filter((item) => item.category.subId === candidate.category.subId)
-          .length > 1,
-    ) || posts[0];
-
-  await renderAt(paths.blogPost(postWithSiblings.slug));
-
-  expect(
-    screen.getByRole("heading", { level: 1, name: postWithSiblings.title }),
-  ).toBeInTheDocument();
-
-  const categoryNav = screen.getByRole("navigation", { name: "블로그 카테고리" });
-  const activeSubLink = within(categoryNav).getByRole("link", {
-    name: new RegExp(
-      postWithSiblings.category.subLabel.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"),
-    ),
-  });
-  expect(activeSubLink).toHaveClass("active");
-
-  expect(
-    screen.getByRole("region", { name: "같은 카테고리의 다른 글" }),
-  ).toBeInTheDocument();
-
-  // 지연 로딩된 마크다운 본문의 첫 소제목이 렌더링된다.
-  const body = await loadPostBody(postWithSiblings.slug);
-  const firstHeading = body.match(/^##\s+(.+)$/m)?.[1].replace(/[*`]/g, "").trim();
-  if (firstHeading) {
-    expect(
-      await screen.findByRole("heading", { level: 2, name: firstHeading }),
-    ).toBeInTheDocument();
-  }
-  expect(screen.queryByText("본문을 불러오는 중입니다.")).not.toBeInTheDocument();
-});
-
-test("/blog 검색은 제목·요약·태그에 없는 본문 단어로도 글을 찾는다", async () => {
-  const posts = getAllPosts();
-  const bodies = await loadAllPostBodies();
-  const metaText = (post) => [post.title, post.summary, ...post.tags].join(" ").toLowerCase();
-  // 본문에만 있고, 다른 글의 제목·요약·태그 어디에도 없으며, 한 페이지(10건) 안에 결과가 들어오는 단어를 고른다.
-  let target;
-  let keyword;
-  for (const post of posts) {
-    keyword = bodies.get(post.slug).match(/[가-힣]{4,}/g)?.find((word) => {
-      const lower = word.toLowerCase();
-      const matches = posts.filter(
-        (item) => metaText(item).includes(lower) || bodies.get(item.slug).toLowerCase().includes(lower),
-      );
-      return posts.every((item) => !metaText(item).includes(lower)) && matches.length <= 10;
-    });
-    if (keyword) {
-      target = post;
-      break;
-    }
-  }
-  expect(keyword, "본문 전용 검색어").toBeTruthy();
-
-  await renderAt(paths.blog);
-  await userEvent.type(screen.getByRole("searchbox", { name: "블로그 글 검색" }), keyword);
-
-  expect(
-    await screen.findByRole("heading", { level: 2, name: target.title }),
-  ).toBeInTheDocument();
-});
-
 test("이력서는 인쇄 직전에 색상 모드를 적용하고 인쇄 종료 후 초기화한다", async () => {
   const modes = [];
   const print = vi.spyOn(window, "print").mockImplementation(() => {
@@ -590,30 +377,6 @@ test("이력서는 인쇄 직전에 색상 모드를 적용하고 인쇄 종료 
     expect(page).toHaveAttribute("data-print-mode", "color");
     await userEvent.click(screen.getByRole("button", { name: "인쇄하기", exact: true }));
     expect(modes).toEqual(["monochrome", "color"]);
-  } finally {
-    print.mockRestore();
-  }
-});
-
-test("없는 블로그 글 slug는 블로그 공간 내 404와 글 목록 복귀 링크를 보여준다", async () => {
-  await renderAt(paths.blogPost("does-not-exist"));
-
-  expect(screen.getByText("404")).toBeInTheDocument();
-  expect(screen.getByRole("link", { name: "글 목록으로 돌아가기" })).toHaveAttribute(
-    "href",
-    paths.blog,
-  );
-});
-
-test("블로그 상세의 A4 PDF 저장 버튼은 현재 글에서 인쇄 창을 연다", async () => {
-  const post = getAllPosts()[0];
-  const print = vi.spyOn(window, "print").mockImplementation(() => {});
-  try {
-    await renderAt(paths.blogPost(post.slug));
-    await userEvent.click(screen.getByRole("button", { name: "PDF 저장" }));
-    expect(print).toHaveBeenCalledTimes(1);
-    expect(document.title).toBe(`${post.title} | 길태형 기술 블로그`);
-    expect(screen.getByRole("heading", { level: 1, name: post.title })).toBeInTheDocument();
   } finally {
     print.mockRestore();
   }
@@ -708,28 +471,5 @@ test("서비스 체험 창은 버튼을 누른 서비스만 불러오고 닫을 
     expect(service.getByTitle(title)).toHaveAttribute("src", externalLink.getAttribute("href"));
     await userEvent.click(service.getByRole("button", { name: "체험 창 닫기" }));
     expect(service.queryByTitle(title)).not.toBeInTheDocument();
-  }
-});
-
-test("글 본문이 로드되면 한글 딥링크로 이동하고 본문 링크마다 제목이 존재한다", async () => {
-  const id = "post-예상-꼬리-질문--저희도-운영-업무가-많은데-괜찮으시겠어요";
-  const previous = HTMLElement.prototype.scrollIntoView;
-  const scroll = vi.fn();
-  HTMLElement.prototype.scrollIntoView = scroll;
-  try {
-    await renderAt(paths.blogPost("interview-mnwise-ts-prep") + "#" + encodeURIComponent(id));
-    const link = await screen.findByRole("link", { name: "운영 업무 질문" });
-    expect(decodeURIComponent(link.hash)).toBe("#" + id);
-    expect(scroll.mock.contexts).toContain(document.getElementById(id));
-    const anchors = document.querySelectorAll(".blog-prose a[href*='#post-']");
-    expect(anchors).toHaveLength(3);
-    for (const anchor of anchors) {
-      expect(document.getElementById(decodeURIComponent(anchor.hash.slice(1)))).toBeInTheDocument();
-    }
-    await userEvent.click(anchors[1]);
-    expect(scroll.mock.contexts.at(-1)).toBe(document.getElementById(decodeURIComponent(anchors[1].hash.slice(1))));
-  } finally {
-    if (previous) HTMLElement.prototype.scrollIntoView = previous;
-    else delete HTMLElement.prototype.scrollIntoView;
   }
 });

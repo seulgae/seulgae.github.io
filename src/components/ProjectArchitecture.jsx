@@ -47,7 +47,7 @@ export default function ProjectArchitecture({ slug, expanded = false }) {
             {data.sources.map((source) => (
               <li key={source.slug}>
                 <a
-                  href={paths.blogPost(source.slug)}
+                  href={paths.techBlogPost(source.slug)}
                   target="_blank"
                   rel="noopener noreferrer"
                 >

@@ -22,15 +22,12 @@ import { useTheme } from "./hooks/useTheme";
 import { getHashTarget } from "./utils/text";
 import { siteConfig } from "./siteConfig";
 
-const BlogLayout = lazy(() => import("./pages/BlogLayout"));
-const BlogListPage = lazy(() => import("./pages/BlogListPage"));
-const BlogPostPage = lazy(() => import("./pages/BlogPostPage"));
 const ResumePage = lazy(() => import("./pages/ResumePage"));
 const ProjectDetailPage = lazy(() => import("./pages/ProjectDetailPage"));
 const ReleasePage = lazy(() => import("./pages/ReleasePage"));
 
 /**
- * 포트폴리오와 기술 블로그의 화면 경로를 연결합니다.
+ * 포트폴리오의 화면 경로를 연결합니다.
  * @author seulgae
  * @version 1.0, 공통 설정에 따른 사이드 프로젝트 경로 연결
  * @see "./routes.js"
@@ -47,21 +44,8 @@ function App() {
         }
       >
         <Routes>
-          {/* 독립된 블루 테마 기술 블로그 공간 (/blog, /blog/:slug) */}
-          <Route path={paths.blog} element={<BlogLayout />}>
-            <Route index element={<BlogListPage />} />
-            <Route path=":slug" element={<BlogPostPage />} />
-            <Route
-              path="*"
-              element={
-                <NotFoundPage
-                  message="요청한 블로그 페이지를 찾을 수 없습니다."
-                  backTo={paths.blog}
-                  backLabel="글 목록으로 돌아가기"
-                />
-              }
-            />
-          </Route>
+          {/* 기술 블로그는 별도 서비스로 옮겨 옛 /blog 주소를 새 블로그로 보냅니다. */}
+          <Route path={`${paths.legacyBlog}/*`} element={<TechBlogRedirect />} />
 
           {/* 메인 포트폴리오 공간 (/ 원페이지 포스터 스트림 + /resume 인쇄용 이력서) */}
           {/* 릴리스는 헤더·푸터 없이 원이 중심인 단독 화면 */}
@@ -91,6 +75,21 @@ function App() {
 }
 
 /**
+ * 옛 포트폴리오 블로그 주소(/blog, /blog/:slug)를 새 기술 블로그 주소로 옮깁니다.
+ * @returns {null} 화면에 요소를 렌더링하지 않습니다.
+ */
+function TechBlogRedirect() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    const slug = pathname.slice(paths.legacyBlog.length).replace(/^\/+|\/+$/g, "");
+    window.location.replace(slug ? paths.techBlogPost(slug) : paths.techBlog);
+  }, [pathname]);
+
+  return null;
+}
+
+/**
  * 경로가 바뀔 때 문서 제목을 갱신하고 주소의 해시 대상에 맞춰 화면을 이동합니다.
  * @author seulgae
  * @version 1.0, 경로 및 해시 이동 동작 문서화
@@ -101,18 +100,13 @@ function ScrollAndTitleManager() {
   const { pathname, hash } = useLocation();
 
   useEffect(() => {
-    if (pathname === paths.blog) {
-      document.title = "길태형 기술 블로그 | Backend Engineering";
-    } else if (pathname === paths.resume) {
+    if (pathname === paths.resume) {
       document.title = "길태형_이력_경력기술서";
     } else if (pathname === paths.release) {
       document.title = "Release | 길태형";
-    } else if (!pathname.startsWith(`${paths.blog}/`)) {
+    } else {
       document.title = "길태형 포트폴리오 | Developer";
     }
-
-    // 블로그 본문은 글 청크가 렌더링된 뒤 상세 화면에서 이동합니다.
-    if (hash && pathname.startsWith(`${paths.blog}/`)) return undefined;
 
     if (hash) {
       const targetId = getHashTarget(hash);

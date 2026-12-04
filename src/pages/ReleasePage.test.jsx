@@ -3,13 +3,8 @@ import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import ReleasePage, { categoryCounts, fanAngles } from "./ReleasePage";
 import releases, { releaseGroups } from "../data/releases";
-import { getAllPosts } from "../lib/posts";
 
 describe("Release", () => {
-  it("블로그 글과 연결되지 않습니다", () => {
-    expect(getAllPosts().some((post) => "release" in post || "releaseGroup" in post)).toBe(false);
-  });
-
   it("릴리스 문서의 분류는 releaseGroups 중 하나입니다", () => {
     releases.forEach((item) => {
       expect(releaseGroups, `${item.slug}: group "${item.group}"가 releaseGroups에 없습니다`).toContain(item.group);

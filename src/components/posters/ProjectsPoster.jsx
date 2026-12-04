@@ -88,7 +88,7 @@ export function ProjectWorkScope({ project, showContext = true, showResults = tr
                       {relatedPosts.map((post) => (
                         <a
                           key={post.slug}
-                          href={paths.blogPost(post.slug)}
+                          href={paths.techBlogPost(post.slug)}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="evidence-chip blog-chip"

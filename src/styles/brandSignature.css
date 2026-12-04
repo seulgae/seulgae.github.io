@@ -14,16 +14,8 @@
   letter-spacing: -0.1em;
 }
 
-.blog-brand .brand-signature-brackets {
-  color: #5eead4;
-}
-
 .brand-signature-context {
   color: var(--accent, #0f766e);
   font: inherit;
   letter-spacing: inherit;
-}
-
-.blog-brand .brand-signature-context {
-  color: #93c5fd;
 }
