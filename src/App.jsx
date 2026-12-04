@@ -29,6 +29,7 @@ const BlogPostPage = lazy(() => import("./pages/BlogPostPage"));
 const ResumePage = lazy(() => import("./pages/ResumePage"));
 const ProjectDetailPage = lazy(() => import("./pages/ProjectDetailPage"));
 const ReleasePage = lazy(() => import("./pages/ReleasePage"));
+const Portfolio1Page = lazy(() => import("./pages/Portfolio1Page"));
 
 /**
  * 포트폴리오와 기술 블로그의 화면 경로를 연결합니다.
@@ -70,6 +71,8 @@ function App() {
 
           <Route element={<PortfolioLayout />}>
             <Route path={paths.home} element={<HomePage />} />
+            {/* 개편 시안: 릴리스 노트 형태(흑백·버스 노선) 포트폴리오 */}
+            <Route path={paths.portfolio1} element={<Portfolio1Page />} />
             <Route path={paths.resume} element={<ResumePage />} />
             <Route path="/projects/:slug" element={<ProjectDetailPage />} />
 
@@ -154,7 +157,7 @@ function PortfolioLayout() {
   );
 
   return (
-    <div className={`app-shell portfolio-shell${location.pathname !== paths.resume ? ` portfolio-${theme}` : ""}`}>
+    <div className={`app-shell portfolio-shell${location.pathname !== paths.resume ? ` portfolio-${theme}` : ""}${location.pathname === paths.portfolio1 ? " portfolio-v1" : ""}`}>
       <Header sections={sections} activeSection={activeSection} navigateToSection={navigateToSection} theme={theme} toggleTheme={toggleTheme} />
 
       {/* pathname이 바뀔 때만 진입 애니메이션 재생 (해시 스크롤 시에는 끊김 없이 유지) */}
