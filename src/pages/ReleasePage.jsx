@@ -63,18 +63,38 @@ export function fanAngles(count) {
 }
 
 /**
+ * 릴리스 화면의 분류 순서입니다. 여기에 없는 분류는 뒤에 등장 순서대로 붙습니다.
+ * 분류 이름은 글 frontmatter의 releaseGroup 값과 같아야 합니다.
+ */
+export const RELEASE_GROUP_ORDER = ["전세사기 지원관리시스템", "LGU+ 빌링 GW", "CloudXper 고도화", "기업 면접 준비"];
+
+/**
+ * 글이 속한 릴리스 분류 이름을 돌려줍니다.
+ * frontmatter의 releaseGroup을 먼저 쓰고, 없으면 블로그 카테고리 라벨(subLabel)을 씁니다.
+ * @param {object} post 글 메타데이터
+ * @returns {string} 분류 이름
+ */
+export function releaseGroupOf(post) {
+  return post.releaseGroup || post.category?.subLabel || "기타";
+}
+
+/**
  * 오른쪽 카테고리 목록에 쓸 [분류 이름, 글 수] 목록을 만듭니다.
- * 분류 이름은 posts.js의 CATEGORY_DEFINITIONS 라벨(subLabel)을 그대로 씁니다.
+ * 분류 이름은 releaseGroupOf로 정하고, RELEASE_GROUP_ORDER 순서로 정렬합니다.
  * @param {object[]} posts 릴리스 글 목록
  * @returns {Array<[string, number]>} 등장 순서대로 정렬된 분류별 글 수
  */
 function categoryCounts(posts) {
   const counts = new Map();
   posts.forEach((post) => {
-    const label = post.category?.subLabel ?? "기타";
+    const label = releaseGroupOf(post);
     counts.set(label, (counts.get(label) ?? 0) + 1);
   });
-  return [...counts.entries()];
+  const rank = (label) => {
+    const index = RELEASE_GROUP_ORDER.indexOf(label);
+    return index === -1 ? RELEASE_GROUP_ORDER.length : index;
+  };
+  return [...counts.entries()].sort((a, b) => rank(a[0]) - rank(b[0]));
 }
 
 /**
@@ -125,7 +145,7 @@ function ReleaseReader({ post, open, onClose }) {
           <article className="release-reader-sheet">
             <header className="release-reader-head">
               <div>
-                <p className="release-kicker">{post.category?.subLabel}</p>
+                <p className="release-kicker">{releaseGroupOf(post)}</p>
                 <h2>{post.title}</h2>
                 <p className="release-reader-date">{post.date}</p>
               </div>
@@ -169,13 +189,13 @@ export default function ReleasePage() {
   const [openSlug, setOpenSlug] = useState(null);
   const selected = posts.find((post) => post.slug === selectedSlug) ?? null;
   const opened = posts.find((post) => post.slug === openSlug) ?? null;
-  const dimmed = (post) => category !== null && post.category?.subLabel !== category;
+  const dimmed = (post) => category !== null && releaseGroupOf(post) !== category;
 
   // 종이(또는 목록)를 고르면 오른쪽 카테고리도 그 글의 분류로 자동으로 바뀝니다.
   // 다른 종이를 고르면 열려 있던 본문은 접습니다.
   const select = (post) => {
     setSelectedSlug(post.slug);
-    setCategory(post.category?.subLabel ?? null);
+    setCategory(releaseGroupOf(post));
     if (openSlug && openSlug !== post.slug) setOpenSlug(null);
   };
 
@@ -248,7 +268,7 @@ export default function ReleasePage() {
             <div className="release-preview" aria-live="polite">
               {selected && (
                 <div className="release-preview-card" key={selected.slug}>
-                  <p className="release-kicker">{selected.category?.subLabel}</p>
+                  <p className="release-kicker">{releaseGroupOf(selected)}</p>
                   <h2>{selected.title}</h2>
                   <p className="release-preview-summary">{selected.summary}</p>
                   <button type="button" className="release-open" onClick={() => setOpenSlug(selected.slug)}>

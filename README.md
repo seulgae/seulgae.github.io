@@ -42,6 +42,7 @@
    summary: 한두 문장 요약              # 오른쪽 미리보기에 그대로 표시되므로 꼭 채우기
    category: redis-cache               # 오른쪽 카테고리 목록의 분류
    release: true                       # ← 이 줄 추가
+   releaseGroup: CloudXper 고도화      # ← 릴리스 분류 (프로젝트별 묶음)
    ---
    ```
 
@@ -52,6 +53,7 @@
 
 - `summary`가 비어 있지 않은지 (미리보기가 비어 보입니다. 테스트가 막습니다)
 - `category`가 `src/lib/posts.js`의 `CATEGORY_DEFINITIONS`에 있는 id인지 (테스트가 막습니다)
+- `releaseGroup`이 `src/pages/ReleasePage.jsx`의 `RELEASE_GROUP_ORDER`에 있는 이름인지 (테스트가 막습니다)
 - 값은 정확히 `true`인지. `yes`, `True`, `"true"`는 포함되지 않습니다.
 - 본문의 수치·사실이 포트폴리오와 같은지
 
@@ -59,7 +61,7 @@
 
 - **빼기**: `release: true` 줄을 지우면 릴리스에서만 빠지고 블로그에는 그대로 남습니다.
 - **순서**: 블로그 목록과 같은 최신순(`createdAt`, 없으면 `date`)입니다. 가장 최근 글이 01번 종이입니다.
-- **분류**: 오른쪽 카테고리 목록은 릴리스 글의 `category`에서 자동으로 만들어집니다. 새 분류의 글을 올리면 목록에 저절로 한 줄 추가됩니다.
+- **분류**: 오른쪽 카테고리 목록은 `releaseGroup`(프로젝트별 묶음: 전세사기 지원관리시스템 · LGU+ 빌링 GW · CloudXper 고도화 · 기업 면접 준비)으로 만들어지고, `RELEASE_GROUP_ORDER` 순서로 표시됩니다. `releaseGroup`이 없으면 `category` 라벨로 묶입니다. 새 분류를 만들려면 `RELEASE_GROUP_ORDER`에 이름을 추가합니다.
 - **종이 수**: 글이 늘면 종이 사이 각도가 자동으로 좁아집니다(최대 200° 안에서 펼침). 각도·크기 조정은 `src/styles/release.css` 맨 위 "자주 손볼 값"을 참고합니다.
 
 ### 관련 파일
