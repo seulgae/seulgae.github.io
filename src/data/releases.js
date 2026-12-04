@@ -15,6 +15,8 @@ import GwDailyReportDoc from "../release-docs/GwDailyReportDoc";
 import SecureCodingCweDoc from "../release-docs/SecureCodingCweDoc";
 import SyncStaticQueryDoc from "../release-docs/SyncStaticQueryDoc";
 import RemediationVerificationDoc from "../release-docs/RemediationVerificationDoc";
+import CubridIndexTuningDoc from "../release-docs/CubridIndexTuningDoc";
+import ServerMonitoringSshDoc from "../release-docs/ServerMonitoringSshDoc";
 export const releaseGroups = ["전세사기 지원관리시스템", "LGU+ 빌링 GW", "CloudXper 고도화", "기업 면접 준비"];
 
 const releases = [
@@ -73,6 +75,22 @@ const releases = [
     summary: "CodeRay 결과를 유형별로 나눠 Claude 세션으로 분석·조치안을 검토하고, 브라우저 확인·직접 재테스트·AS-IS 데이터 대조를 거쳐 반영한 과정. 작업 흐름 8단계와 검증 4단계를 A4 2장으로 정리했습니다.",
     date: "2026-11-13",
     Component: RemediationVerificationDoc,
+  },
+  {
+    slug: "cubrid-index-tuning",
+    title: "53초짜리 목록 조회를 실행계획과 복합 인덱스로 1초 미만으로",
+    group: "전세사기 지원관리시스템",
+    summary: "약 7만 건 접수 목록 조회의 CUBRID 실행계획에서 순차 스캔과 별도 정렬을 확인하고, 등치 → 범위·정렬 → 필터 순서의 복합 인덱스로 53초를 1초 미만으로 줄인 기록. 플랜 그림·인덱스 컬럼 순서를 A4 2장으로 정리했습니다.",
+    date: "2026-03-04",
+    Component: CubridIndexTuningDoc,
+  },
+  {
+    slug: "server-monitoring-ssh",
+    title: "월말 수기 점검을 SSH 주기 수집으로 — JSch에서 MINA SSHD로",
+    group: "전세사기 지원관리시스템",
+    summary: "월말 수기 서버 점검을 WAS의 SSH 4시간 주기 수집 화면으로 자동화하고, 운영 WEB 서버와의 암호화 협상 실패를 MINA SSHD 교체로 푼 기록. 수집 구조도·단계별 구현 선택을 A4 3장으로 정리했습니다.",
+    date: "2026-01-05",
+    Component: ServerMonitoringSshDoc,
   },
 ];
 
