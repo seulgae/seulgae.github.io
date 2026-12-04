@@ -72,7 +72,7 @@ test("About에 기술 인벤토리를 표시하고 별도 Skills 메뉴와 카�
   expect(within(inventory).queryByRole("table")).not.toBeInTheDocument();
   expect(screen.queryByRole("heading", { name: "Core Skills & Competency" })).not.toBeInTheDocument();
   expect(screen.queryByRole("link", { name: "Skills", exact: true })).not.toBeInTheDocument();
-  expect(document.querySelectorAll(".portfolio-posters > section")).toHaveLength(3);
+  expect(document.querySelectorAll(".portfolio-posters > section")).toHaveLength(2);
 });
 
 test("출력용 이력서는 소개 표지와 경력 상세를 분리하고 자격 날짜의 의미를 표시한다", async () => {
@@ -124,9 +124,10 @@ test("메인(/) 탐색 메뉴는 기본 섹션과 이력서 링크를 표시한�
 
   const nav = screen.getByRole("navigation", { name: "주요 메뉴" });
 
-  ["About", "Projects", "Credentials"].forEach((label) => {
+  ["About", "Projects"].forEach((label) => {
     expect(within(nav).getByRole("link", { name: label })).toBeInTheDocument();
   });
+  expect(within(nav).queryByRole("link", { name: "Credentials" })).not.toBeInTheDocument();
   expect(within(nav).getByRole("link", { name: /Resume/ })).toBeInTheDocument();
   expect(within(nav).queryByRole("link", { name: "Blog" })).not.toBeInTheDocument();
   expect(within(nav).queryByRole("link", { name: "Side Projects" })).not.toBeInTheDocument();
@@ -142,7 +143,6 @@ test("메인(/)에서 스크롤하면 상단바 메뉴의 활성 커서가 해�
   const aboutLink = within(nav).getByRole("link", { name: "About" });
   const projectsLink = within(nav).getByRole("link", { name: "Projects" });
   const sideProjectsLink = within(nav).getByRole("link", { name: "Side Projects" });
-  const credentialsLink = within(nav).getByRole("link", { name: "Credentials" });
 
   // 초기 최상단에서는 About이 활성화된다
   expect(aboutLink).toHaveAttribute("aria-current", "location");
@@ -151,10 +151,9 @@ test("메인(/)에서 스크롤하면 상단바 메뉴의 활성 커서가 해�
     about: -500,
     projects: 80,
     "side-projects": 900,
-    credentials: 1400,
   };
 
-  ["about", "projects", "side-projects", "credentials"].forEach((id) => {
+  ["about", "projects", "side-projects"].forEach((id) => {
     const el = document.getElementById(id);
     el.getBoundingClientRect = () => ({
       top: sectionOffsets[id],
@@ -181,15 +180,6 @@ test("메인(/)에서 스크롤하면 상단바 메뉴의 활성 커서가 해�
     fireEvent.scroll(window);
   });
   expect(sideProjectsLink).toHaveAttribute("aria-current", "location");
-
-  // Credentials 포스터 구간으로 스크롤
-  sectionOffsets["side-projects"] = -600;
-  sectionOffsets.credentials = 40;
-  act(() => {
-    window.scrollY = 1900;
-    fireEvent.scroll(window);
-  });
-  expect(credentialsLink).toHaveAttribute("aria-current", "location");
 });
 
 test("상단바 포스터 메뉴를 클릭하면 커서가 즉시 해당 메뉴로 이동하고 해시가 갱신된다", async () => {
@@ -206,7 +196,7 @@ test("상단바 포스터 메뉴를 클릭하면 커서가 즉시 해당 메뉴�
 
 test("메인은 프로젝트를 요약하고 상세 보기에서 STAR 사례와 펼쳐진 아키텍처를 제공한다", async () => {
   await renderAt(paths.home);
-  ["about", "skills", "projects", "credentials"].forEach((id) => {
+  ["about", "skills", "projects"].forEach((id) => {
     expect(document.getElementById(id)).toBeInTheDocument();
   });
   const summary = screen.getByRole("heading", { level: 3, name: projects[0].title }).closest("article");
@@ -223,7 +213,7 @@ test("메인은 프로젝트를 요약하고 상세 보기에서 STAR 사례와 
   expect(within(summary).queryByRole("link", { name: /技術|기술 블로그/ })).not.toBeInTheDocument();
   expect(screen.queryByRole("button", { name: /시스템 아키텍처/ })).not.toBeInTheDocument();
   expect(screen.queryByRole("heading", { name: "컴퓨터공학과 학사" })).not.toBeInTheDocument();
-  expect(screen.getByRole("img", { name: "EZEN ACADEMY" })).toHaveAttribute("src", "/EZEN.png");
+  expect(document.querySelector(".portfolio-posters img[src$='.png'], .portfolio-posters img[src$='.jpg']")).toBeNull();
 
   await userEvent.click(within(summary).getByRole("link", { name: "상세 보기" }));
   await screen.findByRole("heading", { level: 1, name: projects[0].title });
@@ -249,7 +239,8 @@ test("메인은 프로젝트를 요약하고 상세 보기에서 STAR 사례와 
   expect(within(overview).queryByRole("heading", { name: "02 / SSH 기반 서버 점검과 이력 조회" })).not.toBeInTheDocument();
   const infrastructure = screen.getByText(projects[0].achievements[2].detail).closest("article");
   expect(within(infrastructure).getByRole("region", { name: "서버 점검 수집 시스템 아키텍처 및 데이터 흐름" })).toBeInTheDocument();
-  expect(screen.getByRole("img", { name: /전세사기피해자 지원관리시스템 공개 메인 화면/ })).toHaveAttribute("src", "/jeonse-service-preview.jpg");
+  expect(screen.queryByRole("img", { name: /공개 메인 화면/ })).not.toBeInTheDocument();
+  expect(screen.getByRole("link", { name: /서비스 바로가기/ })).toHaveAttribute("href", "https://jeonse.kgeop.go.kr/");
   expect(screen.getByRole("list", { name: "피해 신청 및 행정 처리 흐름" })).toBeInTheDocument();
   expect(screen.queryByText("S · 상황")).not.toBeInTheDocument();
   expect(screen.getAllByRole("heading", { name: "02 / SSH 기반 서버 점검과 이력 조회" })).toHaveLength(1);
@@ -349,7 +340,7 @@ test("포스터 섹션 제목 옆 도움말(?) 버튼에 마우스를 올리면 
 test("기존 개별 페이지 경로(/education, /ProjectsList2 등)로 접속하면 메인 원페이지 해당 포스터로 리다이렉트된다", async () => {
   const { unmount } = await renderAt("/education");
   expect(window.location.pathname).toBe("/");
-  expect(window.location.hash).toBe("#credentials");
+  expect(window.location.hash).toBe("");
   unmount();
 
   await renderAt("/ProjectsList2");

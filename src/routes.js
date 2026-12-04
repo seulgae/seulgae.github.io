@@ -30,7 +30,6 @@ export const portfolioSections = [
   { id: "about", label: "About", mobileLabel: "소개" },
   { id: "projects", label: "Projects", mobileLabel: "프로젝트" },
   { id: "side-projects", label: "Side Projects", mobileLabel: "사이드" },
-  { id: "credentials", label: "Credentials", mobileLabel: "이력·자격" },
 ];
 
 
@@ -40,16 +39,16 @@ export const portfolioSections = [
  */
 export const legacyRedirects = [
   { from: "/projects", to: paths.section("projects") },
-  { from: "/education", to: paths.section("credentials") },
-  { from: "/awards", to: paths.section("credentials") },
-  { from: "/licenses", to: paths.section("credentials") },
+  { from: "/education", to: paths.home },
+  { from: "/awards", to: paths.home },
+  { from: "/licenses", to: paths.home },
   { from: "/architecture", to: paths.home },
   { from: "/ProjectsList", to: paths.projectAnchor("jeonse-support-system") },
   { from: "/ProjectsList2", to: paths.projectAnchor("cloudxper-billing") },
   { from: "/ProjectsList3", to: paths.projectAnchor("lgu-billing-gw") },
-  { from: "/EducationList", to: paths.section("credentials") },
-  { from: "/Awards", to: paths.section("credentials") },
-  { from: "/Licenses", to: paths.section("credentials") },
+  { from: "/EducationList", to: paths.home },
+  { from: "/Awards", to: paths.home },
+  { from: "/Licenses", to: paths.home },
   { from: "/ResumePrint", to: paths.resume },
   { from: "/Architecture", to: paths.home },
   { from: "/Inventory", to: paths.home },
