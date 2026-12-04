@@ -9,6 +9,7 @@ import {
 } from "react-router-dom";
 import "./App.css";
 import "./styles/portfolioDark.css";
+import "./styles/portfolioMono.css";
 import "./styles/lightTheme.css";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
