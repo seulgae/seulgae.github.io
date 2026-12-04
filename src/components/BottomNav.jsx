@@ -1,6 +1,5 @@
 import { Link, NavLink, useLocation } from "react-router-dom";
 import {
-  FaAward,
   FaFileAlt,
   FaFlask,
   FaFolderOpen,
@@ -14,7 +13,6 @@ const SECTION_ICONS = {
   about: FaUser,
   projects: FaFolderOpen,
   "side-projects": FaFlask,
-  credentials: FaAward,
 };
 
 /**

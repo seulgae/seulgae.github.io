@@ -2,7 +2,6 @@ import { useOutletContext } from "react-router-dom";
 import AboutPoster from "../components/posters/AboutPoster";
 import ProjectsPoster from "../components/posters/ProjectsPoster";
 import SideProjectsPoster from "../components/posters/SideProjectsPoster";
-import CredentialsPoster from "../components/posters/CredentialsPoster";
 import "../styles/pageShell.css";
 import "../styles/posters.css";
 
@@ -21,7 +20,6 @@ function HomePage() {
       <AboutPoster />
       <ProjectsPoster />
       {showSideProjects && <SideProjectsPoster />}
-      <CredentialsPoster showSideProjects={showSideProjects} />
     </div>
   );
 }

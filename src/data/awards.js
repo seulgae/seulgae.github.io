@@ -1,4 +1,4 @@
-// 수상 이력의 단일 출처. Awards 페이지와 출력용 이력서가 함께 참조합니다.
+// 수상 이력의 단일 출처. 출력용 이력서가 함께 참조합니다.
 
 const awards = [
   {
@@ -7,7 +7,6 @@ const awards = [
     date: "2025.01",
     description:
       "성실한 업무 수행과 모범적인 근무 태도를 인정받아 2024년 우수사원으로 선정되었으며, 2025년 1월 표창을 받았습니다.",
-    image: "ABACUS.jpg",
     links: [
       {
         label: "회사 홈페이지",
@@ -25,7 +24,6 @@ const awards = [
     date: "2022.11",
     description:
       "사전 평가 시험에서 반 2등을 기록해 2팀 팀장을 맡았고, 4명의 팀원과 협업하여 프로젝트를 최우수상으로 이끌었습니다.",
-    image: "UCAMP.jpg",
     links: [
       {
         label: "GitHub",
