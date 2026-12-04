@@ -74,15 +74,27 @@ export default function ServerMonitoringSshDoc() {
         <PageHead no={2} />
         <h3 className="rdoc-h">3. JSch가 WEB 서버 앞에서 멈춘 이유 — 암호화 협상</h3>
         <figure className="rdoc-figure">
-          <svg viewBox="0 0 640 170" role="img" aria-label="JSch가 제시한 알고리즘과 WEB 서버 sshd 허용 목록의 교집합이 없다">
-            <circle cx={230} cy={84} r={78} fill="#f1f1f1" stroke="#111" strokeWidth="1.5" />
-            <circle cx={410} cy={84} r={78} fill="#fff" fillOpacity="0.6" stroke="#111" strokeWidth="1.5" />
-            <text x={190} y={70} textAnchor="middle" fontSize="12" fontWeight="700" fill="#111">JSch 제시 목록</text>
-            <text x={190} y={90} textAnchor="middle" fontSize="11" fill="#444">구형 알고리즘 중심</text>
-            <text x={450} y={70} textAnchor="middle" fontSize="12" fontWeight="700" fill="#111">WEB sshd 허용</text>
-            <text x={450} y={90} textAnchor="middle" fontSize="11" fill="#444">구형(ssh-rsa 등) 비활성</text>
-            <text x={320} y={90} textAnchor="middle" fontSize="12" fontWeight="700" fill="#111">∅</text>
-            <text x={320} y={166} textAnchor="middle" fontSize="11" fill="#444">kex · 호스트 키 · 암호화 목록의 공통분모가 없어 인증 단계 전에 실패</text>
+          <svg viewBox="0 0 640 180" role="img" aria-label="JSch가 제시한 알고리즘과 WEB 서버 sshd 허용 목록이 겹치지 않아 협상이 실패한다">
+            <ArrowDefs />
+            <Box x={0} y={10} w={230} h={34} tone="soft" lines={["WAS · JSch 클라이언트"]} />
+            {["구형 kex · 호스트 키", "ssh-rsa (SHA-1)", "최신 알고리즘 모름"].map((item, index) => (
+              <g key={item}>
+                <rect x={0} y={52 + index * 30} width={230} height={24} rx="3" fill="#fff" stroke="#999" />
+                <text x={115} y={68 + index * 30} textAnchor="middle" fontSize="11" fill="#111">{item}</text>
+              </g>
+            ))}
+            <Box x={410} y={10} w={230} h={34} tone="soft" lines={["운영 WEB · sshd"]} />
+            {["최신 kex · 호스트 키", "ssh-rsa 비활성 (보안 정책)", "구형 방식 거부"].map((item, index) => (
+              <g key={item}>
+                <rect x={410} y={52 + index * 30} width={230} height={24} rx="3" fill="#fff" stroke="#999" />
+                <text x={525} y={68 + index * 30} textAnchor="middle" fontSize="11" fill="#111">{item}</text>
+              </g>
+            ))}
+            <Arrow d="M232 70 H408" label="제시 목록 교환" lx={320} ly={62} />
+            <Arrow d="M408 112 H232" dashed />
+            <rect x={262} y={120} width={116} height={30} rx="4" fill="#111" />
+            <text x={320} y={140} textAnchor="middle" fontSize="12" fontWeight="700" fill="#fff">공통분모 없음</text>
+            <text x={320} y={174} textAnchor="middle" fontSize="11" fill="#444">인증 단계에 가기 전에 접속 실패</text>
           </svg>
         </figure>
         <table className="rdoc-table rdoc-compare">
