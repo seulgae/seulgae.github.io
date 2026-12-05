@@ -85,21 +85,25 @@ test("출력용 이력서는 소개 표지와 경력 상세를 분리하고 자�
   expect(within(cover).getByRole("heading", { name: "ABOUT", exact: true })).toBeInTheDocument();
   expect(within(cover).getByRole("heading", { name: "TECH STACK", exact: true })).toBeInTheDocument();
   expect(within(cover).queryByRole("heading", { name: "경력 기술서" })).not.toBeInTheDocument();
-  expect(document.querySelectorAll(".resume-paper")).toHaveLength(3);
-  const careerPage = screen.getByRole("region", { name: "이력서 두 번째 장" });
-  expect(within(careerPage).getAllByRole("article")).toHaveLength(2);
+  expect(document.querySelectorAll(".resume-paper")).toHaveLength(4);
+  const careerPage = screen.getByRole("region", { name: "경력기술서 첫 장" });
+  expect(within(careerPage).getAllByRole("article")).toHaveLength(1);
   expect(within(careerPage).getByRole("heading", { name: projects[0].title })).toBeInTheDocument();
-  expect(within(careerPage).getByRole("heading", { name: projects[1].title })).toBeInTheDocument();
-  expect(within(careerPage).queryByRole("heading", { name: projects[2].title })).not.toBeInTheDocument();
-  expect(within(careerPage).getByText(projects[1].achievements[0].result)).toBeInTheDocument();
-  expect(careerPage.querySelectorAll(".resume-career-key-result")).toHaveLength(2);
-
-  const lastPage = screen.getByRole("region", { name: "이력서 세 번째 장" });
-  expect(within(lastPage).getByRole("heading", { name: projects[2].title })).toBeInTheDocument();
-  projects[2].achievements.forEach((item) => {
-    expect(within(lastPage).getByText(item.detail)).toBeInTheDocument();
-    expect(within(lastPage).getAllByText(item.result).length).toBeGreaterThan(0);
+  projects[0].achievements.forEach((item) => {
+    expect(within(careerPage).getByRole("heading", { name: item.title })).toBeInTheDocument();
   });
+
+  const secondCareerPage = screen.getByRole("region", { name: "경력기술서 둘째 장" });
+  expect(within(secondCareerPage).getAllByRole("article")).toHaveLength(2);
+  [projects[1], projects[2]].forEach((project) => {
+    expect(within(secondCareerPage).getByRole("heading", { name: project.title })).toBeInTheDocument();
+  });
+  projects[2].achievements.forEach((item) => {
+    expect(within(secondCareerPage).getByText(item.detail)).toBeInTheDocument();
+    expect(within(secondCareerPage).getAllByText(item.result).length).toBeGreaterThan(0);
+  });
+
+  const lastPage = screen.getByRole("region", { name: "이력서 자격·학력 장" });
   awards.forEach((item) => {
     expect(within(lastPage).getByRole("heading", { name: item.title })).toBeInTheDocument();
     expect(within(lastPage).getByText(item.description)).toBeInTheDocument();
@@ -200,7 +204,7 @@ test("메인은 프로젝트를 요약하고 상세 보기에서 STAR 사례와 
     expect(document.getElementById(id)).toBeInTheDocument();
   });
   const summary = screen.getByRole("heading", { level: 3, name: projects[0].title }).closest("article");
-  expect(within(within(summary).getByRole("list", { name: "대표 성과" })).getAllByRole("listitem")).toHaveLength(3);
+  expect(within(within(summary).getByRole("list", { name: "대표 성과" })).getAllByRole("listitem")).toHaveLength(projects[0].achievements.length);
   const billingSummary = screen.getByRole("heading", { level: 3, name: "빌링 서비스·GW 연계 시스템 유지보수" }).closest("article");
   expect(within(within(billingSummary).getByRole("list", { name: "대표 성과" })).getAllByRole("listitem")).toHaveLength(2);
   const platformSummary = screen.getByRole("heading", { level: 3, name: projects[2].title }).closest("article");
@@ -373,22 +377,19 @@ test("이력서는 인쇄 직전에 색상 모드를 적용하고 인쇄 종료 
   }
 });
 
-test("경력기술서만 인쇄하면 인쇄 범위를 경력으로 바꾸고 인쇄 종료 후 전체로 되돌린다", async () => {
-  const scopes = [];
-  const print = vi.spyOn(window, "print").mockImplementation(() => {
-    scopes.push(document.querySelector(".resume-print-page").dataset.printScope);
-  });
-  try {
-    await renderAt(paths.resume);
-    const page = document.querySelector(".resume-print-page");
-    expect(page).toHaveAttribute("data-print-scope", "all");
-    await userEvent.click(screen.getByRole("button", { name: "경력기술서만 인쇄" }));
-    expect(scopes).toEqual(["career"]);
-    fireEvent(window, new Event("afterprint"));
-    expect(page).toHaveAttribute("data-print-scope", "all");
-  } finally {
-    print.mockRestore();
-  }
+test("경력기술서 전용 주소(/resume/career)는 소개·자격 없이 경력기술서 두 장만 표시한다", async () => {
+  await renderAt(paths.resumeCareer);
+  expect(document.title).toBe("길태형_경력기술서");
+  expect(document.querySelectorAll(".resume-paper")).toHaveLength(2);
+  expect(screen.queryByRole("region", { name: "이력서 첫 장" })).not.toBeInTheDocument();
+  expect(screen.queryByRole("heading", { name: "AWARDS" })).not.toBeInTheDocument();
+  const first = screen.getByRole("region", { name: "경력기술서 첫 장" });
+  expect(within(first).getByRole("heading", { name: projects[0].title })).toBeInTheDocument();
+  expect(within(first).queryByRole("heading", { name: projects[1].title })).not.toBeInTheDocument();
+  const second = screen.getByRole("region", { name: "경력기술서 둘째 장" });
+  expect(within(second).getByRole("heading", { name: projects[1].title })).toBeInTheDocument();
+  expect(within(second).getByRole("heading", { name: projects[2].title })).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: "전체 이력서 보기" })).toHaveAttribute("href", paths.resume);
 });
 
 test("사이드 프로젝트가 ON이면 별도 버튼 없이 카드와 탐색 메뉴를 표시한다", async () => {

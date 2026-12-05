@@ -54,6 +54,7 @@ function App() {
           <Route element={<PortfolioLayout />}>
             <Route path={paths.home} element={<HomePage />} />
             <Route path={paths.resume} element={<ResumePage />} />
+            <Route path={paths.resumeCareer} element={<ResumePage careerOnly />} />
             <Route path="/projects/:slug" element={<ProjectDetailPage />} />
 
             {/* 통합 전 개별 메뉴 경로 및 옛 경로로 들어온 방문자를 해당 포스터 섹션으로 연결 */}
@@ -102,6 +103,8 @@ function ScrollAndTitleManager() {
   useEffect(() => {
     if (pathname === paths.resume) {
       document.title = "길태형_이력_경력기술서";
+    } else if (pathname === paths.resumeCareer) {
+      document.title = "길태형_경력기술서";
     } else if (pathname === paths.release) {
       document.title = "Release | 길태형";
     } else {
@@ -147,7 +150,7 @@ function PortfolioLayout() {
   );
 
   return (
-    <div className={`app-shell portfolio-shell${location.pathname !== paths.resume ? ` portfolio-${theme}` : ""}`}>
+    <div className={`app-shell portfolio-shell${![paths.resume, paths.resumeCareer].includes(location.pathname) ? ` portfolio-${theme}` : ""}`}>
       <Header sections={sections} activeSection={activeSection} navigateToSection={navigateToSection} theme={theme} toggleTheme={toggleTheme} />
 
       {/* pathname이 바뀔 때만 진입 애니메이션 재생 (해시 스크롤 시에는 끊김 없이 유지) */}
