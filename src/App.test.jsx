@@ -390,8 +390,8 @@ test("경력기술서 전용 주소(/resume/career)는 소개·자격 없이 경
   const second = screen.getByRole("region", { name: "경력기술서 둘째 장" });
   expect(within(second).getByRole("heading", { name: projects[1].title })).toBeInTheDocument();
   expect(within(second).getByRole("heading", { name: projects[2].title })).toBeInTheDocument();
-  projects[0].achievements.filter((item) => item.hideInResume).forEach((item) => {
-    expect(screen.queryByRole("heading", { name: item.title })).not.toBeInTheDocument();
+  projects[0].achievements.forEach((item) => {
+    expect(within(first).getByRole("heading", { name: item.title })).toBeInTheDocument();
   });
   expect(screen.getByRole("link", { name: "전체 이력서 보기" })).toHaveAttribute("href", paths.resume);
 });
