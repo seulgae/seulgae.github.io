@@ -1,6 +1,6 @@
 /**
  * 릴리스(/release) 화면에 올릴 문서 목록입니다.
- * 블로그 글(src/posts/*.md)과는 따로 관리합니다. 앞으로 문서마다 A4 크기 웹페이지를 만들어 연결할 예정입니다.
+ * 문서마다 src/release-docs/ 의 A4 문서 컴포넌트를 연결합니다.
  *
  * 항목 모양 (예시)
  *   { slug: "redis-permission-cache", title: "문서 제목", group: "CloudXper 고도화", summary: "미리보기 요약", date: "2026-12-04" }
