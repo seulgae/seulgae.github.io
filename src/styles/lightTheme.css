@@ -27,8 +27,7 @@
     border-radius: 8px;
     background: #edf2ef;
   }
-  .portfolio-light .portfolio-posters .hero-story,
-  .portfolio-light .portfolio-posters .credential-rich-card {
+  .portfolio-light .portfolio-posters .hero-story{
     background: #edf2ef;
     border-color: #d3dfd7;
   }
@@ -36,9 +35,7 @@
   .portfolio-light .portfolio-posters .hero-subtitle,
   .portfolio-light .portfolio-posters .hero-story p,
   .portfolio-light .portfolio-posters .project-desc,
-  .portfolio-light .portfolio-posters .project-track-desc,
-  .portfolio-light .portfolio-posters .credential-org,
-  .portfolio-light .portfolio-posters .credential-extra { color: #344740; }
+  .portfolio-light .portfolio-posters .project-track-desc{ color: #344740; }
 
   .portfolio-light .portfolio-posters .project-track-card { background: #f5f8f4; border-color: #d3dfd7; }
   .portfolio-light .project-summary-results .project-achievement-card {

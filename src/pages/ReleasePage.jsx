@@ -1,6 +1,6 @@
 /**
- * 릴리스(Release) 화면 — 블로그와 따로 관리하는 문서(src/data/releases.js)를 모아 보여주는 단독 화면입니다.
- * 지금은 화면 구조만 있고 문서는 비어 있습니다. 문서마다 A4 크기 웹페이지를 만들어 연결할 예정입니다.
+ * 릴리스(Release) 화면 — 릴리스 문서(src/data/releases.js)를 모아 보여주는 단독 화면입니다.
+ * 문서마다 src/release-docs/ 의 A4 문서 컴포넌트를 팝업으로 엽니다.
  *
  * 화면 구성
  *   - 가운데: 원(hub) 위에 문서 한 편당 종이 한 장을 부채꼴로 펼칩니다.
@@ -13,7 +13,7 @@
  * 색상은 styles/release.css에서 이 화면에만 흑백 토큰을 덮어씁니다.
  *
  * @author seulgae
- * @version 2.0, 블로그 글 연결을 걷어내고 화면 구조만 남김
+ * @version 3.0, 문서별 A4 컴포넌트 연결
  * @see "../data/releases.js" — 문서 목록과 분류
  * @see "../styles/release.css"
  */

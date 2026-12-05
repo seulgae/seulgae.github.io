@@ -26,29 +26,6 @@
   text-decoration: none;
 }
 
-.site-brand-avatar {
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-  object-fit: contain;
-}
-
-.site-brand-name {
-  font-size: 1.05rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-}
-
-.site-brand-role {
-  padding: 3px 8px;
-  border-radius: var(--radius-pill);
-  background: var(--accent-soft);
-  color: var(--accent-ink);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-}
-
 .site-nav {
   display: flex;
   margin-left: auto;
@@ -201,9 +178,6 @@
 
 /* 태블릿(769~960px): 햄버거 패널로 전환 */
 @media (max-width: 960px) {
-  .site-brand-role {
-    display: none;
-  }
 
   .site-menu-button {
     display: inline-flex;
@@ -277,14 +251,5 @@
 
   .site-header-inner {
     justify-content: space-between;
-  }
-
-  .site-brand-avatar {
-    width: 26px;
-    height: 26px;
-  }
-
-  .site-brand-name {
-    font-size: 0.98rem;
   }
 }

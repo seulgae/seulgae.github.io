@@ -14,61 +14,6 @@
   letter-spacing: -0.03em;
 }
 
-/* 페이지 제목 아래 안내 문단 */
-.page-lead {
-  margin: -8px 0 28px;
-  color: var(--muted);
-  line-height: 1.75;
-  max-width: var(--prose-width);
-}
-
-/* 목록으로 돌아가기 링크 */
-.page-back-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  margin-bottom: 6px;
-  color: var(--muted);
-  font-size: 0.92rem;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.page-back-link:hover {
-  color: var(--accent-ink);
-}
-
-/* 카드 계열 공통 표면 */
-.surface-card {
-  border: 1px solid var(--line);
-  background: var(--surface);
-  box-shadow: var(--shadow);
-}
-
-/* 이미지 확대 버튼은 시각적으로 이미지 그대로 보이게 합니다.
-   display를 .image-link(a 태그)와 동일하게 맞춰서, 모바일 1열 레이아웃에서
-   버튼(기본 가운데 정렬)과 링크(왼쪽 정렬)의 이미지 정렬이 달라지지 않게 합니다. */
-.image-zoom-button {
-  display: inline-flex;
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
-  line-height: 0;
-  text-align: left;
-}
-
-.image-link {
-  display: inline-flex;
-  line-height: 0;
-}
-
-.image-zoom-button:focus-visible,
-.image-link:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-}
-
 @media (max-width: 768px) {
   .page-shell {
     padding: 20px 0 40px;
@@ -77,11 +22,5 @@
   .page-shell > h1 {
     margin-bottom: 12px;
     font-size: 1.4rem;
-  }
-
-  .page-lead {
-    margin: 0 0 18px;
-    font-size: 0.92rem;
-    line-height: 1.7;
   }
 }
