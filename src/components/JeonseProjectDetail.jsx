@@ -97,7 +97,7 @@ export default function JeonseProjectDetail({ project, showMobileBack = false })
 
       <section className="project-case-section" id="cases" aria-labelledby="cases-title">
         <p className="project-case-kicker">04 · PROBLEM SOLVING</p><h2 id="cases-title">주요 문제 해결 사례</h2>
-        <div className="project-case-studies">{project.achievements.map((achievement, index) => (
+        <div className="project-case-studies">{project.achievements.slice(0, cases.length).map((achievement, index) => (
           <article className="project-case-study" key={achievement.title}>
             <header><span>CASE 0{index + 1}</span><h3>{cases[index].title}</h3></header>
             {achievement.architectureSlug && <InlineProjectArchitecture slug={achievement.architectureSlug} label={achievement.architectureLabel} figureIds={achievement.architectureFigures} showHelp={false} />}

@@ -148,7 +148,7 @@ function Header({ sections, activeSection, navigateToSection, theme, toggleTheme
           </NavLink>
         </nav>
 
-        {location.pathname !== paths.resume && (
+        {![paths.resume, paths.resumeCareer].includes(location.pathname) && (
           <ThemeToggle theme={theme} onToggle={toggleTheme} />
         )}
 

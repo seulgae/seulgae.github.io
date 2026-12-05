@@ -1,15 +1,17 @@
 import { useEffect, useState } from "react";
 import { flushSync } from "react-dom";
+import { Link } from "react-router-dom";
 import profile from "../data/profile";
 import projects from "../data/projects";
 import education from "../data/education";
 import awards from "../data/awards";
 import { useVisibleLicenses } from "../hooks/useVisibleLicenses";
 import { assetUrl } from "../utils/text";
+import { paths } from "../routes";
 import "../styles/resume.css";
 
-// 첫 경력 페이지에 배치할 프로젝트 수를 A4 출력 분량에 맞춥니다.
-const PROJECTS_ON_FIRST_PAGE = 2;
+// 경력 첫 장에는 전세사기 프로젝트만, 둘째 장에는 빌링·CloudXper 프로젝트를 배치합니다.
+const PROJECTS_ON_FIRST_PAGE = 1;
 
 const pages = [
   projects.slice(0, PROJECTS_ON_FIRST_PAGE),
@@ -65,23 +67,60 @@ function CareerEntry({ project, number, includeTools = false }) {
 }
 
 /**
- * 프로필과 경력 데이터로 A4 이력서를 구성하고 컬러·흑백 인쇄 후 기본 모드로 돌아갑니다.
+ * 경력기술서 두 장(전세사기 / 빌링·CloudXper)을 표시합니다.
  * @author seulgae
- * @version 1.0, 화면 역할과 사용 방법 문서화
- * @see "../data/profile.js"
+ * @version 1.1, 경력기술서 단독 출력 경로를 위해 분리
+ * @param {object} props 컴포넌트 속성
+ * @param {number} props.startPage 첫 장의 쪽 번호
+ * @param {number} props.totalPages 전체 쪽 수
+ * @param {boolean} props.breakBefore 첫 장 앞에서 쪽을 나눌지 여부
  * @returns {import("react").ReactElement} 렌더링할 화면 요소
  */
-function ResumePage() {
+function CareerPages({ startPage, totalPages, breakBefore }) {
+  return (
+    <>
+      <section className={`resume-paper resume-career-page${breakBefore ? " page-break" : ""}`} aria-label="경력기술서 첫 장">
+        <header className="resume-career-header">
+          <h2>경력기술서</h2>
+          <p className="resume-career-person"><strong>{profile.name}</strong><span>Developer</span></p>
+          <p className="resume-career-person-meta">생년월일 {profile.birthDate.replaceAll("-", ".")}<span aria-hidden="true"> | </span>총 경력 {profile.careerSummary.replace(/^약\s*/, "")}</p>
+        </header>
+        <section aria-labelledby="resume-work-title">
+          <h2 className="resume-work-title" id="resume-work-title">WORK EXPERIENCE <span>경력 사항</span></h2>
+          {pages[0].map((project, index) => (
+            <CareerEntry key={project.slug} project={project} number={index + 1} />
+          ))}
+        </section>
+        <footer className="resume-page-number">{startPage} / {totalPages}</footer>
+      </section>
+
+      <section className="resume-paper resume-career-page page-break" aria-label="경력기술서 둘째 장">
+        {pages[1].map((project, index) => (
+          <CareerEntry key={project.slug} project={project} number={PROJECTS_ON_FIRST_PAGE + index + 1} includeTools />
+        ))}
+        <footer className="resume-page-number">{startPage + 1} / {totalPages}</footer>
+      </section>
+    </>
+  );
+}
+
+/**
+ * 프로필과 경력 데이터로 A4 이력서를 구성하고 컬러·흑백 인쇄 후 기본 모드로 돌아갑니다.
+ * careerOnly이면 소개·수상·자격·학력 없이 경력기술서 두 장만 표시합니다. (/resume/career)
+ * @author seulgae
+ * @version 1.1, 경력기술서 단독 출력 경로 추가
+ * @see "../data/profile.js"
+ * @param {object} props 컴포넌트 속성
+ * @param {boolean} [props.careerOnly=false] 경력기술서만 표시할지 여부
+ * @returns {import("react").ReactElement} 렌더링할 화면 요소
+ */
+function ResumePage({ careerOnly = false }) {
   const licenses = useVisibleLicenses();
   const cover = profile.resumeCover;
   const [printMode, setPrintMode] = useState("color");
-  const [printScope, setPrintScope] = useState("all");
 
   useEffect(() => {
-    const resetPrintMode = () => {
-      setPrintMode("color");
-      setPrintScope("all");
-    };
+    const resetPrintMode = () => setPrintMode("color");
     window.addEventListener("afterprint", resetPrintMode);
     return () => window.removeEventListener("afterprint", resetPrintMode);
   }, []);
@@ -89,23 +128,21 @@ function ResumePage() {
   /**
    * 선택한 출력 모드를 화면에 적용한 뒤 브라우저 인쇄 창을 엽니다.
    * @param {"color"|"monochrome"} mode 인쇄 색상 모드
-   * @param {"all"|"career"} [scope="all"] 인쇄 범위 (career: 경력기술서만)
    */
-  const printResume = (mode, scope = "all") => {
-    flushSync(() => {
-      setPrintMode(mode);
-      setPrintScope(scope);
-    });
+  const printResume = (mode) => {
+    flushSync(() => setPrintMode(mode));
     window.print();
   };
 
   return (
-    <div className="resume-print-page" data-print-mode={printMode} data-print-scope={printScope}>
+    <div className="resume-print-page" data-print-mode={printMode}>
       <div className="resume-print-toolbar">
         <div>
-          <strong>출력용 이력서</strong>
+          <strong>{careerOnly ? "출력용 경력기술서" : "출력용 이력서"}</strong>
           <span>
-            소개와 경력기술서를 A4 3장으로 정리했습니다. 인쇄하거나 PDF로 저장할 수 있습니다.
+            {careerOnly
+              ? "경력기술서만 A4 2장으로 정리했습니다. 인쇄하거나 PDF로 저장할 수 있습니다."
+              : "소개와 경력기술서를 A4 4장으로 정리했습니다. 인쇄하거나 PDF로 저장할 수 있습니다."}
           </span>
         </div>
         <div className="resume-print-actions">
@@ -123,115 +160,100 @@ function ResumePage() {
           >
             흑백으로 인쇄
           </button>
-          <button
-            type="button"
-            className="resume-print-button resume-print-button-career"
-            onClick={() => printResume("color", "career")}
-          >
-            경력기술서만 인쇄
-          </button>
+          <Link className="resume-print-button resume-print-button-career" to={careerOnly ? paths.resume : paths.resumeCareer}>
+            {careerOnly ? "전체 이력서 보기" : "경력기술서만 보기"}
+          </Link>
         </div>
       </div>
 
-      <section className="resume-paper resume-cover" aria-label="이력서 첫 장">
-        <header className="resume-cover-header">
-          <div className="resume-cover-identity">
-            <p className="resume-cover-eyebrow">Wise Developer</p>
-            <h1>{profile.name}</h1>
-            <div className="resume-cover-message">
-              <p className="resume-cover-tagline">{cover.tagline}</p>
-              <p className="resume-cover-role">{cover.role}</p>
+      {careerOnly ? (
+        <CareerPages startPage={1} totalPages={2} breakBefore={false} />
+      ) : (
+        <>
+          <section className="resume-paper resume-cover" aria-label="이력서 첫 장">
+            <header className="resume-cover-header">
+              <div className="resume-cover-identity">
+                <p className="resume-cover-eyebrow">Wise Developer</p>
+                <h1>{profile.name}</h1>
+                <div className="resume-cover-message">
+                  <p className="resume-cover-tagline">{cover.tagline}</p>
+                  <p className="resume-cover-role">{cover.role}</p>
+                </div>
+              </div>
+              <div className="resume-cover-portrait-frame">
+                <img className="resume-cover-portrait" src={assetUrl(cover.image)}
+                  alt={`${profile.name} 증명사진`} width="160" height="214" />
+              </div>
+            </header>
+
+            <dl className="resume-cover-meta">
+              <div><dt>BIRTH</dt><dd>{profile.birthDate.replaceAll("-", ".")}</dd></div>
+              <div><dt>EXPERIENCE</dt><dd>{profile.careerSummary.replace(/^약\s*/, "")}</dd></div>
+              <div><dt>PORTFOLIO</dt><dd><a href={profile.links.portfolio}>{profile.links.portfolio.replace(/^https?:\/\//, "")}</a></dd></div>
+            </dl>
+
+            <section className="resume-cover-section" aria-labelledby="resume-about-title">
+              <h2 id="resume-about-title">ABOUT</h2>
+              <h3>{cover.heading}</h3>
+              <div className="resume-cover-prose">
+                {cover.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+              </div>
+            </section>
+
+            <section className="resume-cover-section resume-cover-stack" aria-labelledby="resume-stack-title">
+              <h2 id="resume-stack-title">TECH STACK</h2>
+              <dl>
+                {cover.techStack.map(([label, value]) => (
+                  <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
+                ))}
+              </dl>
+            </section>
+            <footer className="resume-page-number">1 / 4</footer>
+          </section>
+
+          <CareerPages startPage={2} totalPages={4} breakBefore />
+
+          <section className="resume-paper resume-career-page resume-credentials-page page-break" aria-label="이력서 자격·학력 장">
+            <section className="resume-record-section resume-awards" aria-labelledby="resume-awards-title">
+              <h2 id="resume-awards-title">AWARDS</h2>
+              {awards.map((item) => (
+                <article className="resume-record-entry" key={item.id}>
+                  <div className="resume-record-title"><h3>{item.title}</h3><span>{item.date}</span></div>
+                  <p>{item.description}</p>
+                </article>
+              ))}
+            </section>
+
+            <div className="resume-credentials-grid">
+              <section className="resume-record-section" aria-labelledby="resume-certification-title">
+                <h2 id="resume-certification-title">CERTIFICATION</h2>
+                {licenses.map((item) => (
+                  <article className="resume-record-entry" key={item.id}>
+                    <div className="resume-record-title"><h3>{item.title}</h3><span>{item.date}</span></div>
+                    <p>{item.description}</p>
+                  </article>
+                ))}
+              </section>
+              <section className="resume-record-section" aria-labelledby="resume-education-title">
+                <h2 id="resume-education-title">EDUCATION</h2>
+                {education.map((item) => (
+                  <article className="resume-record-entry" key={item.id}>
+                    <div className="resume-record-title"><h3>{item.degree}</h3><span>{item.period}</span></div>
+                    <p>{item.school} · {item.summary}</p>
+                  </article>
+                ))}
+              </section>
             </div>
-          </div>
-          <div className="resume-cover-portrait-frame">
-            <img className="resume-cover-portrait" src={assetUrl(cover.image)}
-              alt={`${profile.name} 증명사진`} width="160" height="214" />
-          </div>
-        </header>
 
-        <dl className="resume-cover-meta">
-          <div><dt>BIRTH</dt><dd>{profile.birthDate.replaceAll("-", ".")}</dd></div>
-          <div><dt>EXPERIENCE</dt><dd>{profile.careerSummary.replace(/^약\s*/, "")}</dd></div>
-          <div><dt>PORTFOLIO</dt><dd><a href={profile.links.portfolio}>{profile.links.portfolio.replace(/^https?:\/\//, "")}</a></dd></div>
-        </dl>
-
-        <section className="resume-cover-section" aria-labelledby="resume-about-title">
-          <h2 id="resume-about-title">ABOUT</h2>
-          <h3>{cover.heading}</h3>
-          <div className="resume-cover-prose">
-            {cover.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-          </div>
-        </section>
-
-        <section className="resume-cover-section resume-cover-stack" aria-labelledby="resume-stack-title">
-          <h2 id="resume-stack-title">TECH STACK</h2>
-          <dl>
-            {cover.techStack.map(([label, value]) => (
-              <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
-            ))}
-          </dl>
-        </section>
-        <footer className="resume-page-number" aria-label="1 / 3 페이지">1 / 3</footer>
-      </section>
-
-      <section className="resume-paper resume-career-page page-break" aria-label="이력서 두 번째 장">
-        <header className="resume-career-header">
-          <h2>경력기술서</h2>
-          <p className="resume-career-person"><strong>{profile.name}</strong><span>Developer</span></p>
-          <p className="resume-career-person-meta">생년월일 {profile.birthDate.replaceAll("-", ".")}<span aria-hidden="true"> | </span>총 경력 {profile.careerSummary.replace(/^약\s*/, "")}</p>
-        </header>
-        <section aria-labelledby="resume-work-title">
-          <h2 className="resume-work-title" id="resume-work-title">WORK EXPERIENCE <span>경력 사항</span></h2>
-          {pages[0].map((project, index) => (
-            <CareerEntry key={project.slug} project={project} number={index + 1} />
-          ))}
-        </section>
-        <footer className="resume-page-number" aria-label="2 / 3 페이지">2 / 3</footer>
-      </section>
-
-      <section className="resume-paper resume-career-page resume-credentials-page page-break" aria-label="이력서 세 번째 장">
-        {pages[1].map((project, index) => (
-          <CareerEntry key={project.slug} project={project} number={PROJECTS_ON_FIRST_PAGE + index + 1} includeTools />
-        ))}
-
-        <section className="resume-record-section resume-awards" aria-labelledby="resume-awards-title">
-          <h2 id="resume-awards-title">AWARDS</h2>
-          {awards.map((item) => (
-            <article className="resume-record-entry" key={item.id}>
-              <div className="resume-record-title"><h3>{item.title}</h3><span>{item.date}</span></div>
-              <p>{item.description}</p>
-            </article>
-          ))}
-        </section>
-
-        <div className="resume-credentials-grid">
-          <section className="resume-record-section" aria-labelledby="resume-certification-title">
-            <h2 id="resume-certification-title">CERTIFICATION</h2>
-            {licenses.map((item) => (
-              <article className="resume-record-entry" key={item.id}>
-                <div className="resume-record-title"><h3>{item.title}</h3><span>{item.date}</span></div>
-                <p>{item.description}</p>
-              </article>
-            ))}
+            <footer className="resume-portfolio-footer">
+              <strong>PORTFOLIO</strong>
+              <a href={profile.links.portfolio}>{profile.links.portfolio.replace(/^https?:\/\//, "")}</a>
+              <span>{profile.name} · {profile.role}</span>
+            </footer>
+            <div className="resume-page-number">4 / 4</div>
           </section>
-          <section className="resume-record-section" aria-labelledby="resume-education-title">
-            <h2 id="resume-education-title">EDUCATION</h2>
-            {education.map((item) => (
-              <article className="resume-record-entry" key={item.id}>
-                <div className="resume-record-title"><h3>{item.degree}</h3><span>{item.period}</span></div>
-                <p>{item.school} · {item.summary}</p>
-              </article>
-            ))}
-          </section>
-        </div>
-
-        <footer className="resume-portfolio-footer">
-          <strong>PORTFOLIO</strong>
-          <a href={profile.links.portfolio}>{profile.links.portfolio.replace(/^https?:\/\//, "")}</a>
-          <span>{profile.name} · {profile.role}</span>
-        </footer>
-        <div className="resume-page-number" aria-label="3 / 3 페이지">3 / 3</div>
-      </section>
+        </>
+      )}
     </div>
   );
 }

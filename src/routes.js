@@ -19,6 +19,7 @@ export const paths = {
   techBlogPost: (slug) => `${techBlogUrl}/posts/${slug}`,
   legacyBlog: "/blog",
   resume: "/resume",
+  resumeCareer: "/resume/career",
   release: "/release",
 };
 
