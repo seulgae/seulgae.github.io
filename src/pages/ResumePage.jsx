@@ -75,9 +75,13 @@ function ResumePage() {
   const licenses = useVisibleLicenses();
   const cover = profile.resumeCover;
   const [printMode, setPrintMode] = useState("color");
+  const [printScope, setPrintScope] = useState("all");
 
   useEffect(() => {
-    const resetPrintMode = () => setPrintMode("color");
+    const resetPrintMode = () => {
+      setPrintMode("color");
+      setPrintScope("all");
+    };
     window.addEventListener("afterprint", resetPrintMode);
     return () => window.removeEventListener("afterprint", resetPrintMode);
   }, []);
@@ -85,14 +89,18 @@ function ResumePage() {
   /**
    * 선택한 출력 모드를 화면에 적용한 뒤 브라우저 인쇄 창을 엽니다.
    * @param {"color"|"monochrome"} mode 인쇄 색상 모드
+   * @param {"all"|"career"} [scope="all"] 인쇄 범위 (career: 경력기술서만)
    */
-  const printResume = (mode) => {
-    flushSync(() => setPrintMode(mode));
+  const printResume = (mode, scope = "all") => {
+    flushSync(() => {
+      setPrintMode(mode);
+      setPrintScope(scope);
+    });
     window.print();
   };
 
   return (
-    <div className="resume-print-page" data-print-mode={printMode}>
+    <div className="resume-print-page" data-print-mode={printMode} data-print-scope={printScope}>
       <div className="resume-print-toolbar">
         <div>
           <strong>출력용 이력서</strong>
@@ -114,6 +122,13 @@ function ResumePage() {
             onClick={() => printResume("monochrome")}
           >
             흑백으로 인쇄
+          </button>
+          <button
+            type="button"
+            className="resume-print-button resume-print-button-career"
+            onClick={() => printResume("color", "career")}
+          >
+            경력기술서만 인쇄
           </button>
         </div>
       </div>

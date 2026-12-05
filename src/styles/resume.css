@@ -51,6 +51,12 @@
   background: #292929;
 }
 
+.resume-print-button-career {
+  border: 1px solid var(--accent);
+  background: transparent;
+  color: var(--accent);
+}
+
 .resume-paper {
   position: relative;
   width: 210mm;
@@ -647,6 +653,22 @@
   .page-break {
     page-break-before: always;
     break-before: page;
+  }
+
+  /* 경력기술서만 인쇄: 첫 장(소개)과 수상·자격·학력·포트폴리오 링크·쪽 번호를 빼고 경력 항목만 남깁니다. */
+  .resume-print-page[data-print-scope="career"] :is(
+    .resume-cover,
+    .resume-awards,
+    .resume-credentials-grid,
+    .resume-portfolio-footer,
+    .resume-page-number
+  ) {
+    display: none !important;
+  }
+
+  .resume-print-page[data-print-scope="career"] .resume-cover + .resume-career-page {
+    page-break-before: auto;
+    break-before: auto;
   }
 }
 

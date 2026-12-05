@@ -373,6 +373,24 @@ test("이력서는 인쇄 직전에 색상 모드를 적용하고 인쇄 종료 
   }
 });
 
+test("경력기술서만 인쇄하면 인쇄 범위를 경력으로 바꾸고 인쇄 종료 후 전체로 되돌린다", async () => {
+  const scopes = [];
+  const print = vi.spyOn(window, "print").mockImplementation(() => {
+    scopes.push(document.querySelector(".resume-print-page").dataset.printScope);
+  });
+  try {
+    await renderAt(paths.resume);
+    const page = document.querySelector(".resume-print-page");
+    expect(page).toHaveAttribute("data-print-scope", "all");
+    await userEvent.click(screen.getByRole("button", { name: "경력기술서만 인쇄" }));
+    expect(scopes).toEqual(["career"]);
+    fireEvent(window, new Event("afterprint"));
+    expect(page).toHaveAttribute("data-print-scope", "all");
+  } finally {
+    print.mockRestore();
+  }
+});
+
 test("사이드 프로젝트가 ON이면 별도 버튼 없이 카드와 탐색 메뉴를 표시한다", async () => {
   siteConfig.sideProjects = "ON";
   await renderAt(paths.home);
