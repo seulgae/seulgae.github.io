@@ -10,13 +10,10 @@ import { assetUrl } from "../utils/text";
 import { paths } from "../routes";
 import "../styles/resume.css";
 
-// 경력 첫 장에는 전세사기 프로젝트만, 둘째 장에는 빌링·CloudXper 프로젝트를 배치합니다.
-const PROJECTS_ON_FIRST_PAGE = 1;
-
-const pages = [
-  projects.slice(0, PROJECTS_ON_FIRST_PAGE),
-  projects.slice(PROJECTS_ON_FIRST_PAGE),
-];
+// 전체 이력서(/resume, A4 3장): 경력 첫 장에 전세사기·빌링, 마지막 장에 CloudXper와 수상·자격·학력을 배치합니다.
+const RESUME_PROJECTS_ON_FIRST_PAGE = 2;
+// 경력기술서(/resume/career, A4 2장): 첫 장에 전세사기만, 둘째 장에 빌링·CloudXper를 배치합니다.
+const CAREER_PROJECTS_ON_FIRST_PAGE = 1;
 
 /**
  * 이력서에 프로젝트의 역할, 사용 기술, 주요 성과를 한 항목으로 표시합니다.
@@ -54,7 +51,7 @@ function CareerEntry({ project, number, includeTools = false }) {
         <strong>KEY RESULT</strong><p>{project.resumeKeyResult || project.achievements[0]?.result}</p>
       </div>
       <ul className="resume-career-achievements">
-        {project.achievements.map((achievement) => (
+        {project.achievements.filter((achievement) => !achievement.hideInResume).map((achievement) => (
           <li key={achievement.title}>
             <h4>{achievement.title}</h4>
             <p>{achievement.detail}</p>
@@ -67,39 +64,20 @@ function CareerEntry({ project, number, includeTools = false }) {
 }
 
 /**
- * 경력기술서 두 장(전세사기 / 빌링·CloudXper)을 표시합니다.
+ * 경력기술서 머리말(이름·생년월일·총 경력)과 경력 사항 제목을 표시합니다.
  * @author seulgae
- * @version 1.1, 경력기술서 단독 출력 경로를 위해 분리
- * @param {object} props 컴포넌트 속성
- * @param {number} props.startPage 첫 장의 쪽 번호
- * @param {number} props.totalPages 전체 쪽 수
- * @param {boolean} props.breakBefore 첫 장 앞에서 쪽을 나눌지 여부
+ * @version 1.1, 전체 이력서와 경력기술서 전용 화면에서 함께 사용
  * @returns {import("react").ReactElement} 렌더링할 화면 요소
  */
-function CareerPages({ startPage, totalPages, breakBefore }) {
+function CareerHeader() {
   return (
     <>
-      <section className={`resume-paper resume-career-page${breakBefore ? " page-break" : ""}`} aria-label="경력기술서 첫 장">
-        <header className="resume-career-header">
-          <h2>경력기술서</h2>
-          <p className="resume-career-person"><strong>{profile.name}</strong><span>Developer</span></p>
-          <p className="resume-career-person-meta">생년월일 {profile.birthDate.replaceAll("-", ".")}<span aria-hidden="true"> | </span>총 경력 {profile.careerSummary.replace(/^약\s*/, "")}</p>
-        </header>
-        <section aria-labelledby="resume-work-title">
-          <h2 className="resume-work-title" id="resume-work-title">WORK EXPERIENCE <span>경력 사항</span></h2>
-          {pages[0].map((project, index) => (
-            <CareerEntry key={project.slug} project={project} number={index + 1} />
-          ))}
-        </section>
-        <footer className="resume-page-number">{startPage} / {totalPages}</footer>
-      </section>
-
-      <section className="resume-paper resume-career-page page-break" aria-label="경력기술서 둘째 장">
-        {pages[1].map((project, index) => (
-          <CareerEntry key={project.slug} project={project} number={PROJECTS_ON_FIRST_PAGE + index + 1} includeTools />
-        ))}
-        <footer className="resume-page-number">{startPage + 1} / {totalPages}</footer>
-      </section>
+      <header className="resume-career-header">
+        <h2>경력기술서</h2>
+        <p className="resume-career-person"><strong>{profile.name}</strong><span>Developer</span></p>
+        <p className="resume-career-person-meta">생년월일 {profile.birthDate.replaceAll("-", ".")}<span aria-hidden="true"> | </span>총 경력 {profile.careerSummary.replace(/^약\s*/, "")}</p>
+      </header>
+      <h2 className="resume-work-title" id="resume-work-title">WORK EXPERIENCE <span>경력 사항</span></h2>
     </>
   );
 }
@@ -142,7 +120,7 @@ function ResumePage({ careerOnly = false }) {
           <span>
             {careerOnly
               ? "경력기술서만 A4 2장으로 정리했습니다. 인쇄하거나 PDF로 저장할 수 있습니다."
-              : "소개와 경력기술서를 A4 4장으로 정리했습니다. 인쇄하거나 PDF로 저장할 수 있습니다."}
+              : "소개와 경력기술서를 A4 3장으로 정리했습니다. 인쇄하거나 PDF로 저장할 수 있습니다."}
           </span>
         </div>
         <div className="resume-print-actions">
@@ -167,7 +145,21 @@ function ResumePage({ careerOnly = false }) {
       </div>
 
       {careerOnly ? (
-        <CareerPages startPage={1} totalPages={2} breakBefore={false} />
+        <>
+          <section className="resume-paper resume-career-page" aria-label="경력기술서 첫 장">
+            <CareerHeader />
+            {projects.slice(0, CAREER_PROJECTS_ON_FIRST_PAGE).map((project, index) => (
+              <CareerEntry key={project.slug} project={project} number={index + 1} />
+            ))}
+            <footer className="resume-page-number">1 / 2</footer>
+          </section>
+          <section className="resume-paper resume-career-page page-break" aria-label="경력기술서 둘째 장">
+            {projects.slice(CAREER_PROJECTS_ON_FIRST_PAGE).map((project, index) => (
+              <CareerEntry key={project.slug} project={project} number={CAREER_PROJECTS_ON_FIRST_PAGE + index + 1} includeTools />
+            ))}
+            <footer className="resume-page-number">2 / 2</footer>
+          </section>
+        </>
       ) : (
         <>
           <section className="resume-paper resume-cover" aria-label="이력서 첫 장">
@@ -208,12 +200,22 @@ function ResumePage({ careerOnly = false }) {
                 ))}
               </dl>
             </section>
-            <footer className="resume-page-number">1 / 4</footer>
+            <footer className="resume-page-number">1 / 3</footer>
           </section>
 
-          <CareerPages startPage={2} totalPages={4} breakBefore />
+          <section className="resume-paper resume-career-page page-break" aria-label="이력서 두 번째 장">
+            <CareerHeader />
+            {projects.slice(0, RESUME_PROJECTS_ON_FIRST_PAGE).map((project, index) => (
+              <CareerEntry key={project.slug} project={project} number={index + 1} />
+            ))}
+            <footer className="resume-page-number">2 / 3</footer>
+          </section>
 
-          <section className="resume-paper resume-career-page resume-credentials-page page-break" aria-label="이력서 자격·학력 장">
+          <section className="resume-paper resume-career-page resume-credentials-page page-break" aria-label="이력서 세 번째 장">
+            {projects.slice(RESUME_PROJECTS_ON_FIRST_PAGE).map((project, index) => (
+              <CareerEntry key={project.slug} project={project} number={RESUME_PROJECTS_ON_FIRST_PAGE + index + 1} includeTools />
+            ))}
+
             <section className="resume-record-section resume-awards" aria-labelledby="resume-awards-title">
               <h2 id="resume-awards-title">AWARDS</h2>
               {awards.map((item) => (
@@ -250,7 +252,7 @@ function ResumePage({ careerOnly = false }) {
               <a href={profile.links.portfolio}>{profile.links.portfolio.replace(/^https?:\/\//, "")}</a>
               <span>{profile.name} · {profile.role}</span>
             </footer>
-            <div className="resume-page-number">4 / 4</div>
+            <div className="resume-page-number">3 / 3</div>
           </section>
         </>
       )}
