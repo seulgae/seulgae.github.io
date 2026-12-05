@@ -85,25 +85,26 @@ test("출력용 이력서는 소개 표지와 경력 상세를 분리하고 자�
   expect(within(cover).getByRole("heading", { name: "ABOUT", exact: true })).toBeInTheDocument();
   expect(within(cover).getByRole("heading", { name: "TECH STACK", exact: true })).toBeInTheDocument();
   expect(within(cover).queryByRole("heading", { name: "경력 기술서" })).not.toBeInTheDocument();
-  expect(document.querySelectorAll(".resume-paper")).toHaveLength(4);
-  const careerPage = screen.getByRole("region", { name: "경력기술서 첫 장" });
-  expect(within(careerPage).getAllByRole("article")).toHaveLength(1);
+  expect(document.querySelectorAll(".resume-paper")).toHaveLength(3);
+  const careerPage = screen.getByRole("region", { name: "이력서 두 번째 장" });
+  expect(within(careerPage).getAllByRole("article")).toHaveLength(2);
   expect(within(careerPage).getByRole("heading", { name: projects[0].title })).toBeInTheDocument();
+  expect(within(careerPage).getByRole("heading", { name: projects[1].title })).toBeInTheDocument();
+  expect(within(careerPage).queryByRole("heading", { name: projects[2].title })).not.toBeInTheDocument();
+  expect(within(careerPage).getByText(projects[1].achievements[0].result)).toBeInTheDocument();
   projects[0].achievements.forEach((item) => {
-    expect(within(careerPage).getByRole("heading", { name: item.title })).toBeInTheDocument();
+    const heading = within(careerPage).queryByRole("heading", { name: item.title });
+    if (item.hideInResume) expect(heading).not.toBeInTheDocument();
+    else expect(heading).toBeInTheDocument();
   });
+  expect(careerPage.querySelectorAll(".resume-career-key-result")).toHaveLength(2);
 
-  const secondCareerPage = screen.getByRole("region", { name: "경력기술서 둘째 장" });
-  expect(within(secondCareerPage).getAllByRole("article")).toHaveLength(2);
-  [projects[1], projects[2]].forEach((project) => {
-    expect(within(secondCareerPage).getByRole("heading", { name: project.title })).toBeInTheDocument();
-  });
+  const lastPage = screen.getByRole("region", { name: "이력서 세 번째 장" });
+  expect(within(lastPage).getByRole("heading", { name: projects[2].title })).toBeInTheDocument();
   projects[2].achievements.forEach((item) => {
-    expect(within(secondCareerPage).getByText(item.detail)).toBeInTheDocument();
-    expect(within(secondCareerPage).getAllByText(item.result).length).toBeGreaterThan(0);
+    expect(within(lastPage).getByText(item.detail)).toBeInTheDocument();
+    expect(within(lastPage).getAllByText(item.result).length).toBeGreaterThan(0);
   });
-
-  const lastPage = screen.getByRole("region", { name: "이력서 자격·학력 장" });
   awards.forEach((item) => {
     expect(within(lastPage).getByRole("heading", { name: item.title })).toBeInTheDocument();
     expect(within(lastPage).getByText(item.description)).toBeInTheDocument();
@@ -389,6 +390,9 @@ test("경력기술서 전용 주소(/resume/career)는 소개·자격 없이 경
   const second = screen.getByRole("region", { name: "경력기술서 둘째 장" });
   expect(within(second).getByRole("heading", { name: projects[1].title })).toBeInTheDocument();
   expect(within(second).getByRole("heading", { name: projects[2].title })).toBeInTheDocument();
+  projects[0].achievements.filter((item) => item.hideInResume).forEach((item) => {
+    expect(screen.queryByRole("heading", { name: item.title })).not.toBeInTheDocument();
+  });
   expect(screen.getByRole("link", { name: "전체 이력서 보기" })).toHaveAttribute("href", paths.resume);
 });
 

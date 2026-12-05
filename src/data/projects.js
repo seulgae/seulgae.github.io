@@ -4,7 +4,8 @@
 // slug        : 프로젝트 고유 식별자 (#project-<slug> 앵커 및 아키텍처 다이어그램 매핑 키)
 // affiliation : 소속 회사 및 부서/팀 표기
 // title       : 포스터·이력서에 쓰는 정식 프로젝트 명칭
-// achievements: { title, detail, result, relatedPosts?, references? }
+// achievements: { title, detail, result, relatedPosts?, references?, hideInResume? }
+//               hideInResume이 true이면 포트폴리오에만 표시하고 출력용 이력서·경력기술서에서는 뺍니다.
 //               result는 출력용 이력서의 성과 한 줄로 그대로 재사용됩니다.
 
 const projects = [
@@ -81,12 +82,14 @@ const projects = [
         detail:
           "전세사기피해 도메인 업무를 Markdown 기반 템플릿으로 정형화하고 AI 활용 개발 프로세스를 적용하여 자동화 기능 개발 속도 및 업무 처리 효율을 개선",
         result: "유지보수 시간 30~40% 단축, 업무 효율 60% 향상",
+        hideInResume: true,
       },
       {
         title: "웹 접근성 품질 개선 및 인증마크 획득",
         detail:
           "WAI-ARIA 표준 준수 기반 접근성 부적합 항목을 전수 개선하고, UI 가시성 및 사용성 향상을 통해 웹 접근성 품질 개선 수행",
         result: "접근성 준수율 99.7% 달성, 웹 접근성 품질인증마크 획득",
+        hideInResume: true,
       },
     ],
   },
