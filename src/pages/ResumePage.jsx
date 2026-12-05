@@ -24,9 +24,10 @@ const CAREER_PROJECTS_ON_FIRST_PAGE = 1;
  * @param {object} props.project 경력 프로젝트 정보
  * @param {number} props.number 이력서에서의 표시 순서
  * @param {boolean} [props.includeTools=false] 개발 도구 포함 여부
+ * @param {boolean} [props.showAllAchievements=false] hideInResume 성과까지 모두 표시할지 여부 (경력기술서 전용 화면)
  * @returns {import("react").ReactElement} 렌더링할 화면 요소
  */
-function CareerEntry({ project, number, includeTools = false }) {
+function CareerEntry({ project, number, includeTools = false, showAllAchievements = false }) {
   const stack = project.skills
     .filter((group) => includeTools || group.label !== "개발 도구")
     .map((group) => group.value)
@@ -51,7 +52,7 @@ function CareerEntry({ project, number, includeTools = false }) {
         <strong>KEY RESULT</strong><p>{project.resumeKeyResult || project.achievements[0]?.result}</p>
       </div>
       <ul className="resume-career-achievements">
-        {project.achievements.filter((achievement) => !achievement.hideInResume).map((achievement) => (
+        {project.achievements.filter((achievement) => showAllAchievements || !achievement.hideInResume).map((achievement) => (
           <li key={achievement.title}>
             <h4>{achievement.title}</h4>
             <p>{achievement.detail}</p>
@@ -149,13 +150,13 @@ function ResumePage({ careerOnly = false }) {
           <section className="resume-paper resume-career-page" aria-label="경력기술서 첫 장">
             <CareerHeader />
             {projects.slice(0, CAREER_PROJECTS_ON_FIRST_PAGE).map((project, index) => (
-              <CareerEntry key={project.slug} project={project} number={index + 1} />
+              <CareerEntry key={project.slug} project={project} number={index + 1} showAllAchievements />
             ))}
             <footer className="resume-page-number">1 / 2</footer>
           </section>
           <section className="resume-paper resume-career-page page-break" aria-label="경력기술서 둘째 장">
             {projects.slice(CAREER_PROJECTS_ON_FIRST_PAGE).map((project, index) => (
-              <CareerEntry key={project.slug} project={project} number={CAREER_PROJECTS_ON_FIRST_PAGE + index + 1} includeTools />
+              <CareerEntry key={project.slug} project={project} number={CAREER_PROJECTS_ON_FIRST_PAGE + index + 1} includeTools showAllAchievements />
             ))}
             <footer className="resume-page-number">2 / 2</footer>
           </section>

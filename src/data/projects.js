@@ -5,7 +5,7 @@
 // affiliation : 소속 회사 및 부서/팀 표기
 // title       : 포스터·이력서에 쓰는 정식 프로젝트 명칭
 // achievements: { title, detail, result, relatedPosts?, references?, hideInResume? }
-//               hideInResume이 true이면 포트폴리오에만 표시하고 출력용 이력서·경력기술서에서는 뺍니다.
+//               hideInResume이 true이면 전체 이력서(/resume)에서만 빼고 포트폴리오·경력기술서(/resume/career)에는 표시합니다.
 //               result는 출력용 이력서의 성과 한 줄로 그대로 재사용됩니다.
 
 const projects = [
