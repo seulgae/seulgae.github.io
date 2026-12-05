@@ -19,8 +19,8 @@
 .project-detail-header h1 { margin: 12px 0; font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.4; }
 .project-detail-header > p:not(.project-detail-eyebrow) { color: var(--muted); line-height: 1.8; }
 .project-detail-meta { display: flex; flex-wrap: wrap; gap: 16px 32px; margin: 24px 0 0; }
-.project-detail-meta dt, .project-detail-technologies dt { font-size: .8rem; color: var(--muted); margin-bottom: 4px; }
-.project-detail-meta dd, .project-detail-technologies dd { margin: 0; line-height: 1.7; }
+.project-detail-meta dt{ font-size: .8rem; color: var(--muted); margin-bottom: 4px; }
+.project-detail-meta dd{ margin: 0; line-height: 1.7; }
 .project-star-nav { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
 .project-star-nav a { padding: 8px 14px; background: var(--accent-wash); color: var(--accent-ink); border-radius: 8px; font-size: .88rem; text-decoration: none; }
 .project-star-nav a:hover { background: var(--accent); color: white; }
@@ -30,15 +30,13 @@
 .project-star-section > div > p { color: var(--muted); line-height: 1.9; margin: 0 0 18px; }
 .project-detail-page .project-achievement-title { font-size: 1.08rem; }
 .project-detail-page .project-achievement-detail,
-.project-detail-page .project-task-list,
-.project-detail-page .project-detail-technologies dd { font-size: 1.04rem; line-height: 1.85; }
+.project-detail-page .project-task-list{ font-size: 1.04rem; line-height: 1.85; }
 .project-detail-page .evidence-chip { font-size: .94rem; }
 .project-detail-page .project-achievement-detail { white-space: pre-line; }
 .project-star-section > div > .project-situation-line { margin: 0; }
 .project-star-section > div > .project-situation-line + .project-situation-line { margin-top: 8px; }
 .project-situation-line:first-of-type { font-weight: 600; }
 .project-star-section .project-block-label { display: none; }
-.project-detail-technologies { display: grid; gap: 14px; margin-top: 24px; padding: 20px; background: var(--surface-soft); border-radius: 12px; }
 .project-detail-results { list-style: none; padding: 0; display: grid; gap: 14px; }
 .project-detail-results li { border-left: 3px solid var(--accent); padding: 12px 18px; background: var(--accent-wash); }
 .project-detail-results h3 { font-size: .94rem; margin: 0 0 8px; }
@@ -101,9 +99,6 @@
 .project-overview-table .project-technology-group-inline { display: grid; grid-template-columns: 115px minmax(0, 1fr); align-items: start; gap: 12px; }
 .project-overview-table .project-technology-group-inline h5 { margin: 0; line-height: 25px; }
 .project-overview-table .project-technology-items { gap: 7px 13px; }
-.project-case-nav { display: flex; flex-wrap: wrap; gap: 8px 20px; padding: 18px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.project-case-nav a { color: var(--muted); font-size: .88rem; line-height: 1.8; text-decoration: none; }
-.project-case-nav a:hover { color: var(--accent-ink); }
 .project-case-preview { margin: 30px 0 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--surface-soft); }
 .project-case-preview img { display: block; width: 100%; height: auto; }
 .project-case-preview figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; padding: 14px 18px; color: var(--muted); font-size: .83rem; }

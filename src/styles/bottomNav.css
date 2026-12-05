@@ -1,7 +1,5 @@
 /* 모바일 전용 하단 탭바. 데스크톱(769px 이상)에서는 렌더링되지만 표시되지 않습니다. */
-.bottom-nav,
-.bottom-sheet,
-.bottom-sheet-backdrop {
+.bottom-nav{
   display: none;
 }
 
@@ -45,53 +43,6 @@
     font-weight: 700;
   }
 
-  .bottom-sheet-backdrop {
-    display: block;
-    position: fixed;
-    inset: 0;
-    z-index: calc(var(--z-header) - 1);
-    background: var(--overlay);
-  }
-
-  .bottom-sheet {
-    display: block;
-    position: fixed;
-    left: 12px;
-    right: 12px;
-    bottom: calc(68px + env(safe-area-inset-bottom));
-    z-index: var(--z-header);
-    padding: 8px;
-    border-radius: var(--radius-card);
-    background: var(--surface);
-    border: 1px solid var(--line);
-    box-shadow: var(--shadow-strong);
-    animation: sheet-up 0.18s ease-out;
-  }
-
-  .bottom-sheet ul {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .bottom-sheet a {
-    display: flex;
-    align-items: center;
-    min-height: 50px;
-    padding: 0 16px;
-    border-radius: var(--radius-block);
-    color: var(--text);
-    font-size: 0.98rem;
-    font-weight: 600;
-    text-decoration: none;
-  }
-
-  .bottom-sheet a:active,
-  .bottom-sheet a.active {
-    background: var(--accent-soft);
-    color: var(--accent-ink);
-  }
-
   @keyframes sheet-up {
     from {
       opacity: 0;
@@ -105,9 +56,7 @@
 }
 
 @media print {
-  .bottom-nav,
-  .bottom-sheet,
-  .bottom-sheet-backdrop {
+  .bottom-nav{
     display: none !important;
   }
 }

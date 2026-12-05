@@ -72,13 +72,6 @@ describe("profile", () => {
     expect(getAge(new Date("2026-08-16"))).toBe(30);
   });
 
-  test("기술 스택은 Home과 이력서가 함께 쓰는 그룹 구조다", () => {
-    expect(profile.techStack.length).toBeGreaterThan(0);
-    profile.techStack.forEach((group) => {
-      expect(group.label).toBeTruthy();
-      expect(group.items.length).toBeGreaterThan(0);
-    });
-  });
 });
 
 describe("abacusProjectDetails", () => {

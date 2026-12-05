@@ -3,7 +3,7 @@ import { createContext, useState } from "react";
 export const ThemeContext = createContext(null);
 
 /**
- * 페이지 이동 중 포트폴리오와 블로그가 사용하는 테마 상태를 제공합니다.
+ * 페이지 이동 중 포트폴리오와 릴리스 화면이 사용하는 테마 상태를 제공합니다.
  * @author seulgae
  * @version 1.0, 화면 역할과 사용 방법 문서화
  * @see "../hooks/useTheme.js"
