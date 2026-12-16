@@ -76,16 +76,15 @@ main에 push 또는 PR 병합
 | --- | --- | --- |
 | `main`에 push | 실행 | 성공 후 실행 |
 | `main` 대상 PR 생성·업데이트 | 실행 | PR 병합 후 `main` 실행에서 배포 |
-| Actions에서 수동 실행 | 실행 | 성공 후 실행 |
 
 테스트나 빌드가 실패하면 배포하지 않습니다. 배포 인증은 Actions의 `GITHUB_TOKEN`과 OIDC(`pages: write`, `id-token: write`)를 사용하며, 개인 접근 토큰은 필요 없습니다.
 
-### 배포 결과 확인과 수동 실행
+### 배포 결과 확인과 재시도
 
 1. 저장소의 **Actions → Deploy portfolio**를 엽니다.
 2. 해당 커밋의 `build`와 `deploy` 작업이 모두 성공했는지 확인합니다.
 3. [포트폴리오](https://seulgae.github.io/)와 수정한 페이지를 확인합니다.
-4. 다시 배포하려면 **Run workflow**에서 `main`을 선택해 실행합니다.
+4. 일시적인 오류로 실패했다면 해당 실행에서 **Re-run failed jobs**를 선택합니다.
 
 ## 변경 기록
 
