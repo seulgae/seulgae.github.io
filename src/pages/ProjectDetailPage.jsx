@@ -50,7 +50,7 @@ function ProjectDetailPage() {
 
   return (
     <article className="project-detail-page">
-      <Link className="project-detail-back" to={paths.projectAnchor(project.slug)}>← 프로젝트 목록</Link>
+      <Link className="project-detail-back" to={paths.projectStop(project.slug)}>← 경력 타임라인</Link>
       <header className="project-detail-header">
         <p className="project-detail-eyebrow">PROJECT CASE STUDY</p>
         <h1>{project.title}</h1>
@@ -110,7 +110,7 @@ function ProjectDetailPage() {
           ))}</ul>
         </div>
       </section>
-      <Link className="project-detail-back" to={paths.section("projects")}>← 프로젝트 목록으로 돌아가기</Link>
+      <Link className="project-detail-back" to={paths.home}>← 경력 타임라인으로 돌아가기</Link>
 
     </article>
   );

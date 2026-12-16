@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import InlineProjectArchitecture from "./InlineProjectArchitecture";
 import PosterHeading from "./posters/PosterHeading";
 import ProjectRelatedPosts from "./ProjectRelatedPosts";
-import ProjectSummaryTable from "./ProjectSummaryTable";
 import ProjectDetailActions from "./ProjectDetailActions";
 import { paths } from "../routes";
 import abacusProjectDetails from "../data/abacusProjectDetails";
@@ -24,19 +23,11 @@ export default function AbacusProjectDetail({ project, showMobileBack = false })
 
   return (
     <article className="project-detail-page project-case-page">
-      <Link className="project-detail-back" to={paths.projectAnchor(project.slug)}>← 프로젝트 목록</Link>
+      <Link className="project-detail-back" to={paths.projectStop(project.slug)}>← 경력 타임라인</Link>
       <header className="project-detail-header">
-        <p className="project-detail-eyebrow">BILLING SERVICE · 운영 및 개선</p>
         <h1>{project.title}</h1>
-        <p>{project.description}</p>
-        <dl className="project-detail-meta">
-          <div><dt>소속</dt><dd>{project.affiliation}</dd></div>
-          <div><dt>기간</dt><dd>{project.period}</dd></div>
-          <div><dt>역할</dt><dd>{project.role}</dd></div>
-        </dl>
+        <p className="project-detail-meta-line">{project.affiliation} · {project.period} · {project.role}</p>
       </header>
-
-      <ProjectSummaryTable project={project} metrics={detail.metrics} />
 
       <section className="project-case-section" id="overview" aria-labelledby="overview-title">
         <p className="project-case-kicker">01 · OVERVIEW</p><h2 id="overview-title">{detail.overviewTitle}</h2>
@@ -57,7 +48,7 @@ export default function AbacusProjectDetail({ project, showMobileBack = false })
           const context = detail.cases[achievement.title];
           return <Fragment key={achievement.title}>
             {context.figureBefore && <InlineProjectArchitecture slug={project.slug} label={context.figureBefore.label} figureIds={context.figureBefore.figureIds} showHelp={false} />}
-            <article className="project-case-study">
+            <article className="project-case-study" id={`case-${index + 1}`}>
             <header><span>CASE 0{index + 1} · {context.label}</span><h3>{context.title}</h3></header>
             {context.figureInside && <InlineProjectArchitecture slug={project.slug} label={context.figureInside.label} figureIds={context.figureInside.figureIds} showHelp={false} />}
             <div className="project-case-step"><h4>발생한 문제</h4>{context.problem.map((line) => <p key={line}>{line}</p>)}</div>
@@ -71,10 +62,6 @@ export default function AbacusProjectDetail({ project, showMobileBack = false })
         })}</div>
       </section>
 
-      <section className="project-case-section" id="results" aria-labelledby="results-title">
-        <p className="project-case-kicker">04 · RESULTS</p><h2 id="results-title">결과 및 성과</h2>
-        <ul className="project-detail-results">{project.achievements.map((achievement) => <li key={achievement.title}><h3>{achievement.title}</h3><p>{achievement.result}</p></li>)}</ul>
-      </section>
       {showMobileBack && <ProjectDetailActions slug={project.slug} />}
     </article>
   );

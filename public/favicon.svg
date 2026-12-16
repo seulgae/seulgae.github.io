@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <title>gth 포트폴리오 아이콘</title>
+  <rect width="64" height="64" rx="14" fill="#000"/>
+  <path d="M45 22C42 18 37 16 32 16C23 16 16 23 16 32C16 41 23 48 32 48C38 48 43 46 47 42V33H36" stroke="#fff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="33" cy="33" r="5.5" fill="#000" stroke="#fff" stroke-width="3"/>
+</svg>

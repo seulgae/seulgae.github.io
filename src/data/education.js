@@ -11,6 +11,11 @@ const education = [
     period: "2022.09 - 2022.11",
     summary: "Full-Stack Web Development Bootcamp 과정",
     curriculum: ["JAVA(JDK 11), ORACLE(11c), React.js, Spring Boot(2.x.x)"],
+    reference: {
+      label: "LG CNS 협력사 상생 교육 소개",
+      href: "https://www.lg.co.kr/media/release/3933",
+      logo: "/portfolio-evidence/lg-cns.png",
+    },
   },
   {
     id: "ezen-academy",

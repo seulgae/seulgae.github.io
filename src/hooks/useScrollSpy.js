@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { getHashTarget } from "../utils/text";
 import { isSideProjectAnchor } from "../data/sideProjects";
+import { paths } from "../routes";
 
 const SYNC_EVENT = "portfolio:section-change";
 
@@ -120,7 +121,7 @@ export function useScrollSpy(sectionIds, enabled = true) {
     );
 
     if (sectionId === "about") {
-      window.history.replaceState(null, "", "/");
+      window.history.replaceState(null, "", paths.section("about"));
       if (typeof window.scrollTo === "function") {
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
@@ -129,7 +130,7 @@ export function useScrollSpy(sectionIds, enabled = true) {
 
     const target = document.getElementById(sectionId);
     if (target) {
-      window.history.replaceState(null, "", `/#${sectionId}`);
+      window.history.replaceState(null, "", paths.section(sectionId));
       if (typeof target.scrollIntoView === "function") {
         target.scrollIntoView({ behavior: "smooth", block: "start" });
       }

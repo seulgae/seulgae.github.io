@@ -1,6 +1,5 @@
 # https://www.robotstxt.org/robotstxt.html
 User-agent: *
 # Keep award documents and the resume portrait out of search crawling.
-Disallow: /ABACUS.jpg
-Disallow: /UCAMP.jpg
 Disallow: /resume-portrait.jpg
+Disallow: /portfolio-evidence/

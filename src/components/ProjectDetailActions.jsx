@@ -15,7 +15,7 @@ export default function ProjectDetailActions({ slug }) {
   const navigate = useNavigate();
   const goBack = () => {
     if (window.history.state?.idx > 0) navigate(-1);
-    else navigate(slug === sideProjectsSlug ? paths.section(slug) : paths.projectAnchor(slug));
+    else navigate(slug === sideProjectsSlug ? paths.section(slug) : paths.projectStop(slug));
   };
   return (
     <div className="project-detail-actions">

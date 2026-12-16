@@ -5,7 +5,7 @@ import profile from "../data/profile";
 import projects from "../data/projects";
 import education from "../data/education";
 import awards from "../data/awards";
-import { useVisibleLicenses } from "../hooks/useVisibleLicenses";
+import licenses from "../data/licenses";
 import { assetUrl } from "../utils/text";
 import { paths } from "../routes";
 import "../styles/resume.css";
@@ -94,7 +94,6 @@ function CareerHeader() {
  * @returns {import("react").ReactElement} 렌더링할 화면 요소
  */
 function ResumePage({ careerOnly = false }) {
-  const licenses = useVisibleLicenses();
   const cover = profile.resumeCover;
   const [printMode, setPrintMode] = useState("color");
 

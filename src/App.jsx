@@ -15,6 +15,9 @@ import Footer from "./components/Footer";
 import BottomNav from "./components/BottomNav";
 import ThemeProvider from "./components/ThemeProvider";
 import HomePage from "./pages/HomePage";
+import ResumeLayout from "./components/route/ResumeLayout";
+import RouteDetailLayout from "./components/route/RouteDetailLayout";
+import OldHomePage from "./pages/old/OldHomePage";
 import NotFoundPage from "./pages/NotFoundPage";
 import { legacyRedirects, paths, portfolioSections } from "./routes";
 import { useScrollSpy } from "./hooks/useScrollSpy";
@@ -50,12 +53,22 @@ function App() {
           {/* 메인 포트폴리오 공간 (/ 원페이지 포스터 스트림 + /resume 인쇄용 이력서) */}
           {/* 릴리스는 헤더·푸터 없이 원이 중심인 단독 화면 */}
           <Route path={paths.release} element={<ReleasePage />} />
+          {/* 개편 중인 새 홈: 흑백 버스 노선 화면 (헤더·푸터 없이 단독) */}
+          <Route path={paths.home} element={<HomePage />} />
 
-          <Route element={<PortfolioLayout />}>
-            <Route path={paths.home} element={<HomePage />} />
+          {/* 프로젝트 상세도 새 홈과 같은 흑백 화면으로 표시 */}
+          <Route element={<RouteDetailLayout />}>
+            <Route path="/projects/:slug" element={<ProjectDetailPage />} />
+          </Route>
+
+          {/* 이력서·경력기술서: 새 홈과 같은 상단 바(로고는 새 홈으로) */}
+          <Route element={<ResumeLayout />}>
             <Route path={paths.resume} element={<ResumePage />} />
             <Route path={paths.resumeCareer} element={<ResumePage careerOnly />} />
-            <Route path="/projects/:slug" element={<ProjectDetailPage />} />
+          </Route>
+
+          <Route element={<PortfolioLayout />}>
+            <Route path={paths.old} element={<OldHomePage />} />
 
             {/* 통합 전 개별 메뉴 경로 및 옛 경로로 들어온 방문자를 해당 포스터 섹션으로 연결 */}
             {legacyRedirects.map((redirect) => (
@@ -146,7 +159,7 @@ function PortfolioLayout() {
   const sectionIds = useMemo(() => sections.map((section) => section.id), [sections]);
   const [activeSection, navigateToSection] = useScrollSpy(
     sectionIds,
-    location.pathname === paths.home,
+    location.pathname === paths.old,
   );
 
   return (

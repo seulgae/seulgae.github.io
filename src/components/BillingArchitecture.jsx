@@ -48,7 +48,7 @@ export default function BillingArchitecture({ expanded = false }) {
           <h4>운영에서 정합성을 확인하는 방법</h4>
           <div className="billing-columns">
             <div className="billing-dependency"><span className="billing-label">GW 모니터링 · 대사</span><h4>원천과 구독 데이터 비교</h4><p>same · mismatch · 재연동 대기</p><small>발행 누락 / 순서 역전 / 인코딩 초과 / 컬럼·매핑 누락으로 원인 구분</small></div>
-            <div className="billing-dependency"><span className="billing-label">일일 보고 체계</span><h4>오류 대응·일일 보고 체계 구축</h4><p>WhaTap 실패 패턴 분석 → 대응 매뉴얼·보정 스크립트 정비 → 파트별 일일 메일 공유</p><small>이상·특이 데이터 등 즉시 해결이 어려운 건은 별도 구분</small></div>
+            <div className="billing-dependency"><span className="billing-label">일일 보고</span><h4>오류 대응·일일 보고가 자리 잡도록 정비</h4><p>WhaTap 실패 패턴 분석 → 대응 매뉴얼·보정 스크립트 정비 → 파트별 일일 메일 공유</p><small>이상·특이 데이터 등 즉시 해결이 어려운 건은 별도 구분</small></div>
           </div>
         </div>
         <p className="billing-source">관련 기술 블로그<br />

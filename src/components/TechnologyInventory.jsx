@@ -85,8 +85,8 @@ const zones = Object.fromEntries(Object.entries(inventoryZones).map(([id, zone])
 const etcItems = [...iconCategoryOf.keys()].filter((name) => !placed.has(name));
 
 // 데스크톱 구조도와 모바일 표에서 같은 도구별 활용 설명을 사용합니다.
-function renderTechnology(name, usage) {
-  return <ProjectTechnologyItem key={name} name={name} category={iconCategoryOf.get(name)} detail={usage?.[name]} level={inventoryLevels[name]} />;
+function renderTechnology(name, usage, categories = iconCategoryOf) {
+  return <ProjectTechnologyItem key={name} name={name} category={categories.get(name)} detail={usage?.[name]} level={inventoryLevels[name]} />;
 }
 
 /**
@@ -115,9 +115,9 @@ function LevelLegend() {
  * @param {string} [props.heading=h4] 영역 제목에 사용할 HTML 태그
  * @returns {import("react").ReactElement|null} 기술 영역 또는 등록된 항목이 없을 때 null
  */
-function Zone({ id, icon: Icon, heading: Heading = "h4" }) {
-  const zone = zones[id];
-  if (!zone.items.length) return null;
+function Zone({ id, icon: Icon, heading: Heading = "h4", zoneMap = zones, categories }) {
+  const zone = zoneMap[id];
+  if (!zone?.items.length) return null;
   return (
     <div className={`stack-zone stack-zone-${id}`}>
       {Icon && <Icon className="stack-symbol" aria-hidden="true" />}
@@ -125,10 +125,79 @@ function Zone({ id, icon: Icon, heading: Heading = "h4" }) {
         <Heading>{zone.label}</Heading>
         {zone.detail && <p>{zone.detail}</p>}
         <ul className={zone.usage ? "project-technology-items stack-usage-list" : "project-technology-items"}>
-          {zone.items.map((name) => renderTechnology(name, zone.usage))}
+          {zone.items.map((name) => renderTechnology(name, zone.usage, categories))}
         </ul>
       </div>
     </div>
+  );
+}
+
+function StackTopology({ zoneMap = zones, categories, entry = "client", entryLabel = "HTTP 요청" }) {
+  const zoneProps = { zoneMap, categories };
+  const targets = ["storage", "cache", "messaging"].filter((id) => id !== entry && zoneMap[id]?.items.length);
+
+  return (
+    <div className="stack-topology">
+      {entry && <Zone id={entry} icon={entry === "client" ? FiMonitor : FiShare2} {...zoneProps} />}
+      {entry && <span className="stack-http">{entryLabel}</span>}
+      <div className="stack-host">
+        <Zone id="application" icon={FiCpu} {...zoneProps} />
+        <Zone id="server" icon={FiServer} {...zoneProps} />
+      </div>
+      {targets.length > 0 && (
+        <div className="stack-targets" aria-label="애플리케이션의 데이터 처리와 외부 연계">
+          {targets.map((id) => (
+            <Zone key={id} id={id} icon={{ storage: FiDatabase, cache: FiLayers, messaging: FiShare2 }[id]} {...zoneProps} />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+export function ProjectStackInventory({ project }) {
+  const groups = groupProjectTechnologies(project.skills);
+  const categories = new Map(groups.flatMap(({ id, items }) => items.map((name) => [name, id])));
+  const itemsOf = (id) => groups.find((group) => group.id === id)?.items ?? [];
+  const databases = itemsOf("database");
+  const tools = itemsOf("tools");
+  const vcs = tools.filter((name) => inventoryZones.vcs.items.includes(name));
+  const build = tools.filter((name) => inventoryZones.build.items.includes(name));
+  const deploy = tools.filter((name) => inventoryZones.deploy.items.includes(name));
+  const zoneItems = {
+    client: itemsOf("frontend"), application: itemsOf("backend"), server: itemsOf("runtime"),
+    storage: databases.filter((name) => !/^Redis\b/i.test(name)),
+    cache: databases.filter((name) => /^Redis\b/i.test(name)), messaging: itemsOf("messaging"),
+    vcs, build, deploy, analysis: itemsOf("quality"), monitoring: itemsOf("monitoring"), ai: itemsOf("ai"),
+    tools: tools.filter((name) => ![...vcs, ...build, ...deploy].includes(name)),
+  };
+  const zoneMap = Object.fromEntries(Object.entries(zoneItems).map(([id, items]) => [id, {
+    label: inventoryZones[id]?.label ?? "개발 도구",
+    detail: project.stackNotes?.[id],
+    usage: inventoryZones[id]?.usage,
+    items,
+  }]));
+  const entry = zoneItems.client.length ? "client" : zoneItems.messaging.length ? "messaging" : null;
+  const toolGroups = [
+    { title: "빌드와 개발", ids: ["vcs", "build", "deploy", "tools"] },
+    { title: "품질과 운영", ids: ["analysis", "monitoring"] },
+    { title: "AI 어시스트", ids: ["ai"] },
+  ];
+
+  return (
+    <section className="technology-inventory route-inventory" aria-label="사용 기술">
+      <div className="stack-blueprint">
+        <StackTopology zoneMap={zoneMap} categories={categories} entry={entry} entryLabel={entry === "messaging" ? "이벤트 구독" : "HTTP 요청"} />
+      </div>
+      <div className="stack-toolbelt">
+        {toolGroups.filter(({ ids }) => ids.some((id) => zoneItems[id].length)).map(({ title, ids }) => (
+          <section key={title}>
+            {ids[0] !== "ai" && <h4 className="route-tool-title">{title}</h4>}
+            {ids.map((id) => <Zone key={id} id={id} zoneMap={zoneMap} categories={categories} />)}
+          </section>
+        ))}
+      </div>
+    </section>
   );
 }
 
@@ -190,19 +259,7 @@ export default function TechnologyInventory() {
         <>
           <section className="stack-blueprint" aria-labelledby="stack-service-title">
             <h3 id="stack-service-title">보유 기술 아키텍처</h3>
-            <div className="stack-topology">
-              <Zone id="client" icon={FiMonitor} />
-              <span className="stack-http">HTTP 요청</span>
-              <div className="stack-host">
-                <Zone id="application" icon={FiCpu} />
-                <Zone id="server" icon={FiServer} />
-              </div>
-              <div className="stack-targets" aria-label="애플리케이션의 데이터 처리와 외부 연계">
-                <Zone id="storage" icon={FiDatabase} />
-                <Zone id="cache" icon={FiLayers} />
-                <Zone id="messaging" icon={FiShare2} />
-              </div>
-            </div>
+            <StackTopology />
             <LevelLegend />
           </section>
           <div className="stack-toolbelt">

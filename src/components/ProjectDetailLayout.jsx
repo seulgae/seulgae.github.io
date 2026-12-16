@@ -9,8 +9,7 @@ import { getHashTarget } from "../utils/text";
 
 const overview = { id: "overview", label: "프로젝트 소개" };
 const features = { id: "features", label: "주요 기능" };
-const results = { id: "results", label: "결과 및 성과" };
-const jeonseSections = [overview, features, { id: "architecture", label: "시스템 아키텍처" }, { id: "cases", label: "문제 해결 사례" }, results];
+const jeonseSections = [overview, features, { id: "architecture", label: "시스템 아키텍처" }, { id: "cases", label: "문제 해결 사례" }];
 const sideSections = [
   { id: "architecture", label: "공통 인프라 · 배포" },
   ...sideProjects.map(({ slug, shortTitle }) => ({ id: slug, label: shortTitle })),
@@ -20,7 +19,7 @@ const sectionsFor = (slug) => {
   if (slug === sideProjectsSlug) return sideSections;
   const detail = abacusProjectDetails[slug];
   const overviewSection = detail?.overviewTitle ? { ...overview, label: detail.overviewTitle } : overview;
-  return [overviewSection, features, { id: "architecture", label: detail?.navLabel ?? "시스템 구조·문제 해결 사례" }, results];
+  return [overviewSection, features, { id: "architecture", label: detail?.navLabel ?? "시스템 구조·문제 해결 사례" }];
 };
 
 /**
@@ -40,15 +39,15 @@ export default function ProjectDetailLayout({ slug, children }) {
   const lockUntil = useRef(0);
   const [isCompact, setIsCompact] = useState(() => window.matchMedia?.("(max-width: 1024px)").matches ?? false);
 
+  // 주소의 해시(#case-2, 사이드 프로젝트 슬러그 등)로 들어오면 해당 위치로 이동하고 목차를 맞춥니다.
   useEffect(() => {
-    if (slug !== sideProjectsSlug) return;
-    const id = getHashTarget(hash);
-    const target = sections.some((section) => section.id === id) && document.getElementById(id);
+    const target = hash && document.getElementById(getHashTarget(hash));
     if (!target) return;
+    const section = sections.find(({ id }) => document.getElementById(id)?.contains(target));
     lockUntil.current = Date.now() + 700;
-    setActive(id);
+    if (section) setActive(section.id);
     target.scrollIntoView?.({ block: "start" });
-  }, [hash, sections, slug]);
+  }, [hash, sections]);
 
   useEffect(() => {
     const query = window.matchMedia?.("(max-width: 1024px)");

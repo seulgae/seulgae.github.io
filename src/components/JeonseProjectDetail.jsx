@@ -1,26 +1,10 @@
 import { Link } from "react-router-dom";
-import { FiArrowUpRight } from "react-icons/fi";
 import InlineProjectArchitecture from "./InlineProjectArchitecture";
 import PosterHeading from "./posters/PosterHeading";
 import ProjectRelatedPosts from "./ProjectRelatedPosts";
-import ProjectSummaryTable from "./ProjectSummaryTable";
 import ProjectDetailActions from "./ProjectDetailActions";
 import { paths } from "../routes";
-
-const cases = [
-  {
-    title: "보안 취약점과 망간 연계 SQL 개선",
-    problem: ["CodeRay 검출 항목과 웹 취약점 점검에 대한 조치가 필요했습니다.", "코드를 수정한 뒤에도 기존 화면 동작과 망간 연계 데이터가 유지되는지 확인해야 했습니다."],
-  },
-  {
-    title: "53초가 걸리던 접수 목록 조회 개선",
-    problem: ["운영 행정망의 접수 목록 조회에 53초가 걸렸습니다.", "담당자가 업무 데이터를 확인할 때마다 대기 시간이 발생해 조회 성능 개선이 필요했습니다."],
-  },
-  {
-    title: "수동 서버 점검을 주기 수집 화면으로 전환",
-    problem: ["서버마다 접속해 사용량을 확인하고, 월말 보고 자료를 수기로 정리해야 했습니다.", "SSH 수집을 구현하는 과정에서는 JSch와 대상 서버 간 암호화 알고리즘 협상이 실패했습니다."],
-  },
-];
+import { jeonseCases as cases } from "../data/projectCases";
 
 const securityPostOrder = [
   "claude-assisted-security-remediation", "cwe-79-xss-remediation", "cwe-476-null-dereference",
@@ -41,26 +25,17 @@ const securityPostOrder = [
 export default function JeonseProjectDetail({ project, showMobileBack = false }) {
   return (
     <article className="project-detail-page project-case-page">
-      <Link className="project-detail-back" to={paths.projectAnchor(project.slug)}>← 프로젝트 목록</Link>
+      <Link className="project-detail-back" to={paths.projectStop(project.slug)}>← 경력 타임라인</Link>
       <header className="project-detail-header">
-        <p className="project-detail-eyebrow">PUBLIC SERVICE · 운영 및 개선</p>
         <h1>{project.title}</h1>
-        <p>피해자 지원 업무가 안정적으로 이어지도록 보안 취약점, 조회 지연과 반복 점검 업무를 개선했습니다.</p>
-        <dl className="project-detail-meta">
-          <div><dt>소속</dt><dd>{project.affiliation}</dd></div>
-          <div><dt>기간</dt><dd>{project.period}</dd></div>
-          <div><dt>역할</dt><dd>{project.role}</dd></div>
-        </dl>
+        <p className="project-detail-meta-line">{project.affiliation} · {project.period} · {project.role}</p>
       </header>
-
-      <ProjectSummaryTable project={project} metrics={[["SAST 검출", "358건 → 4건"], ["목록 조회", "53초 → 1초 미만"], ["서버 점검", "수동 → 4시간 주기 수집"]]} />
 
       <section className="project-case-section" id="overview" aria-labelledby="overview-title">
         <p className="project-case-kicker">01 · OVERVIEW</p><h2 id="overview-title">프로젝트 소개</h2>
         <p><strong>피해 신청부터 심의·의결, 결정문 발급과 진위확인까지 연결하는 공공 서비스입니다.</strong></p>
         <p>피해자는 온라인으로 신청하고 처리 현황과 결정 결과를 확인합니다.<br />행정기관은 접수된 피해 건을 조사·심의하고, 지원기관은 결정의 진위를 확인해 후속 지원에 활용합니다.</p>
         <p>이 시스템의 운영·유지보수를 담당하며 보안 점검 조치, 목록 조회 성능 개선과 서버 점검 자동화를 수행했습니다.</p>
-        <p className="project-case-preview-link">대민 서비스 공개 화면 <a href="https://jeonse.kgeop.go.kr/" target="_blank" rel="noopener noreferrer">서비스 바로가기 <FiArrowUpRight aria-hidden="true" /></a></p>
       </section>
 
       <section className="project-case-section" id="features" aria-labelledby="features-title">
@@ -98,7 +73,7 @@ export default function JeonseProjectDetail({ project, showMobileBack = false })
       <section className="project-case-section" id="cases" aria-labelledby="cases-title">
         <p className="project-case-kicker">04 · PROBLEM SOLVING</p><h2 id="cases-title">주요 문제 해결 사례</h2>
         <div className="project-case-studies">{project.achievements.slice(0, cases.length).map((achievement, index) => (
-          <article className="project-case-study" key={achievement.title}>
+          <article className="project-case-study" id={`case-${index + 1}`} key={achievement.title}>
             <header><span>CASE 0{index + 1}</span><h3>{cases[index].title}</h3></header>
             {achievement.architectureSlug && <InlineProjectArchitecture slug={achievement.architectureSlug} label={achievement.architectureLabel} figureIds={achievement.architectureFigures} showHelp={false} />}
             <div className="project-case-step"><h4>발생한 문제</h4>{cases[index].problem.map((line) => <p key={line}>{line}</p>)}</div>
@@ -112,10 +87,6 @@ export default function JeonseProjectDetail({ project, showMobileBack = false })
         ))}</div>
       </section>
 
-      <section className="project-case-section" id="results" aria-labelledby="results-title">
-        <p className="project-case-kicker">05 · RESULTS</p><h2 id="results-title">결과 및 성과</h2>
-        <ul className="project-detail-results">{project.achievements.map((achievement) => <li key={achievement.title}><h3>{achievement.title}</h3><p>{achievement.result}</p></li>)}</ul>
-      </section>
       {showMobileBack && <ProjectDetailActions slug={project.slug} />}
     </article>
   );

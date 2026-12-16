@@ -1,0 +1,765 @@
+.route-page {
+  --route-bg: #000;
+  --route-fg: #fff;
+  --route-muted: #8f8f8f;
+  --route-body: #bdbdbd;
+  --route-line: #2e2e2e;
+  --route-hair: #1c1c1c;
+  --route-x: 12px;
+  --route-gutter: 42px;
+  min-height: 100vh;
+  background: var(--route-bg);
+  color: var(--route-fg);
+  font-family: "Pretendard", "Inter", system-ui, -apple-system, sans-serif;
+}
+
+.route-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 8px clamp(16px, 4vw, 36px);
+  background: rgba(0, 0, 0, 0.9);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--route-hair);
+}
+
+.route-brand {
+  color: var(--route-fg);
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.route-brand span {
+  color: var(--route-muted);
+  font-weight: 500;
+}
+
+.route-topnav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+
+.route-page nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  color: var(--route-body);
+  font-size: 0.86rem;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.route-page nav a:hover {
+  color: var(--route-fg);
+  text-decoration: underline;
+  text-decoration-color: #666;
+  text-underline-offset: 5px;
+}
+
+.route-page :is(a, button):focus-visible {
+  outline: 2px solid var(--route-fg);
+  outline-offset: 4px;
+}
+
+.route-main {
+  max-width: 840px;
+  margin-inline: auto;
+  padding: clamp(24px, 4vw, 44px) clamp(16px, 4vw, 36px) 72px;
+}
+
+.route-title,
+.route-stop-title,
+.route-entry h3 {
+  margin: 0;
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.route-project-tasks {
+  margin: 8px 0 0;
+  padding-left: 17px;
+  color: var(--route-body);
+  font-size: 0.9rem;
+  line-height: 1.7;
+  word-break: keep-all;
+}
+
+.route-title {
+  margin-bottom: 20px;
+  font-size: clamp(1rem, 2.5vw, 1.65rem);
+  font-weight: 700;
+  line-height: 1.32;
+  letter-spacing: -0.035em;
+}
+
+.route-intro {
+  margin: clamp(12px, 4vw, 40px) 0 clamp(56px, 9vw, 88px) var(--route-gutter);
+}
+
+.route-intro-copy {
+  max-width: 60ch;
+  margin: 2px 0 0;
+  color: var(--route-body);
+  font-size: 0.95rem;
+  line-height: 1.75;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.route-intro > .route-intro-copy {
+  max-width: none;
+  font-size: 0.9rem;
+}
+
+.route-intro-topics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 28px 40px;
+  margin-top: clamp(32px, 5vw, 48px);
+}
+
+.route-intro-topics > div {
+  padding-top: 16px;
+  border-top: 1px solid var(--route-line);
+}
+
+.route-intro-label {
+  margin: 0 0 8px;
+  color: var(--route-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.route-intro-topics h2 {
+  margin: 0 0 6px;
+  font-size: 1.06rem;
+  font-weight: 650;
+  line-height: 1.45;
+  letter-spacing: -0.02em;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.route-intro-topics .route-intro-copy {
+  font-size: 0.9rem;
+}
+
+.route-stop-text,
+.route-entry-copy > p:not(.route-date) {
+  max-width: 60ch;
+  margin: 6px 0 0;
+  color: var(--route-body);
+  font-size: 0.92rem;
+  line-height: 1.75;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.route-stop:has(.route-stop-reference) {
+  --route-media-width: clamp(68px, 21vw, 96px);
+}
+
+.route-stop-head:has(> .route-stop-reference),
+.route-stop:has(.route-stop-reference) .route-entry:has(> .route-photo-thumb) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--route-media-width);
+  align-items: center;
+  gap: 6px clamp(16px, 4vw, 32px);
+  max-width: 34rem;
+}
+
+.route-stop-copy {
+  min-width: 0;
+}
+
+.route-stop-reference {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  color: var(--route-body);
+  font-size: 0.72rem;
+  text-underline-offset: 3px;
+}
+
+.route-stop-reference img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 24 / 11;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.route-line-wrap {
+  --route-progress: 0;
+  position: relative;
+  padding-left: var(--route-gutter);
+}
+
+.route-line {
+  position: absolute;
+  inset: 9px auto 22px var(--route-x);
+  width: 2px;
+  background: var(--route-line);
+  transform: translateX(-50%);
+}
+
+.route-line-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--route-fg);
+  transform: scaleY(var(--route-progress));
+  transform-origin: top;
+}
+
+.route-stop {
+  position: relative;
+  padding-bottom: clamp(40px, 7vw, 72px);
+  scroll-margin-top: 88px;
+}
+
+.route-dot,
+.route-end-mark {
+  position: absolute;
+  top: 5px;
+  left: calc(var(--route-x) - var(--route-gutter));
+  width: 10px;
+  height: 10px;
+  border: 2px solid #777;
+  border-radius: 50%;
+  background: var(--route-bg);
+  transform: translateX(-50%);
+  transition: background-color 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.route-contact-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 24px 0 0 var(--route-gutter);
+  padding-top: 20px;
+  border-top: 1px solid var(--route-line);
+  font-size: 0.82rem;
+}
+
+.route-contact-bar a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 5px 11px;
+  border: 1px solid var(--route-line);
+  border-radius: 999px;
+  color: var(--route-fg);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.route-contact-bar a:hover {
+  border-color: #666;
+  background: #111;
+}
+
+.route-contact-bar svg {
+  flex: none;
+}
+
+/* 페이지 맨 아래의 보조 자료 버튼. 연락처 버튼보다 한 단계 조용하게 둡니다. */
+.route-more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 28px 0 0 var(--route-gutter);
+}
+
+.route-page .route-more a {
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--route-line);
+  border-radius: 999px;
+  color: var(--route-body);
+  transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease;
+}
+
+.route-page .route-more a:hover {
+  border-color: #666;
+  background: #111;
+  color: var(--route-fg);
+  text-decoration: none;
+}
+
+.route-stop.is-visited .route-dot {
+  border-color: var(--route-fg);
+  background: var(--route-fg);
+}
+
+.route-stop[aria-current="location"] .route-dot {
+  box-shadow: 0 0 0 5px rgb(255 255 255 / 14%);
+}
+
+/* 스크롤 등장: 스크립트가 준비됐을 때만 숨기므로, 스크립트가 없으면 처음부터 모두 보입니다. */
+.route-page.is-reveal-ready .route-reveal {
+  transition: opacity 560ms ease, transform 560ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.route-page.is-reveal-ready .route-reveal:not(.is-revealed) {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.route-date {
+  margin: 0 0 4px;
+  color: var(--route-muted);
+  font-size: 0.76rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.route-stop-title {
+  font-size: clamp(1.25rem, 2.8vw, 1.55rem);
+  font-weight: 700;
+}
+
+/* 내용 없이 날짜만 있는 지점(퇴사 등)은 작게 눌러 회사 단위 지점과 구분합니다. */
+.route-stop:not(:has(.route-stop-text, .route-entries)) .route-stop-title {
+  color: var(--route-body);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.route-entries {
+  display: grid;
+  gap: clamp(28px, 4vw, 40px);
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.route-entry {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(12px, 3vw, 28px);
+}
+
+/* 회사 안의 세부 항목은 선 위에 작은 눈금으로 표시합니다. */
+.route-entry::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: calc(var(--route-x) - var(--route-gutter));
+  width: 6px;
+  height: 6px;
+  border: 1.5px solid #5c5c5c;
+  border-radius: 50%;
+  background: var(--route-bg);
+  transform: translateX(-50%);
+}
+
+.route-stop.is-visited .route-entry::before {
+  border-color: var(--route-muted);
+}
+
+.route-entry-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.route-entry:has(> .route-photo-thumb) {
+  align-items: center;
+  gap: clamp(20px, 4vw, 48px);
+}
+
+.route-entry:has(> .route-photo-thumb) .route-entry-copy {
+  flex: 0 1 auto;
+  max-width: 52ch;
+}
+
+.route-entry h3 {
+  font-size: 1.05rem;
+  font-weight: 650;
+}
+
+.route-inventory {
+  --surface-soft: #0b0b0b;
+  --surface: #141414;
+  --line: #2a2a2a;
+  --muted: #b6b6b6;
+  --accent-ink: #dedede;
+  --accent-rule: #747474;
+  --accent-wash: #1e1e1e;
+  --radius-block: 8px;
+  --radius-inner: 6px;
+  margin-top: 20px;
+}
+
+.route-inventory .stack-blueprint {
+  margin-top: 0;
+  padding: 16px;
+  border-color: var(--route-hair);
+  background: var(--surface-soft);
+}
+
+.route-inventory .stack-topology {
+  --branch: 18px;
+  grid-template-columns: minmax(0, .9fr) 62px minmax(0, 1.2fr) calc(2 * var(--branch)) minmax(0, 1fr);
+}
+
+.route-inventory .stack-http {
+  white-space: nowrap;
+}
+
+.route-inventory .stack-host {
+  grid-column: 3;
+  border-width: 1px;
+}
+
+.route-inventory .stack-zone {
+  overflow-wrap: anywhere;
+}
+
+.route-inventory .stack-symbol {
+  width: 22px;
+  height: 22px;
+  margin-bottom: 5px;
+}
+
+.route-inventory .stack-targets .stack-symbol {
+  flex-basis: 22px;
+  margin: 0;
+}
+
+.route-inventory .stack-toolbelt {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.route-inventory .stack-toolbelt section {
+  padding-top: 8px;
+}
+
+.route-inventory .route-tool-title {
+  margin: 0 0 4px;
+  font-size: 0.85rem;
+}
+
+.route-inventory .logo-apachekafka {
+  filter: invert(1);
+}
+
+.route-inventory :is(.logo-mysql, .logo-oracle, .logo-gradle, .logo-sonarqube) {
+  filter: brightness(1.6);
+}
+
+@container (min-width: 600px) and (max-width: 720px) {
+  .route-inventory .stack-topology {
+    display: grid;
+    align-items: center;
+  }
+
+  .route-inventory .stack-zone-client {
+    display: block;
+  }
+
+  .route-inventory .stack-http {
+    align-self: center;
+    margin-left: 0;
+    padding: 0 0 6px;
+    border-left: 0;
+    border-bottom: 2px solid var(--accent-rule);
+  }
+
+  .route-inventory .stack-http::after {
+    right: -4px;
+    bottom: -5px;
+    left: auto;
+    transform: none;
+  }
+
+  .route-inventory .stack-targets {
+    margin-left: 0;
+    padding: 0;
+    --branch: 18px;
+  }
+
+  .route-inventory .stack-targets::before {
+    top: 50%;
+    left: calc(-2 * var(--branch));
+    width: var(--branch);
+    height: 0;
+    border-top: 2px solid var(--accent-rule);
+    border-left: 0;
+  }
+
+  .route-inventory .stack-targets > .stack-zone:first-child::before {
+    top: 50%;
+  }
+}
+
+.route-achievements {
+  display: grid;
+  gap: 18px;
+  margin: 24px 0 16px;
+  padding: 2px 0 2px 16px;
+  border-left: 1px solid var(--route-line);
+  list-style: none;
+}
+
+.route-achievement h4 {
+  margin: 0;
+  color: var(--route-fg);
+  font-size: 0.95rem;
+  font-weight: 650;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+/* 상세에 사례 글이 있는 성과는 제목에서 해당 사례로 이동합니다. */
+.route-achievement h4 a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: #555;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+  transition: text-decoration-color 160ms ease;
+}
+
+.route-achievement h4 a:hover {
+  text-decoration-color: var(--route-fg);
+}
+
+.route-entry-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 36px;
+  color: var(--route-fg);
+  font-size: 0.86rem;
+  text-decoration: underline;
+  text-decoration-color: #555;
+  text-underline-offset: 5px;
+}
+
+.route-entry-link:hover {
+  text-decoration-color: var(--route-fg);
+}
+
+.route-achievement p {
+  max-width: 64ch;
+  margin: 4px 0 0;
+  color: var(--route-body);
+  font-size: 0.88rem;
+  line-height: 1.7;
+  word-break: keep-all;
+}
+
+.route-project-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid #555;
+  border-radius: 999px;
+  color: var(--route-fg);
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.route-project-link:hover {
+  border-color: var(--route-fg);
+  background: var(--route-fg);
+  color: var(--route-bg);
+}
+
+.route-photo-thumb {
+  flex: none;
+  width: clamp(64px, 22vw, 108px);
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #555;
+  border-radius: 4px;
+  background: var(--route-bg);
+  cursor: zoom-in;
+}
+
+.route-photo-thumb:hover {
+  border-color: var(--route-fg);
+}
+
+.route-photo-thumb-portrait {
+  width: clamp(50px, 15vw, 66px);
+}
+
+.route-stop:has(.route-stop-reference) .route-photo-thumb {
+  width: 100%;
+}
+
+.route-photo-thumb img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.route-photo-dialog {
+  max-width: calc(100vw - 32px);
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  border: 0;
+  background: #111;
+  color: var(--route-fg);
+}
+
+.route-photo-dialog::backdrop {
+  background: rgb(0 0 0 / 88%);
+}
+
+.route-photo-view button {
+  display: block;
+  min-height: 44px;
+  margin-left: auto;
+  padding: 0 16px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.route-photo-view button:focus-visible {
+  outline-offset: -4px;
+}
+
+.route-photo-view img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(1100px, calc(100vw - 32px));
+  max-height: calc(100dvh - 76px);
+}
+
+.route-entry .project-case-related {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 6px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.route-entry .project-case-related :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--route-fg);
+  font: inherit;
+  font-size: 0.83rem;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: #777;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.route-entry .project-case-related svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.route-end {
+  position: relative;
+  min-height: 32px;
+  padding-top: 8px;
+}
+
+.route-end-mark {
+  top: 22px;
+  border-color: var(--route-fg);
+  border-radius: 2px;
+}
+
+@media (max-width: 600px) {
+  .route-page {
+    --route-x: 10px;
+    --route-gutter: 30px;
+  }
+
+  .route-title {
+    text-wrap: balance;
+  }
+
+  .route-title br {
+    display: none;
+  }
+
+  .route-entry:has(> .route-photo-thumb) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 6px 16px;
+  }
+
+  .route-entry:has(> .route-photo-thumb) .route-entry-copy {
+    display: contents;
+  }
+
+  .route-entry:has(> .route-photo-thumb) .route-date {
+    margin: 0;
+  }
+
+  .route-entry:has(> .route-photo-thumb) .route-entry-copy > p:not(.route-date) {
+    grid-column: 1 / -1;
+    margin-top: 4px;
+  }
+
+  .route-photo-thumb {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .route-dot {
+    transition: none;
+  }
+
+  .route-line-fill {
+    transform: none;
+  }
+}
+
+/* 이력서 화면 위의 상단 바: 바 높이만 차지하고, 인쇄에서는 숨깁니다. */
+.route-page.route-resume-bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  min-height: 0;
+}
+
+@media print {
+  .route-page.route-resume-bar {
+    display: none;
+  }
+}

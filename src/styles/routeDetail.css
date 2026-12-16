@@ -1,0 +1,205 @@
+/*
+ * 프로젝트 상세를 새 홈(route.css)과 같은 흑백 팔레트로 맞춥니다.
+ * 기존 상세 스타일은 portfolio-dark 변수를 쓰므로, 여기서는 변수와 일부 색만 덮어씁니다.
+ */
+.route-detail.portfolio-dark {
+  color-scheme: dark;
+  --bg: #000;
+  --surface: #0b0b0b;
+  --surface-strong: #141414;
+  --surface-soft: #111;
+  --text: #fff;
+  --muted: #8f8f8f;
+  --line: #262626;
+  --line-soft: #1c1c1c;
+  --accent: #fff;
+  --accent-ink: #fff;
+  --accent-soft: rgb(255 255 255 / 6%);
+  --accent-wash: rgb(255 255 255 / 3%);
+  --accent-tint: rgb(255 255 255 / 8%);
+  --accent-border: rgb(255 255 255 / 18%);
+  --accent-rule: rgb(255 255 255 / 45%);
+  --header-height: 57px;
+  --header-bg: rgb(0 0 0 / 90%);
+  --header-border: var(--line);
+  --overlay: rgb(0 0 0 / 88%);
+  --overlay-panel: #111;
+  --overlay-ink: #fff;
+  --shadow: none;
+  --shadow-hover: none;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.route-detail.portfolio-dark :focus-visible {
+  outline-color: #fff;
+}
+
+.route-detail-main {
+  padding-bottom: 72px;
+}
+
+.route-detail .project-detail-layout {
+  width: min(76rem, 92vw);
+  margin-top: clamp(16px, 3vw, 36px);
+  gap: clamp(24px, 4vw, 56px);
+}
+
+/* 목차: 홈 타임라인처럼 왼쪽 선 위에서 현재 위치를 흰색으로 표시 */
+.route-detail .project-detail-sidebar {
+  padding-top: 8px;
+}
+
+.route-detail .project-detail-sidebar nav {
+  gap: 0;
+  border-left: 1px solid var(--line);
+}
+
+.route-detail .project-detail-sidebar a {
+  margin-left: -1px;
+  padding: 9px 12px;
+  border-radius: 0;
+  color: var(--muted);
+}
+
+.route-detail .project-detail-sidebar a:hover {
+  background: transparent;
+  color: var(--text);
+}
+
+.route-detail .project-detail-sidebar a[aria-current="location"] {
+  border-left-color: #fff;
+  background: transparent;
+  color: #fff;
+}
+
+.route-detail .project-detail-actions button {
+  border-color: #555;
+  border-radius: 999px;
+  background: transparent;
+  color: #fff;
+  font-weight: 600;
+}
+
+.route-detail .project-detail-actions button:hover {
+  border-color: #fff;
+  background: #fff;
+  color: #000;
+}
+
+@media screen {
+  .route-detail.portfolio-dark .project-case-page {
+    --detail-paper: transparent;
+    --detail-panel: #0b0b0b;
+    --detail-inset: #141414;
+    --detail-title: #fff;
+    --detail-copy: #bdbdbd;
+    --detail-label: #8f8f8f;
+    --detail-rule: #262626;
+    --detail-accent: #fff;
+    --detail-link-bg: #0b0b0b;
+    --detail-link-hover: #1a1a1a;
+    --detail-result: #0b0b0b;
+    --detail-result-ink: #fff;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .route-detail .project-case-page .project-detail-header {
+    padding-top: 8px;
+  }
+
+  .route-detail .project-case-page .project-detail-eyebrow,
+  .route-detail .project-case-page .project-case-kicker {
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+
+  .route-detail .project-case-page .project-detail-header h1 {
+    font-size: clamp(1.6rem, 3.4vw, 2.3rem);
+    font-weight: 700;
+    line-height: 1.32;
+  }
+
+  .route-detail .project-case-page .project-detail-meta-line {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+
+  /* 노선도의 성과 링크(#case-n)로 들어왔을 때: 상단 바 높이는 html의 scroll-padding-top이 이미 비워 둡니다. */
+  .route-detail .project-case-study {
+    scroll-margin-top: 8px;
+  }
+
+  .route-detail .project-detail-back {
+    color: var(--muted);
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .route-detail .project-detail-back:hover {
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+
+  .route-detail .project-case-page .project-case-section {
+    border-color: var(--line);
+  }
+
+  .route-detail .project-case-page .project-case-related a {
+    border-radius: 999px;
+    color: #fff;
+  }
+
+  .route-detail .project-case-related-featured > :first-child {
+    background: #111;
+  }
+
+  /* 구성도: 청록 강조를 흰색·회색 단계로 바꾸고, 재시도처럼 의미 있는 선 색만 남깁니다. */
+  .route-detail.portfolio-dark .project-inline-architecture .architecture-diagrams {
+    border-color: var(--line);
+    background: #070707;
+    color: #e6e6e6;
+  }
+
+  .route-detail.portfolio-dark .project-inline-architecture :is(.arch-figure, .arch-theme-event, .arch-theme-cloud, .arch-theme-public) {
+    --arch-color: #f2f2f2;
+    --arch-wash: #1c1c1c;
+  }
+
+  .route-detail.portfolio-dark .project-inline-architecture :is(.architecture-diagrams h4, .arch-reading-guide strong, .arch-tech, .arch-tool-groups h5, .arch-selection) {
+    color: #e6e6e6;
+  }
+
+  .route-detail.portfolio-dark .project-inline-architecture :is(.arch-intro, .arch-legend, .arch-help, .arch-reading-guide p, .arch-tool-groups p, .architecture-diagrams small, .arch-business-context > span) {
+    color: #9a9a9a;
+  }
+
+  .route-detail.portfolio-dark .project-inline-architecture .arch-scroll {
+    border-color: var(--line);
+    background: #000;
+  }
+
+  .route-detail.portfolio-dark .project-inline-architecture .arch-canvas pattern circle { fill: #1f1f1f; }
+  .route-detail.portfolio-dark .project-inline-architecture .arch-zone rect { fill: #0d0d0d; stroke: #3a3a3a; }
+  .route-detail.portfolio-dark .project-inline-architecture .arch-zone text { fill: #a6a6a6; }
+  .route-detail.portfolio-dark .project-inline-architecture .arch-node-bg { fill: #141414; stroke: #4a4a4a; }
+  .route-detail.portfolio-dark .project-inline-architecture .arch-node-title { fill: #fff; }
+  .route-detail.portfolio-dark .project-inline-architecture .arch-node-line { fill: #b0b0b0; }
+  .route-detail.portfolio-dark .project-inline-architecture .arch-glyph { stroke: #b0b0b0; }
+  .route-detail.portfolio-dark .project-inline-architecture .arch-edge text { fill: #c8c8c8; stroke: #000; }
+  .route-detail.portfolio-dark .project-inline-architecture .arch-edge.arch-lookup path { stroke: #9a9a9a; }
+  .route-detail.portfolio-dark .project-inline-architecture .arch-arrowhead.arch-lookup { fill: #9a9a9a; }
+  .route-detail.portfolio-dark .project-inline-architecture .arch-reading-guide li { border-color: var(--line); }
+  .route-detail.portfolio-dark .project-inline-architecture .arch-business-context { background: #141414; }
+}
+
+@media (max-width: 1024px) {
+  .route-detail .project-detail-layout {
+    width: min(76rem, 92vw);
+  }
+}

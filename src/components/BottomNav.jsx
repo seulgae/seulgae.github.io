@@ -29,7 +29,7 @@ const SECTION_ICONS = {
  */
 function BottomNav({ sections, activeSection, navigateToSection }) {
   const location = useLocation();
-  const isHome = location.pathname === paths.home;
+  const isHome = location.pathname === paths.old;
 
   const handleSectionClick = (event, sectionId) => {
     if (!isHome) {

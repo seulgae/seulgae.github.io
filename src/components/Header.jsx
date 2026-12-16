@@ -22,7 +22,7 @@ import "../styles/header.css";
 function Header({ sections, activeSection, navigateToSection, theme, toggleTheme }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
-  const isHome = location.pathname === paths.home;
+  const isHome = location.pathname === paths.old;
 
   const itemRefs = useRef({});
   const [cursorMetrics, setCursorMetrics] = useState(null);
@@ -94,7 +94,7 @@ function Header({ sections, activeSection, navigateToSection, theme, toggleTheme
     <header className="site-header">
       <div className="site-header-inner">
         <Link
-          to={paths.home}
+          to={paths.old}
           className="site-brand"
           aria-label="길태형 포트폴리오"
           onClick={(event) => handleSectionClick(event, "about")}

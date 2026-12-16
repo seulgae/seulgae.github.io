@@ -56,7 +56,7 @@
 
 ## 개인정보와 이미지
 
-- 공개 이미지는 `public/resume-portrait.jpg`(이력서 사진)와 UI 아이콘(`tech-logos/`, `favicon.ico`, `backend-mark.svg`)만 둡니다.
+- 공개 이미지에는 이력서 사진(`public/resume-portrait.jpg`), 수상 사진(`public/portfolio-evidence/`), 링크 미리보기 이미지(`og-image.png`)와 UI 아이콘이 있습니다. `robots.txt`는 이력서 사진과 수상 사진 경로의 검색 수집을 차단합니다.
 - 수상 문서·자격증·화면 캡처처럼 개인정보가 담길 수 있는 이미지는 올리지 않습니다. 2026-12-05에 기존 이미지를 지우고 저장소 이력에서도 제거했습니다.
 - 공유 미리보기 이미지(`og:image`)는 쓰지 않습니다.
 
