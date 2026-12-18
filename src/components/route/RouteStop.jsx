@@ -12,7 +12,6 @@ function RouteProject({ project }) {
 
   return (
     <>
-      <ProjectStackInventory project={project} />
       <ul className="route-achievements" aria-label="주요 성과">
         {project.achievements.map(({ title, routeSummary, result, relatedPosts, hideInRoute }, index) => !hideInRoute && (
           <li key={title} className="route-achievement">
@@ -41,9 +40,15 @@ function RouteProject({ project }) {
   );
 }
 
-function RoutePhoto({ image }) {
+function RoutePhoto({ image: { trimTop = 0, ...image } }) {
   const dialog = useRef(null);
   const thumbnail = useRef(null);
+  const picture = <img {...image} loading="lazy" decoding="async" />;
+  const content = trimTop > 0 ? (
+    <span className="route-photo-crop" style={{ "--route-photo-trim": `${-100 * trimTop / image.width}%` }}>
+      {picture}
+    </span>
+  ) : picture;
 
   return (
     <>
@@ -55,12 +60,12 @@ function RoutePhoto({ image }) {
         aria-haspopup="dialog"
         onClick={() => dialog.current.showModal()}
       >
-        <img {...image} loading="lazy" decoding="async" />
+        {content}
       </button>
       <dialog
         ref={dialog}
         className="route-photo-dialog"
-        aria-label="수상 사진 확대"
+        aria-label={`${image.alt} 확대 보기`}
         onClose={() => thumbnail.current?.focus()}
         onClick={(event) => {
           if (event.target === event.currentTarget) dialog.current.close();
@@ -68,14 +73,14 @@ function RoutePhoto({ image }) {
       >
         <div className="route-photo-view">
           <button type="button" onClick={() => dialog.current.close()}>닫기</button>
-          <img {...image} loading="lazy" decoding="async" />
+          {content}
         </div>
       </dialog>
     </>
   );
 }
 
-function RouteStop({ id, date, title, text, reference, entries, current, visited }) {
+function RouteStop({ id, date, title, text, reference, image, entries, current, visited }) {
   return (
     <section
       id={id}
@@ -97,6 +102,7 @@ function RouteStop({ id, date, title, text, reference, entries, current, visited
               <span>교육 기사 ↗</span>
             </a>
           )}
+          {image && <RoutePhoto image={image} />}
         </div>
         {entries && (
           <ol className="route-entries">
@@ -116,6 +122,7 @@ function RouteStop({ id, date, title, text, reference, entries, current, visited
                       {entry.link.label}<FiArrowUpRight aria-hidden="true" />
                     </a>
                   )}
+                  {(entry.stack || entry.project) && <ProjectStackInventory stack={entry.stack ?? entry.project} />}
                   {entry.project && <RouteProject project={entry.project} />}
                 </div>
                 {entry.image && <RoutePhoto image={entry.image} />}

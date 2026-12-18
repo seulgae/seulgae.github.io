@@ -4,6 +4,7 @@ import InlineProjectArchitecture from "./InlineProjectArchitecture";
 import PosterHeading from "./posters/PosterHeading";
 import ProjectRelatedPosts from "./ProjectRelatedPosts";
 import ProjectDetailActions from "./ProjectDetailActions";
+import { ProjectStackInventory } from "./TechnologyInventory";
 import { paths } from "../routes";
 import abacusProjectDetails from "../data/abacusProjectDetails";
 
@@ -43,7 +44,10 @@ export default function AbacusProjectDetail({ project, showMobileBack = false })
 
       <section className="project-case-section" id="architecture" aria-labelledby="architecture-title">
         <p className="project-case-kicker">03 · ARCHITECTURE</p>
-        <div className="project-case-section-heading"><PosterHeading titleId="architecture-title" title={detail.sectionTitle} helpText="구성 요소를 누르면 연결된 흐름과 역할을 볼 수 있습니다. 모바일에서는 구성 요소와 연결 흐름을 세로로 확인할 수 있습니다." /></div>
+        <div className="project-case-section-heading">
+          <PosterHeading titleId="architecture-title" title={detail.sectionTitle} helpText={detail.showStack ? undefined : "구성 요소를 누르면 연결된 흐름과 역할을 볼 수 있습니다. 모바일에서는 구성 요소와 연결 흐름을 세로로 확인할 수 있습니다."} />
+        </div>
+        {detail.showStack && <ProjectStackInventory stack={project} />}
         <div className="project-case-studies" id="cases">{project.achievements.map((achievement, index) => {
           const context = detail.cases[achievement.title];
           return <Fragment key={achievement.title}>
@@ -52,10 +56,17 @@ export default function AbacusProjectDetail({ project, showMobileBack = false })
             <header><span>CASE 0{index + 1} · {context.label}</span><h3>{context.title}</h3></header>
             {context.figureInside && <InlineProjectArchitecture slug={project.slug} label={context.figureInside.label} figureIds={context.figureInside.figureIds} showHelp={false} />}
             <div className="project-case-step"><h4>발생한 문제</h4>{context.problem.map((line) => <p key={line}>{line}</p>)}</div>
+            {context.rationale && (
+              <div className="project-case-step"><h4>Chunk 방식을 선택한 이유</h4><p>{context.rationale}</p></div>
+            )}
             <div className="project-case-step"><h4>해결 과정</h4>
               <ProjectRelatedPosts layout="actions" posts={achievement.relatedPosts} />
               {context.actions.map((line) => <p key={line}>{line}</p>)}
             </div>
+            {context.FlowComparison && <context.FlowComparison />}
+            {context.recovery && (
+              <div className="project-case-step"><h4>운영 배치 실행과 재처리</h4><p>{context.recovery}</p></div>
+            )}
             {context.note && <p className="project-case-note">{context.note}</p>}
             <div className="project-case-outcome"><h4>개선 결과</h4><p>{achievement.result}</p></div>
           </article></Fragment>;

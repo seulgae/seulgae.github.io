@@ -20,7 +20,8 @@ import SyncStaticQueryDoc from "../release-docs/SyncStaticQueryDoc";
 import RemediationVerificationDoc from "../release-docs/RemediationVerificationDoc";
 import CubridIndexTuningDoc from "../release-docs/CubridIndexTuningDoc";
 import ServerMonitoringSshDoc from "../release-docs/ServerMonitoringSshDoc";
-export const releaseGroups = ["전세사기 지원관리시스템", "LGU+ 빌링 GW", "CloudXper 고도화", "기업 면접 준비"];
+import VColoringBillingChunkDoc from "../release-docs/VColoringBillingChunkDoc";
+export const releaseGroups = ["전세사기 지원관리시스템", "LGU+ 빌링 GW", "CloudXper 고도화", "LG U+ 빌링·청구", "기업 면접 준비"];
 
 const releases = [
   {
@@ -113,6 +114,15 @@ const releases = [
     summary: "월말 수기 서버 점검을 WAS의 SSH 4시간 주기 수집 화면으로 자동화하고, 운영 WEB 서버와의 암호화 협상 실패를 MINA SSHD 교체로 푼 기록. 수집 구조도·단계별 구현 선택을 A4 3장으로 정리했습니다.",
     date: "2026-01-05",
     Component: ServerMonitoringSshDoc,
+  },
+  {
+    slug: "vcoloring-billing-chunk",
+    sources: ["vcoloring-billing-chunk"],
+    title: "대용량 CSV를 4개 유형으로 분류해 DB 적재를 자동화하다",
+    group: "LG U+ 빌링·청구",
+    summary: "단일 요금제의 과금 CSV를 처리하던 배치를 A·B·C·D 네 유형으로 확장했습니다. 약 10만 건 규모의 Chunk 처리와 JobPass 재실행 방식을 A4 2장에 정리했습니다.",
+    date: "2026-12-18",
+    Component: VColoringBillingChunkDoc,
   },
 ];
 

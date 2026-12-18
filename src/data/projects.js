@@ -226,6 +226,41 @@ const projects = [
   },
 ];
 
+// 새 홈에서 독립적으로 보여 주는 빌링·청구 업무 범위입니다.
+export const billingOperationsProject = {
+  slug: "lgu-billing-operations",
+  companyId: "abacus",
+  affiliation: "(주)애버커스 | 통신사업본부 빌링시스템팀",
+  title: "LG CNS 빌링 및 디지털 서비스 시스템 운영·개발",
+  shortTitle: "LG CNS 빌링 및 디지털 서비스 시스템 운영·개발",
+  period: "2022–2024",
+  role: "빌링·청구 API 및 배치 개발·운영",
+  mainTasks: [
+    "빌링·청구 시스템 및 API 개발·유지보수",
+    "Spring Batch 기반 청구 데이터 일괄 처리 및 리포팅 자동화 개발·운영",
+  ],
+  skills: [
+    { label: "화면 기술", value: "WebSquare" },
+    { label: "핵심 기술", value: "Java, Spring Boot(2.x.x), Spring Batch(4.x.x), MyBatis, Oracle" },
+    { label: "개발 환경", value: "Linux(CentOS)" },
+  ],
+  stackNotes: {
+    client: "유큐브 업무 화면",
+    application: "빌링·청구 API와 배치 처리",
+    storage: "청구 업무 데이터 적재",
+  },
+  achievements: [
+    {
+      title: "Spring Batch 단일 요금제 배치를 4개 유형으로 확장",
+      routeSummary: "CSV 분류·적재 자동화로 운영 업무 시간 단축",
+      result: "한 요금제 유형을 처리하던 배치를 A·B·C·D 네 유형에 대응하도록 확장했습니다. 운영자가 받은 CSV를 그대로 업로드하면 배치가 유형을 자동으로 분류해 DB에 적재하고, 실패 시 JobPass에서 마지막 적재 성공 지점 다음부터 이어서 처리할 수 있습니다.",
+      relatedPosts: [
+        { slug: "vcoloring-billing-chunk", label: "대용량 CSV 분류·적재 자동화" },
+      ],
+    },
+  ],
+};
+
 /** 소속 회사·부서 단위로 프로젝트를 묶어서 반환합니다. */
 export function getCareerGroups({ splitProjects = false } = {}) {
   const groups = [];
@@ -286,6 +321,7 @@ export function getCareerGroups({ splitProjects = false } = {}) {
 }
 
 export function findProjectBySlug(slug) {
+  if (slug === billingOperationsProject.slug) return billingOperationsProject;
   return projects.find((project) => project.slug === slug);
 }
 

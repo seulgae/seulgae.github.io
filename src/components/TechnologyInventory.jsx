@@ -155,8 +155,8 @@ function StackTopology({ zoneMap = zones, categories, entry = "client", entryLab
   );
 }
 
-export function ProjectStackInventory({ project }) {
-  const groups = groupProjectTechnologies(project.skills);
+export function ProjectStackInventory({ stack: { skills, stackNotes, stackLabels } }) {
+  const groups = groupProjectTechnologies(skills);
   const categories = new Map(groups.flatMap(({ id, items }) => items.map((name) => [name, id])));
   const itemsOf = (id) => groups.find((group) => group.id === id)?.items ?? [];
   const databases = itemsOf("database");
@@ -172,8 +172,8 @@ export function ProjectStackInventory({ project }) {
     tools: tools.filter((name) => ![...vcs, ...build, ...deploy].includes(name)),
   };
   const zoneMap = Object.fromEntries(Object.entries(zoneItems).map(([id, items]) => [id, {
-    label: inventoryZones[id]?.label ?? "개발 도구",
-    detail: project.stackNotes?.[id],
+    label: stackLabels?.[id] ?? inventoryZones[id]?.label ?? "개발 도구",
+    detail: stackNotes?.[id],
     usage: inventoryZones[id]?.usage,
     items,
   }]));
@@ -182,21 +182,23 @@ export function ProjectStackInventory({ project }) {
     { title: "빌드와 개발", ids: ["vcs", "build", "deploy", "tools"] },
     { title: "품질과 운영", ids: ["analysis", "monitoring"] },
     { title: "AI 어시스트", ids: ["ai"] },
-  ];
+  ].filter(({ ids }) => ids.some((id) => zoneItems[id].length));
 
   return (
     <section className="technology-inventory route-inventory" aria-label="사용 기술">
       <div className="stack-blueprint">
         <StackTopology zoneMap={zoneMap} categories={categories} entry={entry} entryLabel={entry === "messaging" ? "이벤트 구독" : "HTTP 요청"} />
       </div>
-      <div className="stack-toolbelt">
-        {toolGroups.filter(({ ids }) => ids.some((id) => zoneItems[id].length)).map(({ title, ids }) => (
-          <section key={title}>
-            {ids[0] !== "ai" && <h4 className="route-tool-title">{title}</h4>}
-            {ids.map((id) => <Zone key={id} id={id} zoneMap={zoneMap} categories={categories} />)}
-          </section>
-        ))}
-      </div>
+      {toolGroups.length > 0 && (
+        <div className="stack-toolbelt">
+          {toolGroups.map(({ title, ids }) => (
+            <section key={title}>
+              {ids[0] !== "ai" && <h4 className="route-tool-title">{title}</h4>}
+              {ids.map((id) => <Zone key={id} id={id} zoneMap={zoneMap} categories={categories} />)}
+            </section>
+          ))}
+        </div>
+      )}
     </section>
   );
 }

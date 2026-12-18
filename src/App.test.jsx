@@ -2,7 +2,7 @@ import { act, fireEvent, render, screen, waitFor, within } from "@testing-librar
 import userEvent from "@testing-library/user-event";
 import { beforeEach, expect, test, vi } from "vitest";
 import App from "./App";
-import projects from "./data/projects";
+import projects, { billingOperationsProject } from "./data/projects";
 import sideProjects, { sideProjectInfrastructure } from "./data/sideProjects";
 import awards from "./data/awards";
 import education from "./data/education";
@@ -306,6 +306,32 @@ test("GW 상세 페이지는 해당 프로젝트의 성과와 아키텍처만 �
   expect(screen.queryByText("S · 상황")).not.toBeInTheDocument();
 });
 
+test("빌링·청구 상세는 배치 개선 사례와 노선도 복귀 링크를 표시한다", async () => {
+  const { slug, title, achievements } = billingOperationsProject;
+  await renderAt(paths.projectCase(slug, 0));
+  expect(screen.getByRole("heading", { level: 1, name: title })).toBeInTheDocument();
+  const cases = document.querySelectorAll(".project-case-study");
+  expect([...cases].map((item) => item.id)).toEqual(["case-1"]);
+  achievements.forEach(({ result }, index) => expect(cases[index]).toHaveTextContent(result));
+  expect(within(cases[0]).getByRole("heading", { name: "단일 요금제 CSV 배치를 4개 유형 분류·적재로 확장" })).toBeInTheDocument();
+  expect(within(cases[0]).getByRole("heading", { name: "Chunk 방식을 선택한 이유" })).toBeInTheDocument();
+  expect(within(cases[0]).getByRole("heading", { name: "운영 배치 실행과 재처리" })).toBeInTheDocument();
+  expect(cases[0]).toHaveTextContent("마지막으로 DB 적재가 완료된 Chunk 다음부터 처리");
+  expect(cases[0]).toHaveTextContent("기존 JSch 모듈의 SSH 연결과 SFTP 접근 흐름을 파악");
+  const billingComparison = within(cases[0]).getByRole("figure", { name: "파일 처리 배치 전환 전후 구조도" });
+  expect(within(billingComparison).getByRole("list", { name: "AS-IS · 단일 요금제 처리" })).toHaveTextContent("파일당 요금제 유형 하나");
+  expect(within(billingComparison).getByRole("list", { name: "TO-BE · 4개 요금제 유형 분류·적재" })).toHaveTextContent("A·B·C·D로 분류하고 적재 형식으로 변환");
+  expect(screen.getByRole("region", { name: "사용 기술" })).toHaveTextContent("Spring Batch");
+  expect(screen.getByRole("link", { name: "← 경력 타임라인" })).toHaveAttribute("href", paths.projectStop(slug));
+  await userEvent.click(within(cases[0]).getByRole("button", { name: "대용량 CSV 분류·적재 자동화" }));
+  const dialog = screen.getByRole("dialog", { name: "대용량 CSV를 4개 유형으로 분류해 DB 적재를 자동화하다" });
+  expect(dialog.querySelectorAll(".release-a4")).toHaveLength(2);
+  expect(within(dialog).getByRole("figure", { name: "파일 처리 배치 전환 전후 구조도" })).toBeInTheDocument();
+  expect(within(dialog).getByRole("heading", { name: /JobPass에서 실패한 배치 이어서 실행/ })).toBeInTheDocument();
+  expect(within(dialog).getByText(/이후 A·B·C·D 네 유형의 분류와 DB 적재는 배치가 수행/)).toBeInTheDocument();
+  expect(within(dialog).getByRole("button", { name: "PDF 인쇄" })).toBeInTheDocument();
+});
+
 test("CloudXper 상세 페이지는 플랫폼 성과와 아키텍처만 표시한다", async () => {
   await renderAt(paths.projectDetail("cloudxper-billing"));
   expect(screen.getByRole("heading", { level: 1, name: projects[2].title })).toBeInTheDocument();
@@ -499,33 +525,72 @@ test("새 홈(/)은 경력 노선을 시간순으로 보여주고 이력서와 �
   const stops = document.querySelectorAll(".route-stop");
   expect([...stops].map((stop) => stop.querySelector("h2").textContent)).toEqual([
     "LG CNS U-CAMP 36기", "애버커스 입사", "애버커스 퇴사", "SQLD 취득",
-    "마이크로 서비스 입사", "마이크로 서비스 퇴사", "개인 프로젝트", "정보처리기사 취득",
+    "마이크로 서비스 입사", "마이크로 서비스 퇴사", "정보처리기사 취득",
   ]);
   expect(stops[2]).toHaveTextContent("2025.05");
   expect(stops[3]).toHaveTextContent("2025.06.27");
-  expect(within(stops[3]).getByRole("heading", { name: "쿼리 최적화 학습" })).toBeInTheDocument();
+  const sqldPhoto = within(stops[3]).getByRole("button", { name: "제57회 SQLD 합격 결과 확대" });
+  expect(within(sqldPhoto).getByRole("img")).toHaveAttribute("src", "/portfolio-evidence/sqld-pass.png");
+  expect(within(stops[3]).queryByRole("heading", { name: "쿼리 최적화 학습" })).not.toBeInTheDocument();
   expect(stops[stops.length - 1]).toHaveTextContent("2026.12.18");
-  const sideStop = stops[stops.length - 2];
-  expect(sideStop).toHaveTextContent("개인 프로젝트");
-  expect(within(sideStop).getAllByRole("link", { name: /GitHub/ }).map((link) => link.getAttribute("href")))
-    .toEqual(["https://github.com/seulgae/seulgae-tech-lab", "https://github.com/seulgae/seulgae-odyssey"]);
+  const engineerPhoto = within(stops[stops.length - 1]).getByRole("button", { name: "정보처리기사 실기 합격 결과 확대" });
+  expect(within(engineerPhoto).getByRole("img")).toHaveAttribute("src", "/portfolio-evidence/information-processing-engineer-pass.png");
   expect(stops[0]).toHaveTextContent("애버커스 협력사 교육 · Java/Spring 팀 프로젝트");
   const ucampReference = within(stops[0]).getByRole("link", { name: "LG CNS 협력사 상생 교육 소개" });
   expect(ucampReference).toHaveAttribute("href", "https://www.lg.co.kr/media/release/3933");
   expect(ucampReference.querySelector("img")).toHaveAttribute("src", "/portfolio-evidence/lg-cns.png");
   expect(stops[1]).toHaveTextContent("U-CAMP 수료 후 통신사업본부 빌링시스템팀 합류");
-  const cloudSkills = within(screen.getByRole("heading", { name: "CloudXper 플랫폼 고도화" }).closest("li"))
-    .getByRole("region", { name: "사용 기술" });
+  const cloudEntry = screen.getByRole("heading", { name: "CloudXper 플랫폼 고도화" }).closest("li");
+  const cloudTasks = within(cloudEntry).getByRole("list", { name: "주요 업무" });
+  expect(within(cloudTasks).getAllByRole("listitem")).toHaveLength(2);
+  const cloudSkills = within(cloudEntry).getByRole("region", { name: "사용 기술" });
   expect(within(cloudSkills).getByRole("heading", { name: "데이터 저장소" }).closest(".stack-zone")).toHaveTextContent("MySQL");
   expect(within(cloudSkills).getByRole("heading", { name: "캐시" }).closest(".stack-zone")).toHaveTextContent("Redis");
   expect(cloudSkills).not.toHaveTextContent("Kafka");
-  const gwEntry = screen.getByRole("heading", { name: "LG CNS 빌링 및 디지털 서비스 시스템 운영·개발" }).closest("li");
+  const billingEntry = screen.getByRole("heading", { name: "LG CNS 빌링 및 디지털 서비스 시스템 운영·개발" }).closest("li");
+  const gwEntry = screen.getByRole("heading", { name: "LG U+ 빌링 GW 연동 운영" }).closest("li");
   const gwProject = within(gwEntry);
-  expect(gwEntry).toHaveTextContent("2022–2024");
-  expect(gwEntry.nextElementSibling).toHaveTextContent("CloudXper 플랫폼 고도화");
-  expect(within(gwProject.getByRole("list", { name: "주요 업무" })).getAllByRole("listitem")).toHaveLength(3);
+  expect(billingEntry).toHaveTextContent("2022–2024");
+  expect(billingEntry.nextElementSibling).toBe(cloudEntry);
+  const abacusAwardEntry = cloudEntry.nextElementSibling;
+  expect(abacusAwardEntry).toHaveTextContent("통신사업본부 우수사원");
+  expect(abacusAwardEntry.nextElementSibling).toBe(gwEntry);
+  const billingTasks = within(billingEntry).getByRole("list", { name: "주요 업무" });
+  expect(within(billingTasks).getAllByRole("listitem")).toHaveLength(2);
+  expect(billingTasks).toHaveTextContent("Spring Batch 기반 청구 데이터 일괄 처리 및 리포팅 자동화");
+  const billingAchievements = within(billingEntry).getByRole("list", { name: "주요 성과" });
+  expect(within(billingAchievements).getAllByRole("link").map((link) => link.getAttribute("href")))
+    .toEqual([paths.projectCase(billingOperationsProject.slug, 0)]);
+  expect(billingAchievements).toHaveTextContent("CSV 분류·적재 자동화로 운영 업무 시간 단축");
+  expect(await within(billingAchievements).findByRole("button", { name: "대용량 CSV 분류·적재 자동화" })).toBeInTheDocument();
+  expect(within(billingEntry).getByRole("link", { name: /프로젝트 상세 보기/ }))
+    .toHaveAttribute("href", paths.projectDetail(billingOperationsProject.slug));
+  const billingSkills = within(billingEntry).getByRole("region", { name: "사용 기술" });
+  const billingClient = within(billingSkills).getByRole("heading", { name: "화면", exact: true }).closest(".stack-zone");
+  expect(billingClient).toHaveTextContent("유큐브 업무 화면");
+  expect(billingClient).toHaveTextContent("WebSquare");
+  expect(billingSkills).toHaveTextContent("Spring Batch");
+  expect(billingSkills).toHaveTextContent("MyBatis");
+  const billingStorage = within(billingSkills).getByRole("heading", { name: "데이터 저장소" }).closest(".stack-zone");
+  expect(billingStorage).toHaveTextContent("Oracle");
+  expect(billingStorage).toHaveTextContent("청구 업무 데이터 적재");
+  expect(billingSkills).not.toHaveTextContent("Kafka");
+  expect(gwEntry.nextElementSibling).toBeNull();
+  expect(gwEntry.closest(".route-stop").nextElementSibling).toBe(stops[2]);
+  const gwTasks = gwProject.getByRole("list", { name: "주요 업무" });
+  expect(gwTasks).toHaveTextContent("Kafka 기반 GW 연동 시스템 모니터링");
+  expect(gwTasks).toHaveTextContent("Kafka 토픽 구독 및 발행 이벤트의 데이터 변환·매핑 로직 개발");
   const gwSkills = gwProject.getByRole("region", { name: "사용 기술" });
   expect(within(gwSkills).getByRole("heading", { name: "메시징" }).closest(".stack-zone")).toHaveTextContent("Kafka");
+  const gwStorage = within(gwSkills).getByRole("heading", { name: "데이터 저장소" }).closest(".stack-zone");
+  expect(gwStorage).toHaveTextContent("원천·응용 연동 데이터 DB");
+  expect(gwStorage).toHaveTextContent("Oracle");
+  expect(gwStorage).toHaveTextContent("MySQL");
+  const gwMetadata = within(gwSkills).getByRole("heading", { name: "연동 메타데이터" }).closest(".stack-zone");
+  expect(gwMetadata).toHaveTextContent("매핑 규칙과 연동 DB 형상");
+  expect(gwMetadata).toHaveTextContent("Redis");
+  expect(gwSkills).not.toHaveTextContent(/Spring Batch|MyBatis/);
+  expect(within(gwSkills).queryByRole("heading", { name: "캐시" })).not.toBeInTheDocument();
   expect(gwProject.getByRole("link", { name: "GW 연동 오류 분석 및 대응 체계 개선 사례 보기" }))
     .toHaveAttribute("href", paths.projectCase("lgu-billing-gw", 0));
   expect(within(within(stops[4]).getByRole("list", { name: "주요 업무" })).getAllByRole("listitem")).toHaveLength(3);

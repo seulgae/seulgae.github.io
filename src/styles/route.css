@@ -184,6 +184,18 @@
   min-width: 0;
 }
 
+.route-stop-head:has(> .route-photo-thumb) {
+  display: grid;
+  grid-template-columns: minmax(0, max-content) auto;
+  justify-content: start;
+  align-items: center;
+  gap: clamp(12px, 4vw, 24px);
+}
+
+.route-stop-head > .route-photo-thumb {
+  grid-area: 1 / 2;
+}
+
 .route-stop-reference {
   display: grid;
   justify-items: center;
@@ -416,7 +428,7 @@
 
 .route-inventory .stack-topology {
   --branch: 18px;
-  grid-template-columns: minmax(0, .9fr) 62px minmax(0, 1.2fr) calc(2 * var(--branch)) minmax(0, 1fr);
+  grid-template-columns: minmax(0, .9fr) 62px minmax(0, 1.2fr) calc(2 * var(--branch)) minmax(14rem, 1.35fr);
 }
 
 .route-inventory .stack-http {
@@ -441,6 +453,10 @@
 .route-inventory .stack-targets .stack-symbol {
   flex-basis: 22px;
   margin: 0;
+}
+
+.route-inventory .stack-targets > .stack-zone {
+  gap: 8px;
 }
 
 .route-inventory .stack-toolbelt {
@@ -615,6 +631,15 @@
   display: block;
   width: 100%;
   height: auto;
+}
+
+.route-photo-crop {
+  display: block;
+  overflow: hidden;
+}
+
+.route-photo-crop img {
+  margin-top: var(--route-photo-trim);
 }
 
 .route-photo-dialog {

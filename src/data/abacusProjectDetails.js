@@ -1,8 +1,39 @@
 // 애버커스 프로젝트 상세 화면(AbacusProjectDetail)의 프로젝트별 문장과 그림 배치.
 // 성과 제목·결과 문장은 projects.js의 achievements를 그대로 쓰고, cases의 키는 achievement.title과 같아야 한다.
-// cases[title]: { label, title, problem[], actions[], note?, figureBefore?, figureInside? }
+// cases[title]: { label, title, problem[], rationale?, actions[], recovery?, note?, figureBefore?, figureInside?, FlowComparison? }
 // figure: { label, figureIds } — figureBefore는 사례 카드 앞, figureInside는 사례 제목 아래에 그린다.
+import BillingBatchComparison from "../components/BillingBatchComparison";
+
 const abacusProjectDetails = {
+  "lgu-billing-operations": {
+    overviewTitle: "담당 시스템 소개",
+    sectionTitle: "시스템 구조 · 문제 해결 사례",
+    showStack: true,
+    overview: [
+      "빌링 시스템에서 CSV 데이터를 요금제 유형별로 분류하고 DB에 적재하는 배치를 개발했습니다.",
+    ],
+    features: [
+      { title: "CSV 분류·적재 배치", paragraphs: ["지정 SFTP 디렉터리의 CSV를 읽어 네 가지 유형으로 분류하고 DB에 적재합니다."] },
+    ],
+    cases: {
+      "Spring Batch 단일 요금제 배치를 4개 유형으로 확장": {
+        label: "2023.02–2023.03",
+        title: "단일 요금제 CSV 배치를 4개 유형 분류·적재로 확장",
+        FlowComparison: BillingBatchComparison,
+        problem: [
+          "기존에는 CSV 한 파일에 한 요금제 유형만 들어왔고, Tasklet도 그 요금제의 과금 데이터만 처리했습니다.",
+          "요금제가 A·B·C·D 네 유형으로 나뉘면서, 약 10만 건 규모로 기억하는 입력 데이터를 유형에 따라 분류하고 DB에 적재할 수 있도록 구조를 바꿔야 했습니다.",
+        ],
+        rationale: "조회 대상만 늘리면 한 Tasklet에 파일 읽기, 유형 분류, DB 적재가 계속 묶인다고 판단했습니다. 읽기·분류·적재를 분리하고, 파일 전체를 한 트랜잭션으로 처리하는 대신 일정 건수마다 기록·커밋할 수 있도록 Chunk 방식을 선택했습니다. 유형 규칙의 변경 범위를 분류 단계로 좁히고 DB 쓰기 단위도 제어할 수 있었습니다.",
+        actions: [
+          "기존 JSch 모듈의 SSH 연결과 SFTP 접근 흐름을 파악한 뒤, 지정 디렉터리에서 CSV를 찾아 읽는 로직을 개발했습니다.",
+          "ItemReader가 CSV 데이터를 읽고, ItemProcessor가 A·B·C·D 유형으로 분류해 적재 형식으로 변환하며, ItemWriter가 결과를 Chunk 단위로 DB에 기록하도록 구성했습니다.",
+          "유형별 처리 규칙은 DB의 REF 테이블로, 입력 파일 위치는 SFTP 경로 설정으로 관리했습니다.",
+        ],
+        recovery: "운영 배치의 실행과 재실행에는 JobPass를 사용했습니다. 실패 원인을 조치한 뒤 배치를 다시 실행하면, 마지막으로 DB 적재가 완료된 Chunk 다음부터 처리하도록 구성했습니다. 실패한 Chunk는 롤백되어 재처리 범위에 포함됩니다.",
+      },
+    },
+  },
   "lgu-billing-gw": {
     overviewTitle: "담당 시스템 소개",
     sectionTitle: "시스템 구조 · 문제 해결 사례",

@@ -57,7 +57,7 @@ export function groupProjectTechnologies(skills) {
       if (/AI/.test(group.label)) id = "ai";
       else if (/Kafka/i.test(token)) id = "messaging";
       else if (/^(Oracle|MySQL|CUBRID|Redis|PostgreSQL|Flyway)\b/i.test(token)) id = "database";
-      else if (/^(React|JSP|JSTL|JavaScript|jQuery|HTML|CSS|TypeScript|Phaser|Vite|Material UI)\b/i.test(token)) id = "frontend";
+      else if (/^(React|JSP|JSTL|JavaScript|jQuery|HTML|CSS|TypeScript|Phaser|Vite|Material UI|WebSquare)\b/i.test(token)) id = "frontend";
       else if (/^(Linux|Apache Tomcat|Tomcat|JBoss|Docker|nginx|Tailscale)\b/i.test(token)) id = "runtime";
       else if (/^(CodeRay|SonarQube)\b/i.test(token)) id = "quality";
       else if (/WhaTap|모니터링/i.test(token + group.label)) id = "monitoring";

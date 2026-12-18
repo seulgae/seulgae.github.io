@@ -41,12 +41,13 @@ function ProjectDetailPage() {
   if (sideProject) return <Navigate to={paths.sideProjectDetail(sideProject.slug)} replace />;
   if (isSideProjectGroup) return <ProjectDetailLayout key={slug} slug={slug}><SideProjectDetail /></ProjectDetailLayout>;
 
-  if (!project || !story) {
+  if (!project) {
     return <NotFoundPage message="요청한 프로젝트를 찾을 수 없습니다." />;
   }
 
   if (slug === "jeonse-support-system") return <ProjectDetailLayout key={slug} slug={slug}><JeonseProjectDetail project={project} /></ProjectDetailLayout>;
   if (project.companyId === "abacus") return <ProjectDetailLayout key={slug} slug={slug}><AbacusProjectDetail project={project} /></ProjectDetailLayout>;
+  if (!story) return <NotFoundPage message="요청한 프로젝트를 찾을 수 없습니다." />;
 
   return (
     <article className="project-detail-page">
