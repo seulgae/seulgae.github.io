@@ -1,23 +1,21 @@
 import { Fragment } from "react";
 import { Link } from "react-router-dom";
+import BillingBatchComparison from "./BillingBatchComparison";
 import InlineProjectArchitecture from "./InlineProjectArchitecture";
 import PosterHeading from "./posters/PosterHeading";
 import ProjectRelatedPosts from "./ProjectRelatedPosts";
 import ProjectDetailActions from "./ProjectDetailActions";
 import { ProjectStackInventory } from "./TechnologyInventory";
 import { paths } from "../routes";
+import { projectCases } from "../data/projects";
 import abacusProjectDetails from "../data/abacusProjectDetails";
 
 /**
  * 애버커스 프로젝트의 담당 업무, 아키텍처와 개선 결과를 표시합니다.
- * @author seulgae
- * @version 1.1, 프로젝트별 문장과 그림 배치를 데이터 파일로 분리
  * @see "../data/projects.js"
  * @see "../data/abacusProjectDetails.js"
- * @param {object} props 컴포넌트 속성
  * @param {object} props.project 프로젝트 정보
  * @param {boolean} [props.showMobileBack=false] 모바일 하단 뒤로가기 표시 여부
- * @returns {import("react").ReactElement} 렌더링할 화면 요소
  */
 export default function AbacusProjectDetail({ project, showMobileBack = false }) {
   const detail = abacusProjectDetails[project.slug];
@@ -48,9 +46,9 @@ export default function AbacusProjectDetail({ project, showMobileBack = false })
           <PosterHeading titleId="architecture-title" title={detail.sectionTitle} helpText={detail.showStack ? undefined : "구성 요소를 누르면 연결된 흐름과 역할을 볼 수 있습니다. 모바일에서는 구성 요소와 연결 흐름을 세로로 확인할 수 있습니다."} />
         </div>
         {detail.showStack && <ProjectStackInventory stack={project} />}
-        <div className="project-case-studies" id="cases">{project.achievements.map((achievement, index) => {
-          const context = detail.cases[achievement.title];
-          return <Fragment key={achievement.title}>
+        <div className="project-case-studies" id="cases">{projectCases(project).map((achievement, index) => {
+          const context = detail.cases[achievement.caseId];
+          return <Fragment key={achievement.caseId}>
             {context.figureBefore && <InlineProjectArchitecture slug={project.slug} label={context.figureBefore.label} figureIds={context.figureBefore.figureIds} showHelp={false} />}
             <article className="project-case-study" id={`case-${index + 1}`}>
             <header><span>CASE 0{index + 1} · {context.label}</span><h3>{context.title}</h3></header>
@@ -63,7 +61,7 @@ export default function AbacusProjectDetail({ project, showMobileBack = false })
               <ProjectRelatedPosts layout="actions" posts={achievement.relatedPosts} />
               {context.actions.map((line) => <p key={line}>{line}</p>)}
             </div>
-            {context.FlowComparison && <context.FlowComparison />}
+            {achievement.caseId === "billing-batch" && <BillingBatchComparison />}
             {context.recovery && (
               <div className="project-case-step"><h4>운영 배치 실행과 재처리</h4><p>{context.recovery}</p></div>
             )}

@@ -4,8 +4,6 @@
  *   1장: 개요·성과, 작업 흐름 8단계, 유형별 분류
  *   2장: 검증 4단계, 역할 구분, 결과를 읽는 법, 배운 점
  *
- * @author seulgae
- * @version 1.0, 블로그 글을 A4 문서로 재구성
  */
 import { Arrow, ArrowDefs, Box } from "./DocDiagram";
 

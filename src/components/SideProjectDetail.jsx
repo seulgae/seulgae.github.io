@@ -9,8 +9,6 @@ import { paths, sideProjectsSlug } from "../routes";
 
 /**
  * 서비스의 역할과 구현 결과를 표시하고 서비스 전용 구성도로 연결합니다.
- * @author seulgae
- * @version 1.0, 상세 화면에서 운영 서비스를 열고 닫는 체험 창 추가
  * @see "../data/sideProjects.js"
  * @param {object} props 서비스 상세 속성
  * @param {object} props.project 표시할 사이드 프로젝트
@@ -82,8 +80,6 @@ function SideProjectService({ project }) {
 
 /**
  * 공통 운영 구조를 한 번 설명하고 연구소와 오디세이의 상세 섹션을 함께 표시합니다.
- * @author seulgae
- * @version 1.0, 통합 상세 구성과 서비스 이름 표기 통일
  * @see "../data/sideProjects.js"
  * @param {object} props 상세 화면 속성
  * @param {boolean} [props.showMobileBack=false] 모바일 하단 탐색 버튼 표시 여부
@@ -92,7 +88,7 @@ function SideProjectService({ project }) {
 export default function SideProjectDetail({ showMobileBack = false }) {
   return (
     <article className="project-detail-page project-case-page side-project-detail">
-      <Link className="project-detail-back" to={paths.section(sideProjectsSlug)}>← 프로젝트 목록</Link>
+      <Link className="project-detail-back" to={paths.home}>← 경력 타임라인</Link>
       <header className="project-detail-header">
         <p className="project-detail-eyebrow">SIDE PROJECTS</p>
         <h1>{sideProjectInfrastructure.title}</h1>

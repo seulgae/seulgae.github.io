@@ -47,6 +47,8 @@ const homeStops = [
     id: "abacus",
     date: "2022.11",
     title: "애버커스 입사",
+    summaryTitle: "애버커스",
+    endId: "abacus-end",
     text: "U-CAMP 수료 후 통신사업본부 빌링시스템팀 합류",
     entries: [
       {
@@ -131,6 +133,8 @@ const homeStops = [
     id: "microservice",
     date: "2025.09",
     title: "마이크로 서비스 입사",
+    summaryTitle: "마이크로 서비스",
+    endId: "microservice-end",
     entries: [
       {
         title: "국토교통부 전세사기 피해자 지원관리시스템 운영·개발",
@@ -173,5 +177,6 @@ const homeStops = [
 
 export default homeStops.filter(({ hideInRoute }) => !hideInRoute).map((stop) => {
   const entries = stop.entries?.filter(({ hideInRoute }) => !hideInRoute);
-  return { ...stop, entries: entries?.length ? entries : undefined };
+  const endDate = stop.endId && homeStops.find(({ id }) => id === stop.endId)?.date;
+  return { ...stop, endDate, entries: entries?.length ? entries : undefined };
 });

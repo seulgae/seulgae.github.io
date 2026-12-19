@@ -24,13 +24,9 @@ const sectionsFor = (slug) => {
 
 /**
  * 프로젝트 종류별 목차를 만들고 스크롤 위치에 맞춰 활성 항목과 뒤로가기 위치를 조정합니다.
- * @author seulgae
- * @version 1.0, 사이드 프로젝트 통합 목차 및 직접 진입 위치 연결
  * @see "./ProjectDetailActions.jsx"
- * @param {object} props 컴포넌트 속성
  * @param {string} props.slug 프로젝트 주소 식별자
  * @param {import('react').ReactElement} props.children 상세 프로젝트 내용
- * @returns {import("react").ReactElement} 렌더링할 화면 요소
  */
 export default function ProjectDetailLayout({ slug, children }) {
   const sections = sectionsFor(slug);

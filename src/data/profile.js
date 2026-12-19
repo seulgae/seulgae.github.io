@@ -1,11 +1,6 @@
-// 인물 정보의 단일 출처(SSOT).
-// 포트폴리오 About 포스터와 출력용 이력서(/resume)가 모두 이 파일만 참조합니다.
-// 만 나이는 birthDate에서 계산하므로 해가 바뀌어도 손댈 필요가 없습니다.
-
 const profile = {
   name: "길태형",
   role: "Developer",
-  badge: "Operations · Performance · Architecture",
   birthDate: "1996-08-16",
   careerSummary: "약 3년 7개월",
   email: "r1605866@gmail.com",
@@ -20,7 +15,7 @@ const profile = {
       "반복 업무를 자동화하고 확보한 시간을 품질 개선과 예방 활동에 쓰는 일을 중요하게 생각합니다. 운영에서 쌓은 문제 해결 경험을 바탕으로 요구사항을 구체화하고 기능을 완성하며, 안정성과 확장성을 함께 고려하는 개발자로 성장하고자 합니다.",
     ],
     // 출력용 이력서(/resume) 1장의 TECH STACK 표입니다.
-    // 기술 항목은 About 기술 인벤토리(TechnologyInventory.jsx)와 같아야 합니다. 행 이름(Backend 등)과 묶는 방식은 이력서 전용입니다.
+    // 기술 항목은 홈 기술 인벤토리(data/technologyInventory.js)와 같아야 합니다. 행 이름(Backend 등)과 묶는 방식은 이력서 전용입니다.
     // 인벤토리 기술을 추가·삭제·이름 변경했다면 여기도 같이 고치세요. TechnologyInventory.test.jsx가 두 목록의 차이를 검사합니다.
     // 항목 구분자는 " · "입니다.
     techStack: [
@@ -38,28 +33,14 @@ const profile = {
     github: "https://github.com/seulgae",
     blog: "https://seulgae-lab.tail2fcf41.ts.net:10000",
   },
-  intro:
-    "성능·보안·데이터 정합성 문제를 개선하고, AI를 활용한 코드 분석과 검증을 수행해 왔습니다.\n기술적 근거를 바탕으로 동료들과 협업하며, 서비스의 성능과 안정성을 높이는 개발자로 성장하고자 합니다.\n\n운영 중 발생하는 문제를 로그와 데이터, 처리 흐름을 분석하고 개선해 왔습니다. 성능과 안정성 개선은 전후 지표를 통해 효과를 확인하며, 재발 방지를 위한 구조 개선과 기술적 근거를 중요하게 생각합니다.\n\n기존 시스템을 깊이 이해하고, 복잡한 기술적 문제를 근거에 기반해 해결하는 개발자로 성장하고자 합니다. 동료들과 기술적 판단을 검토하고 지식을 공유하며, 서비스 품질을 지속적으로 개선하는 핵심 엔지니어가 되는 것이 목표입니다.",
+  intro: {
+    background: [
+      "성능·보안·데이터 정합성 문제를 개선하고, AI를 활용한 코드 분석과 검증을 수행해 왔습니다.",
+      "기술적 근거를 바탕으로 동료들과 협업하며, 서비스의 성능과 안정성을 높이는 개발자로 성장하고자 합니다.",
+    ],
+    work: "운영 중 발생하는 문제를 로그와 데이터, 처리 흐름을 분석하고 개선해 왔습니다. 성능과 안정성 개선은 전후 지표를 통해 효과를 확인하며, 재발 방지를 위한 구조 개선과 기술적 근거를 중요하게 생각합니다.",
+    goal: "기존 시스템을 깊이 이해하고, 복잡한 기술적 문제를 근거에 기반해 해결하는 개발자로 성장하고자 합니다. 동료들과 기술적 판단을 검토하고 지식을 공유하며, 서비스 품질을 지속적으로 개선하는 핵심 엔지니어가 되는 것이 목표입니다.",
+  },
 };
-
-/** birthDate 기준 만 나이. 생일이 지나지 않았으면 1을 뺍니다. */
-export function getAge(today = new Date()) {
-  const birth = new Date(profile.birthDate);
-  let age = today.getFullYear() - birth.getFullYear();
-  const monthDiff = today.getMonth() - birth.getMonth();
-
-  if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birth.getDate())) {
-    age -= 1;
-  }
-
-  return age;
-}
-
-/** "1996년 8월 16일생 (만 29세)" 형태의 표기 */
-export function getBirthLabel(today = new Date()) {
-  const birth = new Date(profile.birthDate);
-
-  return `${birth.getFullYear()}년 ${birth.getMonth() + 1}월 ${birth.getDate()}일생 (만 ${getAge(today)}세)`;
-}
 
 export default profile;

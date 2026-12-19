@@ -6,8 +6,6 @@
  *   3장: DB·컬럼에서 확인할 것, 결과와 한계, 배운 점
  * 인코딩 오류 95%·신규 실패율 5% 미만은 원본 자료 확인 전이라 머리 성과로 올리지 않고 출처와 함께 표기합니다.
  *
- * @author seulgae
- * @version 1.0, 블로그 글을 A4 문서로 재구성
  */
 import { Arrow, ArrowDefs, Box, Cylinder } from "./DocDiagram";
 

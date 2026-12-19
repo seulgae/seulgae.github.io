@@ -5,10 +5,7 @@ import "../styles/architectureDiagrams.css";
 
 /**
  * 아키텍처 도구 이름과 등록된 로고를 표시합니다.
- * @author seulgae
- * @version 1.0, 화면 역할과 사용 방법 문서화
  * @see "ArchitectureDiagrams"
- * @param {object} props 컴포넌트 속성
  * @param {string} props.name 기술 이름
  * @param {string|null} props.logo 로고 파일 식별자
  * @returns {import("react").ReactElement} 기술 이름과 로고를 담은 요소
@@ -19,15 +16,11 @@ function Tech({ name, logo }) {
 
 /**
  * 구성도와 모바일 목록에 선택 상태를 공유하고 구성 요소의 역할과 확대 보기를 표시합니다.
- * @author seulgae
- * @version 1.0, 화면 역할과 사용 방법 문서화
  * @see "./MobileArchitecture.jsx"
- * @param {object} props 컴포넌트 속성
  * @param {object} props.figure 노드·연결·설명이 담긴 구성도
  * @param {string} props.theme 구성도 색상 테마
  * @param {boolean} props.expandable 확대 보기 제공 여부
  * @param {boolean} props.showHelp 조작 도움말 표시 여부
- * @returns {import("react").ReactElement} 렌더링할 화면 요소
  */
 function Diagram({ figure, theme, expandable, showHelp }) {
   const [selectedId, setSelectedId] = useState(null);
@@ -106,10 +99,7 @@ function Diagram({ figure, theme, expandable, showHelp }) {
 
 /**
  * 프로젝트 구성도를 조회하고 지정한 그림과 배경 설명을 표시합니다.
- * @author seulgae
- * @version 1.0, 화면 역할과 사용 방법 문서화
  * @see "../data/architectureDiagrams.js"
- * @param {object} props 컴포넌트 속성
  * @param {string} props.slug 프로젝트 주소 식별자
  * @param {boolean} [props.expandable=true] 확대 보기 제공 여부
  * @param {string[]} [props.figureIds] 표시할 구성도 ID 목록

@@ -5,8 +5,6 @@
  *   2장: JSch 암호화 협상 실패와 MINA SSHD 교체, SSH 단계별 구현 선택
  *   3장: 수집 명령과 파싱, 스케줄러 함정, 화면 조회, 배운 점
  *
- * @author seulgae
- * @version 1.0, 블로그 글을 A4 문서로 재구성
  */
 import { Arrow, ArrowDefs, Box, Cylinder } from "./DocDiagram";
 

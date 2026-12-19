@@ -4,64 +4,6 @@
   min-height: 100vh;
 }
 
-.app-main {
-  flex: 1 0 auto;
-  width: 100%;
-}
-
-/* 페이지 진입 애니메이션 — 나가는 애니메이션 없이 짧게, 콘텐츠 공백이 없도록. */
-.page-enter {
-  animation: page-enter 0.22s ease-out;
-}
-
-@keyframes page-enter {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .page-enter {
-    animation: none;
-  }
-}
-
-/* 모바일: 포트폴리오 전용 하단 탭바가 콘텐츠·푸터를 가리지 않도록 여백을 확보합니다. */
-@media (max-width: 768px) {
-  .portfolio-shell {
-    padding-bottom: calc(60px + env(safe-area-inset-bottom));
-  }
-}
-
-@media print {
-  .app-shell,
-  .app-main {
-    display: block;
-    min-height: 0;
-    height: auto;
-    overflow: visible;
-  }
-
-  .portfolio-shell {
-    padding-bottom: 0;
-  }
-
-  .page-enter {
-    animation: none;
-    transform: none;
-  }
-
-  .site-header,
-  .site-footer {
-    display: none !important;
-  }
-}
-
 .loading-status {
   margin: 48px auto;
   padding: 0 20px;

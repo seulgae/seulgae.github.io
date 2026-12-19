@@ -3,8 +3,8 @@
 개인 포트폴리오 사이트(`https://seulgae.github.io`)입니다. React + Vite로 만든 정적 웹 애플리케이션이며 GitHub Pages로 배포합니다.
 
 - **포트폴리오**: https://seulgae.github.io
-  - 포스터 컴포넌트(`About` · `Projects`)로 조립되는 원페이지 구조 (기술 인벤토리는 About 하단)
-  - 스크롤 위치에 따라 상단 헤더·모바일 하단바의 커서가 해당 섹션으로 이동 (Scrollspy)
+  - 홈에서 경력 노선도와 간단히 보기를 전환합니다. 노선도로 돌아오면 이전 스크롤 위치를 복원합니다.
+  - 기술 인벤토리는 간단히 보기에, 프로젝트별 기술 구성은 노선도에 표시합니다.
   - 프로젝트 상세(`/projects/:slug`): 소개·주요 기능·아키텍처·해결 과정
   - 해결 과정 버튼은 해당 릴리스 A4 문서를 화면 위 팝업으로 엽니다
 - **출력용 이력서**: https://seulgae.github.io/resume
@@ -21,7 +21,7 @@
 
 | 설정 | 값 | 설명 |
 | --- | --- | --- |
-| `sideProjects` | `"ON"` / `"OFF"` | 사이드 프로젝트 카드·메뉴·상세 페이지 공개 여부 |
+| `sideProjects` | `"ON"` / `"OFF"` | 사이드 프로젝트 상세 페이지 공개 여부. 홈 노출은 homeStops.js의 hideInRoute도 확인 |
 | `techBlogUrl` | 주소 | 프로젝트 화면의 글 링크가 연결되는 기술 블로그 주소 |
 
 ## 릴리스(Release) 문서
@@ -114,29 +114,29 @@ npm run build
 npm run preview
 ```
 
-## 디렉터리 구조
+## 수정할 파일 찾기
 
-```text
-.github/workflows/pages.yml    테스트·빌드·GitHub Pages 자동 배포
-public/                        이력서 사진, 기술 로고 아이콘, robots.txt
-src/
-  siteConfig.js               사이드 프로젝트 공개 여부, 기술 블로그 주소
-  routes.js                   경로·포스터 섹션(About·Projects)·옛 주소 리다이렉트 정의
-  data/                       콘텐츠 단일 출처(profile, projects, education, awards, licenses, releases 등)
-  release-docs/               릴리스 A4 문서 컴포넌트
-  components/
-    posters/                  원페이지 포트폴리오 포스터
-      AboutPoster.jsx         인사말·일하는 방식·개발 방향·기술 인벤토리
-      ProjectsPoster.jsx      프로젝트별 요약 성과와 상세 페이지 연결
-      SideProjectsPoster.jsx  사이드 프로젝트 (siteConfig.sideProjects가 ON일 때)
-    Header.jsx / BottomNav.jsx / Footer.jsx       포트폴리오 셸 (스크롤 스파이 커서)
-    ArchitectureDiagrams.jsx / ProjectArchitecture.jsx / BillingArchitecture.jsx
-    ProjectRelatedPosts.jsx   해결 과정 버튼 (릴리스 문서 팝업 또는 기술 블로그 링크)
-    ReleaseModal.jsx          릴리스 문서 팝업
-    TechnologyInventory.jsx   About의 분야별 기술 아이콘 인벤토리
-  pages/
-    HomePage.jsx              포스터 조립
-    ProjectDetailPage.jsx     프로젝트별 소개·기능·아키텍처·해결 과정
-    ResumePage.jsx            A4 출력용 이력서
-    ReleasePage.jsx           릴리스 문서를 원 위 종이로 보여주는 화면
-```
+아래 경로는 `src/` 기준입니다.
+
+| 수정할 내용 | 파일 |
+| --- | --- |
+| 소개 문단과 인쇄 표지 문구 | `data/profile.js`의 `intro`, `resumeCover` |
+| 노선 순서, 날짜, 사진, 프로젝트 표시 제목 | `data/homeStops.js` |
+| 프로젝트별 업무, 기술, 성과 | `data/projects.js` |
+| 전세사기 지원 시스템과 애버커스 상세 사례 | `data/projectCases.js`, `data/abacusProjectDetails.js` |
+| 기술 인벤토리 항목과 표시 순서 | `data/technologyInventory.js` |
+| 기술 분야 분류와 구조도 구성 | `utils/projectTechnologies.js`, `utils/technologyInventory.js` |
+| 노선도와 간단히 보기 화면 | `pages/HomePage.jsx`, `components/route/` |
+| 보기 전환 애니메이션과 스크롤 복원 | `hooks/useRouteView.js` |
+| 노선 진행률과 항목 표시 | `hooks/useRouteProgress.js` |
+| 인쇄 모드와 페이지별 프로젝트 배치 | `pages/ResumePage.jsx` |
+| 표지, 경력, 수상·자격·학력 | `components/resume/` |
+| 주소와 이전 링크 연결 | `routes.js` |
+
+### 성과를 수정할 때
+
+- 공통 결과는 `result`에 작성합니다. 노선도만 짧게 쓰려면 `routeSummary`, 간단히 보기만 짧게 쓰려면 `compactSummary`를 지정합니다. 생략하면 각 화면에서 `result`를 사용합니다.
+- 제목은 `title`만 수정합니다. 상세 사례는 고정된 `caseId`로 연결합니다. 새 사례를 추가할 때는 해당 상세 데이터에도 같은 키를 등록합니다.
+- 빌링 배치 프로젝트는 `billingOperationsProject`에 있습니다. 노선도·간단히 보기·상세 화면에서 사용하며 출력용 프로젝트 배열에서는 제외합니다.
+- 상세 링크의 `#case-1` 등은 사례가 있는 성과의 표시 순서입니다. 순서를 바꿀 때는 이미 공유한 링크가 가리키는 사례도 확인합니다.
+- 기술 목록을 바꾸면 `profile.js`의 `resumeCover.techStack`도 확인합니다. `npm test`에서 인벤토리와 출력용 기술 목록이 일치하는지 검사합니다.

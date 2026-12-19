@@ -5,8 +5,6 @@
  *   2장: AS-IS 범용 ${} 조립의 위험, TO-BE 테이블별 정적 statement와 statement id 화이트리스트
  *   3장: 대상 목록 누락 사고와 수습, 잘한 점·아쉬운 점, 배운 점
  *
- * @author seulgae
- * @version 1.0, 블로그 글을 A4 문서로 재구성
  */
 import { Arrow, ArrowDefs, Box, Cylinder, Diamond } from "./DocDiagram";
 

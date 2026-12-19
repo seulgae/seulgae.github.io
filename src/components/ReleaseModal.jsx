@@ -6,8 +6,6 @@
  *   - 오른쪽 위 PDF 인쇄: 브라우저 인쇄 창을 열어 A4 종이만 쪽마다 인쇄·PDF 저장합니다. (releaseDoc.css 인쇄 규칙)
  *   - 닫기: 닫기 버튼, 바깥(어두운 배경) 클릭, Esc 키.
  *
- * @author seulgae
- * @version 1.1, 릴리스 화면에서 분리해 프로젝트 상세에서도 사용
  * @see "../data/releases.js"
  * @see "../styles/releaseModal.css"
  * @see "../styles/releaseDoc.css"
@@ -19,7 +17,6 @@ import "../styles/releaseModal.css";
 import "../styles/releaseDoc.css";
 
 /**
- * @param {object} props 컴포넌트 속성
  * @param {object} props.doc 열 문서 (releases.js 항목)
  * @param {() => void} props.onClose 닫기 처리
  * @returns {import("react").ReactPortal} 문서 팝업

@@ -1,8 +1,5 @@
-// 애버커스 프로젝트 상세 화면(AbacusProjectDetail)의 프로젝트별 문장과 그림 배치.
-// 성과 제목·결과 문장은 projects.js의 achievements를 그대로 쓰고, cases의 키는 achievement.title과 같아야 한다.
-// cases[title]: { label, title, problem[], rationale?, actions[], recovery?, note?, figureBefore?, figureInside?, FlowComparison? }
+// cases의 키는 projects.js의 achievement.caseId와 연결됩니다. 표시 제목은 자유롭게 수정할 수 있습니다.
 // figure: { label, figureIds } — figureBefore는 사례 카드 앞, figureInside는 사례 제목 아래에 그린다.
-import BillingBatchComparison from "../components/BillingBatchComparison";
 
 const abacusProjectDetails = {
   "lgu-billing-operations": {
@@ -16,10 +13,9 @@ const abacusProjectDetails = {
       { title: "CSV 분류·적재 배치", paragraphs: ["지정 SFTP 디렉터리의 CSV를 읽어 네 가지 유형으로 분류하고 DB에 적재합니다."] },
     ],
     cases: {
-      "Spring Batch 단일 요금제 배치를 4개 유형으로 확장": {
+      "billing-batch": {
         label: "2023.02–2023.03",
         title: "단일 요금제 CSV 배치를 4개 유형 분류·적재로 확장",
-        FlowComparison: BillingBatchComparison,
         problem: [
           "기존에는 CSV 한 파일에 한 요금제 유형만 들어왔고, Tasklet도 그 요금제의 과금 데이터만 처리했습니다.",
           "요금제가 A·B·C·D 네 유형으로 나뉘면서, 약 10만 건 규모로 기억하는 입력 데이터를 유형에 따라 분류하고 DB에 적재할 수 있도록 구조를 바꿔야 했습니다.",
@@ -47,14 +43,14 @@ const abacusProjectDetails = {
       { title: "빌링 · 청구 서비스와 배치", paragraphs: ["청구 도메인의 업무 기능, Spring 기반 배치와 API 서비스를 개발·유지보수합니다.", "청구·과금 운영 일정에 맞춰 연동 상태를 점검하고 오류에 대응합니다."] },
     ],
     cases: {
-      "GW 연동 오류 분석 및 대응 체계 개선": {
+      "gw-error-reporting": {
         label: "GW 연동",
         figureBefore: { label: "Kafka GW", figureIds: ["gw-events"] },
         title: "남아 있는 연동 오류를 담당 파트의 조치로 연결",
         problem: ["GW 모니터링에 오류가 남아 있어도, 업무 데이터를 판단할 담당 파트의 조치로 이어지지 않는 경우가 있었습니다.", "미처리 오류가 쌓이면 청구·과금의 월초·월중·월말 운영 작업에도 영향을 줄 수 있었습니다."],
         actions: ["WhaTap 히트맵과 오류 내역으로 실패 패턴을 분류하고, 대응 시나리오와 데이터 보정 스크립트를 정비.", "파트별 미처리 건을 표로 정리해 담당 운영자에게 매일 메일로 공유하고, PL·PM이 같은 현황을 검토할 수 있도록 보고 체계 구축.", "원천 데이터의 NULL·특수문자 등은 발행 파트에 수정·재발행 요청. 업무 데이터의 판단과 보정은 담당 파트와 협의해 처리."],
       },
-      "GW 연동 데이터 검증 공통화 및 정합성 대응": {
+      "gw-validation": {
         label: "GW 연동",
         title: "발행·응용 컬럼의 차이를 공통 변환 규칙으로 처리",
         problem: ["발행 데이터와 응용 DB 컬럼의 매핑이나 바이트 길이가 맞지 않아 적재에 실패하는 경우가 있었습니다.", "유사한 오류에 반복 대응하는 대신, 연동 과정에 공통으로 적용할 변환 규칙이 필요했습니다."],
@@ -74,14 +70,14 @@ const abacusProjectDetails = {
       { title: "CloudXper 플랫폼 고도화 · 사용자 권한 기반 조회", paragraphs: ["청구 그룹 필터링에 필요한 전체 권한 목록을 Redis에 캐시하고(TTL 12시간), 로그인할 때 받은 사용자 권한을 기준으로 조회 가능한 목록을 제공합니다.", "사용자 전체 권한 → 청구 그룹 → 청구 상세 그룹 → 청구 세부 그룹 순으로 단계 조회합니다."] },
     ],
     cases: {
-      "로그인 권한 조회 Redis 캐시 전환 및 응답 단축": {
+      "permission-cache": {
         label: "CloudXper 플랫폼 고도화",
         figureBefore: { label: "권한 캐시", figureIds: ["cloud-request"] },
         title: "외부 권한 API 호출을 로그인 시 한 번으로 줄이는 Redis 캐시(TTL 12시간)",
         problem: ["처음에는 권한 목록을 DB에 적재해 두고 조회했고, 개발 단계에서 1만 건 규모로 세부 조회까지 테스트했을 때 응답 속도는 정상 범위였습니다.", "요건이 바뀌어 권한을 다른 파트가 관리하는 OAuth 서버의 API에서 받게 되었습니다. 청구 그룹 필터링에는 전체 권한 목록(요건 문서 기준 수십만~100만 건)이 필요했는데, 기존 로직대로 이 목록을 DB에 적재한 뒤 조회해 받아오기까지 10분 이상 걸려 개선이 필요했습니다."],
         actions: ["로그인 시 사용자 권한 API로 사용자 권한을 받고, 전체 권한 목록은 Redis 캐시를 먼저 확인해 없을 때만 전체 목록 API를 호출해 적재(TTL 12시간).", "이후 로그인과 페이지 전환에서는 전체 목록 API를 다시 부르지 않고, 사용자 권한 코드로 캐시된 전체 목록에서 필요한 항목만 꺼내(HMGET) 청구 그룹 조회를 필터링.", "처음 적재하는 로그인은 1분 15초 정도, 적재된 뒤의 로그인은 5초 이내."],
       },
-      "청구 목록 조회 N+1 제거 및 응답 시간 단축": {
+      "billing-query": {
         label: "CloudXper 플랫폼 고도화",
         figureInside: { label: "단계 조회", figureIds: ["cloud-performance"] },
         title: "청구 그룹 단계 조회(select → select → select)를 IN 조건으로 개선",

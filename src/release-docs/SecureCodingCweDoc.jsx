@@ -5,8 +5,6 @@
  *   2장: CWE-79 출력 컨텍스트별 조치, CWE-476 근원 한 곳 수정
  *   3장: CWE-209 고정 문구 원칙, 지우는 조치(CWE-330·489·497·615), 배운 점
  *
- * @author seulgae
- * @version 1.0, 블로그 글 다섯 편을 A4 문서 하나로 재구성
  */
 import { Arrow, ArrowDefs, Box, Cylinder } from "./DocDiagram";
 

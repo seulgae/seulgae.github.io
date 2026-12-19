@@ -6,8 +6,6 @@
  *   3장: Redis 저장 구조, 로그인 때 읽는 양, TTL
  *   4장: 결과, 한계와 대응, 배운 점
  *
- * @author seulgae
- * @version 1.0, 블로그 글을 A4 문서로 재구성
  */
 import { Arrow, ArrowDefs, Box, Cylinder, Diamond } from "./DocDiagram";
 

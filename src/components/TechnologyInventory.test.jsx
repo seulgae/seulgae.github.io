@@ -3,7 +3,8 @@ import projects from "../data/projects";
 import profile from "../data/profile";
 import { groupProjectTechnologies } from "../utils/projectTechnologies";
 import { expect, test } from "vitest";
-import TechnologyInventory, { inventoryZones } from "./TechnologyInventory";
+import { inventoryZones } from "../data/technologyInventory";
+import TechnologyInventory from "./TechnologyInventory";
 
 function itemsOf(zoneLabel) {
   const heading = screen.getByRole("heading", { name: zoneLabel });
@@ -73,21 +74,13 @@ test("출력용 이력서 TECH STACK은 기술 인벤토리와 같은 기술을 
   render(<TechnologyInventory />);
   const inventoryItems = screen.getAllByRole("listitem").map((li) => li.querySelector(".technology-name").textContent);
   const resumeItems = profile.resumeCover.techStack.flatMap(([, value]) => value.split(" · ").map((item) => item.trim()));
-  // 실패하면 profile.js resumeCover.techStack과 TechnologyInventory.jsx 중 한쪽만 고친 것입니다.
+  // 실패하면 profile.js resumeCover.techStack과 data/technologyInventory.js 중 한쪽만 고친 것입니다.
   expect(resumeItems.filter((item) => !inventoryItems.includes(item)), "이력서에만 있는 기술").toEqual([]);
   expect(inventoryItems.filter((item) => !resumeItems.includes(item)), "인벤토리에만 있는 기술").toEqual([]);
   expect(new Set(resumeItems).size, "이력서 중복 기술").toBe(resumeItems.length);
 });
 
-test("실무 경험이 아닌 기술에는 숙련도 꼬리표를 붙이고 범례로 설명한다", () => {
-  const { container } = render(<TechnologyInventory />);
-  const levelOf = (name) => [...container.querySelectorAll(".project-technology-item")]
-    .find((li) => li.querySelector(".technology-name").textContent === name)
-    ?.querySelector(".technology-level")?.textContent ?? null;
-  expect(levelOf("JPA")).toBe("기본");
-  expect(levelOf("JBoss")).toBe("운영");
-  expect(levelOf("GitHub")).toBe("개인");
-  expect(levelOf("GitHub Actions")).toBe("개인");
-  expect(levelOf("MyBatis")).toBeNull();
-  expect(container.querySelector(".stack-level-legend")).toHaveTextContent("표시 없음: 실무 경험");
+test("기술명 옆의 배지와 구조도 하단의 범례를 표시하지 않는다", () => {
+  render(<TechnologyInventory />);
+  expect(screen.queryAllByText(/^(운영|개인|표시 없음: 실무 경험|로그 확인 · 환경 변수 관리|개인 프로젝트에서 사용)$/)).toHaveLength(0);
 });

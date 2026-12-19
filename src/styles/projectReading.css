@@ -1,19 +1,4 @@
-/* 상세 페이지의 두 테마는 같은 타이포그래피와 레이아웃을 공유한다. */
 @media screen {
-  .portfolio-light .project-case-page {
-    --detail-paper: #eef2f5;
-    --detail-panel: #e4ebf0;
-    --detail-inset: #dae3ea;
-    --detail-title: #22313e;
-    --detail-copy: #364b5a;
-    --detail-label: #526778;
-    --detail-rule: #cbd6de;
-    --detail-accent: #276759;
-    --detail-link-bg: #dce7e8;
-    --detail-link-hover: #cbdcdd;
-    --detail-result: #d7e7e1;
-    --detail-result-ink: #245447;
-  }
   .portfolio-dark .project-case-page {
     --detail-paper: #15212c;
     --detail-panel: #1b2b38;
@@ -88,18 +73,10 @@
   .project-case-page .project-case-related a { background: var(--detail-link-bg); color: var(--detail-accent); border-color: var(--detail-rule); border-radius: 6px; font-size: .85rem; font-weight: 500; padding: 11px 14px; line-height: 1.65; }
   .project-case-page .project-case-related a:hover { background: var(--detail-link-hover); border-color: var(--detail-accent); }
   .project-case-page .project-case-note { color: var(--detail-label); font-size: .86rem; line-height: 1.85; }
-  .project-case-page .project-case-outcome,
-  .project-case-page .project-detail-results li { padding: 18px 20px; border-radius: 0 6px 6px 0; background: var(--detail-result); border-left: 3px solid var(--detail-accent); }
+  .project-case-page .project-case-outcome { padding: 18px 20px; border-radius: 0 6px 6px 0; background: var(--detail-result); border-left: 3px solid var(--detail-accent); }
   .project-case-page .project-case-outcome h4 { color: var(--detail-result-ink); font-size: .84rem; margin-bottom: 8px; }
-  .project-case-page .project-case-outcome p,
-  .project-case-page .project-detail-results p { color: var(--detail-result-ink); font-size: .98rem; font-weight: 650; line-height: 1.85; }
-  .project-case-page .project-detail-results h3 { color: var(--detail-title); font-size: .92rem; font-weight: 600; line-height: 1.7; }
+  .project-case-page .project-case-outcome p { color: var(--detail-result-ink); font-size: .98rem; font-weight: 650; line-height: 1.85; }
   .project-case-page .project-inline-architecture > h3 { font-size: 1rem; color: var(--detail-title); }
-  .portfolio-light .project-case-page .architecture-diagrams { background: #e3eaf0; border: 1px solid var(--detail-rule); }
-  .portfolio-light .project-case-page .arch-scroll { background: #eaf0f5; }
-  .portfolio-light .project-case-page .arch-node-bg { fill: #edf3f7; }
-  .portfolio-light .project-case-page .arch-reading-guide p,
-  .portfolio-light .project-case-page .arch-selection p { color: var(--detail-copy); }
 
   @media (max-width: 800px) {
     .project-case-page { padding: 24px 18px; }

@@ -1,5 +1,4 @@
 // 사이드 프로젝트의 단일 출처.
-// 메인 포트폴리오의 Side Projects 포스터와 프로젝트 상세(/projects/:slug)가 이 파일을 참조합니다.
 // 경력 프로젝트(projects.js)와 분리해 출력용 이력서·About 기술 인벤토리에는 포함하지 않습니다.
 //
 // 구현 항목은 담당 설계(detail)와 코드로 확인되는 결과(result)를 함께 기록합니다.
@@ -145,10 +144,6 @@ const sideProjects = [
 
 export function findSideProjectBySlug(slug) {
   return sideProjects.find((project) => project.slug === slug);
-}
-
-export function isSideProjectAnchor(id) {
-  return id === "side-projects" || sideProjects.some(({ slug }) => id === `project-${slug}`);
 }
 
 export default sideProjects;

@@ -5,8 +5,6 @@
  *   2장: 일일 보고 흐름, 역할 구분, 메일 표 예시
  *   3장: 잔여 오류 재발행, 결과, 다시 한다면, 배운 점
  *
- * @author seulgae
- * @version 1.0, 블로그 글을 A4 문서로 재구성
  */
 import { Arrow, ArrowDefs, Box, Cylinder } from "./DocDiagram";
 

@@ -28,25 +28,4 @@
   background: radial-gradient(ellipse at 85% 0%, rgba(28, 70, 74, .2), transparent 38rem), var(--bg);
 }
 
-.portfolio-dark .project-track-card,
-.portfolio-dark .blog-chip,
-.portfolio-dark .news-chip { background: var(--surface); }
-
-.portfolio-dark .project-skill-pill {
-  background: var(--surface-soft);
-  color: #cbd8e5;
-  border: 1px solid var(--line);
-}
-
-.portfolio-dark .brand-signature-brackets { color: var(--text); }
-.portfolio-dark .brand-signature-context,
-.portfolio-dark .poster-index,
-.portfolio-dark .eyebrow,
-.portfolio-dark .bottom-nav-item.active { color: var(--accent-ink); }
-
-.portfolio-dark .project-detail-link:hover,
-.portfolio-dark .contact-pill.primary:hover,
-.portfolio-dark .blog-chip:hover { background: #0b625c; color: #fff; }
-
-.portfolio-dark .news-chip:hover { border-color: var(--accent-ink); }
 .portfolio-dark :focus-visible { outline-color: #8de0d2; }

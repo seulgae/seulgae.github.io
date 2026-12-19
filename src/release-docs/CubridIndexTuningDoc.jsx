@@ -5,8 +5,6 @@
  *   2장: 조건절 보충 패턴, 결과(iscan), 배운 점
  * SQL·테이블·인덱스·플랜은 원리를 설명하려고 재구성한 예제입니다. (원문과 같음)
  *
- * @author seulgae
- * @version 1.0, 블로그 글을 A4 문서로 재구성
  */
 import { Arrow, ArrowDefs, Box, Cylinder } from "./DocDiagram";
 

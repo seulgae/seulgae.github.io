@@ -4,7 +4,8 @@ import PosterHeading from "./posters/PosterHeading";
 import ProjectRelatedPosts from "./ProjectRelatedPosts";
 import ProjectDetailActions from "./ProjectDetailActions";
 import { paths } from "../routes";
-import { jeonseCases as cases } from "../data/projectCases";
+import { projectCases } from "../data/projects";
+import { jeonseCases } from "../data/projectCases";
 
 const securityPostOrder = [
   "claude-assisted-security-remediation", "cwe-79-xss-remediation", "cwe-476-null-dereference",
@@ -14,13 +15,8 @@ const securityPostOrder = [
 
 /**
  * 전세사기 피해자 관리 시스템의 담당 업무, 아키텍처, 개선 사례와 결과를 표시합니다.
- * @author seulgae
- * @version 1.0, 화면 역할과 사용 방법 문서화
- * @see "../data/projectStories.js"
- * @param {object} props 컴포넌트 속성
  * @param {object} props.project 프로젝트 정보
  * @param {boolean} [props.showMobileBack=false] 모바일 하단 뒤로가기 표시 여부
- * @returns {import("react").ReactElement} 렌더링할 화면 요소
  */
 export default function JeonseProjectDetail({ project, showMobileBack = false }) {
   return (
@@ -72,19 +68,23 @@ export default function JeonseProjectDetail({ project, showMobileBack = false })
 
       <section className="project-case-section" id="cases" aria-labelledby="cases-title">
         <p className="project-case-kicker">04 · PROBLEM SOLVING</p><h2 id="cases-title">주요 문제 해결 사례</h2>
-        <div className="project-case-studies">{project.achievements.slice(0, cases.length).map((achievement, index) => (
-          <article className="project-case-study" id={`case-${index + 1}`} key={achievement.title}>
-            <header><span>CASE 0{index + 1}</span><h3>{cases[index].title}</h3></header>
-            {achievement.architectureSlug && <InlineProjectArchitecture slug={achievement.architectureSlug} label={achievement.architectureLabel} figureIds={achievement.architectureFigures} showHelp={false} />}
-            <div className="project-case-step"><h4>발생한 문제</h4>{cases[index].problem.map((line) => <p key={line}>{line}</p>)}</div>
-            <div className="project-case-step"><h4>해결 과정</h4>
-              <ProjectRelatedPosts layout="actions" featuredFirst={index === 0} posts={index === 0 ? [...achievement.relatedPosts].sort((a, b) => securityPostOrder.indexOf(a.slug) - securityPostOrder.indexOf(b.slug)) : achievement.relatedPosts} />
-              {achievement.detail.split("\n").map((line) => <p key={line}>{line}</p>)}
-            </div>
-            {index === 2 && <p className="project-case-note">서버의 보안 설정을 낮추는 대신, 대상 환경과 호환되는 Apache MINA SSHD로 클라이언트를 교체했습니다.</p>}
-            <div className="project-case-outcome"><h4>개선 결과</h4><p>{achievement.result}</p></div>
-          </article>
-        ))}</div>
+        <div className="project-case-studies">{projectCases(project).map((achievement, index) => {
+          const context = jeonseCases[achievement.caseId];
+          const isSecurity = achievement.caseId === "security";
+          return (
+            <article className="project-case-study" id={`case-${index + 1}`} key={achievement.caseId}>
+              <header><span>CASE 0{index + 1}</span><h3>{context.title}</h3></header>
+              {achievement.architectureSlug && <InlineProjectArchitecture slug={achievement.architectureSlug} label={achievement.architectureLabel} figureIds={achievement.architectureFigures} showHelp={false} />}
+              <div className="project-case-step"><h4>발생한 문제</h4>{context.problem.map((line) => <p key={line}>{line}</p>)}</div>
+              <div className="project-case-step"><h4>해결 과정</h4>
+                <ProjectRelatedPosts layout="actions" featuredFirst={isSecurity} posts={isSecurity ? [...achievement.relatedPosts].sort((a, b) => securityPostOrder.indexOf(a.slug) - securityPostOrder.indexOf(b.slug)) : achievement.relatedPosts} />
+                {achievement.detail.split("\n").map((line) => <p key={line}>{line}</p>)}
+              </div>
+              {context.note && <p className="project-case-note">{context.note}</p>}
+              <div className="project-case-outcome"><h4>개선 결과</h4><p>{achievement.result}</p></div>
+            </article>
+          );
+        })}</div>
       </section>
 
       {showMobileBack && <ProjectDetailActions slug={project.slug} />}

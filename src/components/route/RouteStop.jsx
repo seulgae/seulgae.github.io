@@ -3,21 +3,21 @@ import { Link } from "react-router-dom";
 import { FiArrowUpRight } from "react-icons/fi";
 import { paths } from "../../routes";
 import { ProjectStackInventory } from "../TechnologyInventory";
-import { projectCaseCount } from "../../data/projectCases";
+import { projectCases } from "../../data/projects";
 
 const ProjectRelatedPosts = lazy(() => import("../ProjectRelatedPosts"));
 
 function RouteProject({ project }) {
-  const caseCount = projectCaseCount(project);
+  const caseIds = projectCases(project).map(({ caseId }) => caseId);
 
   return (
     <>
       <ul className="route-achievements" aria-label="주요 성과">
-        {project.achievements.map(({ title, routeSummary, result, relatedPosts, hideInRoute }, index) => !hideInRoute && (
+        {project.achievements.map(({ caseId, title, routeSummary, result, relatedPosts, hideInRoute }) => !hideInRoute && (
           <li key={title} className="route-achievement">
             <h4>
-              {index < caseCount ? (
-                <Link to={paths.projectCase(project.slug, index)} aria-label={`${title} 사례 보기`}>{title}</Link>
+              {caseId ? (
+                <Link to={paths.projectCase(project.slug, caseIds.indexOf(caseId))} aria-label={`${title} 사례 보기`}>{title}</Link>
               ) : title}
             </h4>
             <p>{routeSummary ?? result}</p>
@@ -110,7 +110,7 @@ function RouteStop({ id, date, title, text, reference, image, entries, current, 
               <li key={entry.title} id={entry.project ? `project-${entry.project.slug}` : undefined} className="route-entry route-reveal">
                 <div className="route-entry-copy">
                   {entry.date && <p className="route-date">{entry.date}</p>}
-                  <h3>{entry.title}</h3>
+                  <h3 data-piece={entry.project?.slug}>{entry.title}</h3>
                   {entry.text && <p>{entry.text}</p>}
                   {entry.tasks && (
                     <ul className="route-project-tasks" aria-label="주요 업무">

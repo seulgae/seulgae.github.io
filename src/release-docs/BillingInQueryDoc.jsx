@@ -5,8 +5,6 @@
  *   2장: AS-IS 건별 반복 조회, 앱 계층을 먼저 손댄 이유, TO-BE IN 조회
  *   3장: 병렬 스트림, 결과, 한계, 지금 다시 한다면, 배운 점
  *
- * @author seulgae
- * @version 1.0, 블로그 글을 A4 문서로 재구성
  */
 import { Arrow, ArrowDefs, Box, Cylinder } from "./DocDiagram";
 

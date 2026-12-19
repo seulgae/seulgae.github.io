@@ -1,9 +1,10 @@
 import { describe, expect, test } from "vitest";
-import projects, { getCareerGroups } from "./projects";
+import { jeonseCases } from "./projectCases";
+import projects, { billingOperationsProject, projectCases } from "./projects";
+import homeStops from "./homeStops";
 import education from "./education";
 import awards from "./awards";
 import licenses from "./licenses";
-import profile, { getAge } from "./profile";
 import abacusProjectDetails from "./abacusProjectDetails";
 
 describe("projects", () => {
@@ -29,20 +30,11 @@ describe("projects", () => {
     });
   });
 
-  test("소속 회사·팀 단위로 그룹핑하면 전체 프로젝트 합계와 일치한다", () => {
-    const groups = getCareerGroups();
-    expect(groups).toHaveLength(2);
-    expect(groups[0].affiliation).toBe("(주)마이크로 서비스 | SI 본부");
-    expect(groups[1].affiliation).toBe("(주)애버커스 | 빌링시스템팀");
-    expect(groups[1].projects).toHaveLength(1);
-    expect(groups[1].projects[0].workScopes).toHaveLength(2);
-    const skillTokens = groups[1].projects[0].skills.flatMap((skill) => skill.value.split(",").map((token) => token.trim()));
-    expect(skillTokens.filter((token) => token.startsWith("Spring Boot"))).toEqual(["Spring Boot"]);
-    expect(skillTokens.filter((token) => token.startsWith("Linux"))).toEqual(["Linux(CentOS·Ubuntu)"]);
-    expect(new Set(skillTokens).size).toBe(skillTokens.length);
-
-    const total = groups.reduce((sum, group) => sum + group.projects.reduce((count, project) => count + (project.workScopes?.length || 1), 0), 0);
-    expect(total).toBe(projects.length);
+  test("노선도 회사별 프로젝트에 모든 경력 프로젝트가 한 번씩 포함된다", () => {
+    const listed = homeStops.flatMap((stop) => stop.entries?.map((entry) => entry.project).filter(Boolean) ?? []);
+    expect(listed.map(({ slug }) => slug).sort()).toEqual(
+      [...projects, billingOperationsProject].map(({ slug }) => slug).sort(),
+    );
   });
 
   test("성과 항목에는 이력서에 쓰이는 result가 있다", () => {
@@ -65,23 +57,20 @@ describe("이력 데이터", () => {
   });
 });
 
-describe("profile", () => {
-  test("만 나이는 기준일에 따라 계산된다", () => {
-    // 1996-08-16 생일 기준
-    expect(getAge(new Date("2026-08-11"))).toBe(29);
-    expect(getAge(new Date("2026-08-16"))).toBe(30);
+describe("프로젝트 상세 사례", () => {
+  test("전세사기 지원 시스템의 상세 사례는 표시 순서나 제목에 의존하지 않는다", () => {
+    const project = projects.find(({ slug }) => slug === "jeonse-support-system");
+    const achievements = [{ title: "추가 성과" }, ...project.achievements.slice().reverse()];
+    const ids = projectCases({ achievements }).map(({ caseId }) => caseId);
+    expect(ids.sort()).toEqual(Object.keys(jeonseCases).sort());
   });
 
-});
-
-describe("abacusProjectDetails", () => {
   test("애버커스 프로젝트의 모든 성과에 상세 사례 문장이 있다", () => {
-    projects.filter((project) => project.companyId === "abacus").forEach((project) => {
+    [...projects, billingOperationsProject].filter((project) => project.companyId === "abacus").forEach((project) => {
       const detail = abacusProjectDetails[project.slug];
       expect(detail, project.slug).toBeDefined();
-      project.achievements.forEach((achievement) => {
-        expect(detail.cases[achievement.title], achievement.title).toBeDefined();
-      });
+      const ids = project.achievements.map(({ caseId }) => caseId);
+      expect(ids.sort(), project.slug).toEqual(Object.keys(detail.cases).sort());
     });
   });
 });

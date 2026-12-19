@@ -1,22 +1,3 @@
-/**
- * 릴리스(Release) 화면 — 릴리스 문서(src/data/releases.js)를 모아 보여주는 단독 화면입니다.
- * 문서마다 src/release-docs/ 의 A4 문서 컴포넌트를 팝업으로 엽니다.
- *
- * 화면 구성
- *   - 가운데: 원(hub) 위에 문서 한 편당 종이 한 장을 부채꼴로 펼칩니다.
- *       · 마우스를 올리면 그 종이만 크게 확대되고, 누르면 선택되어 미리보기가 나옵니다. 더블클릭하면 바로 엽니다.
- *   - 열기: 미리보기의 열기를 누르면 A4 문서 팝업(ReleaseModal)이 뜨고, 팝업 안에서 스크롤해 봅니다.
- *   - 오른쪽: 카테고리 목록(누르면 해당 종이만 강조, 아래에 그 분류의 문서 목록)과 선택한 문서의 미리보기.
- *   - 960px 이하: 원 대신 문서 목록(.release-list)으로 보여 줍니다.
- *
- * 포트폴리오 헤더·푸터 없이 표시되도록 App.jsx에서 PortfolioLayout 밖에 라우트를 둡니다.
- * 색상은 styles/release.css에서 이 화면에만 흑백 토큰을 덮어씁니다.
- *
- * @author seulgae
- * @version 3.0, 문서별 A4 컴포넌트 연결
- * @see "../data/releases.js" — 문서 목록과 분류
- * @see "../styles/release.css"
- */
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import releases, { releaseGroups } from "../data/releases";

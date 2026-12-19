@@ -7,7 +7,7 @@ import sideProjects, { sideProjectInfrastructure } from "./data/sideProjects";
 import awards from "./data/awards";
 import education from "./data/education";
 import licenses from "./data/licenses";
-import profile, { getBirthLabel } from "./data/profile";
+import profile from "./data/profile";
 import { paths } from "./routes";
 import { siteConfig } from "./siteConfig";
 
@@ -36,44 +36,52 @@ beforeEach(() => {
   });
 });
 
-test("처음에는 어두운 화면으로 시작하고 전환한 테마는 페이지 이동 동안 유지된다", async () => {
-  const { unmount } = await renderAt(paths.old);
-  expect(document.querySelector(".portfolio-shell")).toHaveClass("portfolio-dark");
-  await userEvent.click(screen.getByRole("button", { name: "밝은 화면으로 전환" }));
-  expect(document.querySelector(".portfolio-shell")).toHaveClass("portfolio-light");
-  const project = screen.getByRole("heading", { name: projects[0].title }).closest("article");
-  await userEvent.click(within(project).getByRole("link", { name: "상세 보기" }));
-  expect(document.querySelector(".portfolio-shell")).toHaveClass("portfolio-light");
-  // 해결 과정 문서 팝업도 바꾼 테마를 따른다
-  await userEvent.click(await screen.findByRole("button", { name: /Claude 세션 분리/ }));
-  expect(document.querySelector(".release-portal")).toHaveClass("portfolio-light");
-  await userEvent.click(screen.getByRole("button", { name: "닫기" }));
-  unmount();
-  await renderAt(paths.old);
-  expect(document.querySelector(".portfolio-shell")).toHaveClass("portfolio-dark");
+test.each([paths.home, paths.projectDetail("lgu-billing-operations"), paths.resume])(
+  "%s 상단에 홈으로 연결되는 gth. 로고를 표시한다",
+  async (path) => {
+    await renderAt(path);
+    const logo = await screen.findByRole("link", { name: "슬개 포트폴리오 처음으로" });
+    expect(logo).toHaveTextContent(/^gth\.$/);
+    expect(logo).toHaveAttribute("href", paths.home);
+    expect(within(logo).getByText(".")).toBeVisible();
+  },
+);
+
+test("간단히 보기를 눌러도 홈의 노선도와 상세 링크가 같은 화면에 남는다", async () => {
+  await renderAt(paths.home);
+  const main = screen.getByRole("main");
+  const education = within(main).getByRole("heading", { name: "LG CNS U-CAMP 36기" });
+  const projectLink = within(main).getByRole("link", {
+    name: "프로젝트 상세 보기 · 빌링 디지털 서비스 시스템 운영·개발",
+  });
+  const open = screen.getByRole("button", { name: "간단히 보기" });
+  await userEvent.click(open);
+
+  expect(window.location.pathname).toBe(paths.home);
+  expect(screen.getByRole("main")).toBe(main);
+  expect(main).toContainElement(education);
+  expect(main).toContainElement(projectLink);
+  expect(open).toHaveFocus();
+  const summary = within(screen.getByRole("article", { name: "포트폴리오 요약" }));
+  expect(summary.getByRole("heading", { name: "기술 인벤토리" })).toBeInTheDocument();
+  expect(summary.getAllByRole("link", { name: "상세 보기" })).toHaveLength(4);
+  expect(summary.getAllByRole("heading", { level: 5 })).toHaveLength(8);
+  expect(screen.getByRole("link", { name: "출력용 이력서 (A4)" })).toHaveAttribute("href", paths.resume);
+  expect(summary.getByText("웹 디자인 개발기능사")).toBeInTheDocument();
+  expect(summary.getByText("컴퓨터공학과 학사")).toBeInTheDocument();
+  expect(within(main).getByText("2022.11–2025.05")).toBeInTheDocument();
+  expect(summary.getByRole("heading", { name: "Spring Batch 기반 대용량 과금 데이터 처리 자동화" })).toBeInTheDocument();
+  expect(summary.getByText(/CSV 약 10만 건을 4개 요금 유형으로 분류/)).toBeInTheDocument();
+  expect(summary.queryByText(/실패 시 JobPass/)).toBeNull();
+  await userEvent.click(screen.getByRole("button", { name: "노선도 보기" }));
+  expect(within(main).getByRole("heading", { name: "애버커스 입사" })).toBeInTheDocument();
+  expect(within(main).queryByText(/CSV 약 10만 건을 4개 요금 유형으로 분류/)).not.toBeInTheDocument();
 });
 
-test.each(["/old#%", "/old#%E0%A4%A"])("잘못 인코딩된 해시 %s로 접속해도 홈을 표시한다", async (path) => {
+test.each(["/old", "/old#projects", "/#%", "/#%E0%A4%A"])("%s에서 현재 홈을 표시한다", async (path) => {
   await renderAt(path);
-  expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("개발자 길태형입니다.");
-  expect(screen.getByRole("heading", { name: "기술 인벤토리" })).toBeInTheDocument();
-});
-
-test("About에 기술 인벤토리를 표시하고 별도 Skills 메뉴와 카드는 제거한다", async () => {
-  await renderAt(paths.old);
-  const about = screen.getByRole("region", { name: "개발자 소개" });
-  const inventory = within(about).getByRole("region", { name: "기술 인벤토리" });
-  expect(within(inventory).getByText("Java")).toBeInTheDocument();
-  expect(within(inventory).getAllByText("Spring")).toHaveLength(1);
-  expect(within(inventory).queryByText(/Spring (Boot|Batch)/)).not.toBeInTheDocument();
-  expect(within(inventory).getByText("JSP/JSTL")).toBeInTheDocument();
-  expect(within(inventory).queryByText("React")).toBeNull();
-  expect(within(inventory).getByText("HTML/CSS")).toBeInTheDocument();
-  expect(within(inventory).getByText("Claude")).toBeInTheDocument();
-  expect(within(inventory).queryByRole("table")).not.toBeInTheDocument();
-  expect(screen.queryByRole("heading", { name: "Core Skills & Competency" })).not.toBeInTheDocument();
-  expect(screen.queryByRole("link", { name: "Skills", exact: true })).not.toBeInTheDocument();
-  expect(document.querySelectorAll(".portfolio-posters > section")).toHaveLength(2);
+  expect(window.location.pathname).toBe(paths.home);
+  expect(screen.getByRole("button", { name: "간단히 보기" })).toBeInTheDocument();
 });
 
 test("출력용 이력서는 소개 표지와 경력 상세를 분리하고 자격 날짜의 의미를 표시한다", async () => {
@@ -122,103 +130,13 @@ test("출력용 이력서는 소개 표지와 경력 상세를 분리하고 자�
   expect(sqldRow).not.toHaveTextContent("합격자 발표일");
 });
 
-test("메인(/) 탐색 메뉴는 기본 섹션과 이력서 링크를 표시한다", async () => {
-  await renderAt(paths.old);
-
-  const nav = screen.getByRole("navigation", { name: "주요 메뉴" });
-
-  ["About", "Projects"].forEach((label) => {
-    expect(within(nav).getByRole("link", { name: label })).toBeInTheDocument();
-  });
-  expect(within(nav).queryByRole("link", { name: "Credentials" })).not.toBeInTheDocument();
-  expect(within(nav).getByRole("link", { name: /Resume/ })).toBeInTheDocument();
-  expect(within(nav).queryByRole("link", { name: "Blog" })).not.toBeInTheDocument();
-  expect(within(nav).queryByRole("link", { name: "Side Projects" })).not.toBeInTheDocument();
-  const mobile = screen.getByRole("navigation", { name: "모바일 메뉴" });
-  expect(within(mobile).queryByRole("link", { name: "사이드" })).not.toBeInTheDocument();
-});
-
-test("메인(/)에서 스크롤하면 상단바 메뉴의 활성 커서가 해당 포스터 섹션으로 이동한다", async () => {
-  siteConfig.sideProjects = "ON";
-  await renderAt(paths.old);
-
-  const nav = screen.getByRole("navigation", { name: "주요 메뉴" });
-  const aboutLink = within(nav).getByRole("link", { name: "About" });
-  const projectsLink = within(nav).getByRole("link", { name: "Projects" });
-  const sideProjectsLink = within(nav).getByRole("link", { name: "Side Projects" });
-
-  // 초기 최상단에서는 About이 활성화된다
-  expect(aboutLink).toHaveAttribute("aria-current", "location");
-
-  const sectionOffsets = {
-    about: -500,
-    projects: 80,
-    "side-projects": 900,
-  };
-
-  ["about", "projects", "side-projects"].forEach((id) => {
-    const el = document.getElementById(id);
-    el.getBoundingClientRect = () => ({
-      top: sectionOffsets[id],
-      bottom: sectionOffsets[id] + 500,
-      left: 0,
-      right: 1000,
-      width: 1000,
-      height: 500,
-    });
-  });
-
-  // Projects 포스터 구간으로 스크롤
-  act(() => {
-    window.scrollY = 480;
-    fireEvent.scroll(window);
-  });
-  expect(projectsLink).toHaveAttribute("aria-current", "location");
-  expect(aboutLink).not.toHaveAttribute("aria-current");
-
-  sectionOffsets.projects = -600;
-  sectionOffsets["side-projects"] = 40;
-  act(() => {
-    window.scrollY = 1300;
-    fireEvent.scroll(window);
-  });
-  expect(sideProjectsLink).toHaveAttribute("aria-current", "location");
-});
-
-test("상단바 포스터 메뉴를 클릭하면 커서가 즉시 해당 메뉴로 이동하고 해시가 갱신된다", async () => {
-  await renderAt(paths.old);
-
-  const nav = screen.getByRole("navigation", { name: "주요 메뉴" });
-  const projectsLink = within(nav).getByRole("link", { name: "Projects" });
-
-  await userEvent.click(projectsLink);
-
-  expect(projectsLink).toHaveAttribute("aria-current", "location");
-  expect(window.location.hash).toBe("#projects");
-});
-
-test("메인은 프로젝트를 요약하고 상세 보기에서 STAR 사례와 펼쳐진 아키텍처를 제공한다", async () => {
-  await renderAt(paths.old);
-  ["about", "skills", "projects"].forEach((id) => {
-    expect(document.getElementById(id)).toBeInTheDocument();
-  });
-  const summary = screen.getByRole("heading", { level: 3, name: projects[0].title }).closest("article");
-  expect(within(within(summary).getByRole("list", { name: "대표 성과" })).getAllByRole("listitem")).toHaveLength(projects[0].achievements.length);
-  const billingSummary = screen.getByRole("heading", { level: 3, name: "빌링 서비스·GW 연계 시스템 유지보수" }).closest("article");
-  expect(within(within(billingSummary).getByRole("list", { name: "대표 성과" })).getAllByRole("listitem")).toHaveLength(2);
-  const platformSummary = screen.getByRole("heading", { level: 3, name: projects[2].title }).closest("article");
-  expect(within(platformSummary).getByRole("link", { name: "상세 보기" })).toHaveAttribute("href", paths.projectDetail("cloudxper-billing"));
-  expect(within(billingSummary).getByRole("link", { name: "상세 보기" })).toHaveAttribute("href", paths.projectDetail("lgu-billing-gw"));
-  expect(within(summary).queryByRole("region", { name: "사용 기술" })).not.toBeInTheDocument();
-  expect(within(platformSummary).getByText("로그인 권한 조회 Redis 캐시 전환 및 응답 단축")).toBeInTheDocument();
-  expect(within(billingSummary).queryByText("로그인 권한 조회 Redis 캐시 전환 및 응답 단축")).not.toBeInTheDocument();
-  expect(within(summary).queryByText(projects[0].achievements[0].detail.replace(/\s+/g, " "))).not.toBeInTheDocument();
-  expect(within(summary).queryByRole("link", { name: /技術|기술 블로그/ })).not.toBeInTheDocument();
-  expect(screen.queryByRole("button", { name: /시스템 아키텍처/ })).not.toBeInTheDocument();
-  expect(screen.queryByRole("heading", { name: "컴퓨터공학과 학사" })).not.toBeInTheDocument();
-  expect(document.querySelector(".portfolio-posters img[src$='.png'], .portfolio-posters img[src$='.jpg']")).toBeNull();
-
-  await userEvent.click(within(summary).getByRole("link", { name: "상세 보기" }));
+test("간단히 보기에서 프로젝트 상세와 문제 해결 사례를 열 수 있다", async () => {
+  await renderAt(paths.home);
+  await userEvent.click(screen.getByRole("button", { name: "간단히 보기" }));
+  const summary = screen.getByRole("article", { name: "포트폴리오 요약" });
+  const link = within(summary).getAllByRole("link", { name: "상세 보기" })
+    .find((item) => item.getAttribute("href") === paths.projectDetail(projects[0].slug));
+  await userEvent.click(link);
   await screen.findByRole("heading", { level: 1, name: projects[0].title });
   expect(window.location.pathname).toBe(paths.projectDetail(projects[0].slug));
   // 노선도와 겹치는 요약 표·결과 목록은 상세에 두지 않습니다.
@@ -280,11 +198,10 @@ test("상세 목차는 스크롤 위치를 표시하고 클릭해도 현재 프�
 });
 
 test("상세 하단 뒤로가기는 이전 화면으로 돌아가고 직접 접속 시에는 홈 타임라인의 해당 프로젝트로 이동한다", async () => {
-  const { unmount } = await renderAt(paths.old);
-  const project = screen.getByRole("heading", { name: projects[0].title }).closest("article");
-  await userEvent.click(within(project).getByRole("link", { name: "상세 보기" }));
+  const { unmount } = await renderAt(paths.home);
+  await userEvent.click(screen.getByRole("link", { name: /프로젝트 상세 보기 · 전세사기/ }));
   await userEvent.click(await screen.findByRole("button", { name: "뒤로가기" }));
-  await waitFor(() => expect(window.location.pathname).toBe(paths.old));
+  await waitFor(() => expect(window.location.pathname).toBe(paths.home));
   unmount();
   await renderAt(paths.projectDetail("cloudxper-billing"));
   await userEvent.click(screen.getByRole("button", { name: "뒤로가기" }));
@@ -345,35 +262,14 @@ test("CloudXper 상세 페이지는 플랫폼 성과와 아키텍처만 표시�
   expect(screen.queryByText(/SQL 호출 수를 줄인 성과가 아니라/)).not.toBeInTheDocument();
 });
 
-test("포스터 섹션 제목 옆 도움말(?) 버튼에 마우스를 올리면 안내 툴팁이 보이고 떼면 사라진다", async () => {
-  await renderAt(paths.old);
-
-  const helpBtn = screen.getByRole("button", {
-    name: "Project Experience 도움말",
-  });
-  expect(helpBtn).toHaveAttribute("aria-expanded", "false");
-  expect(screen.queryByRole("tooltip")).not.toBeInTheDocument();
-
-  await userEvent.hover(helpBtn);
-  const tooltip = screen.getByRole("tooltip");
-  expect(tooltip).toHaveTextContent(
-    "회사별 프로젝트의 담당 역할, 사용 기술과 대표 성과를 요약했습니다. 각 카드의 상세 보기에서 주요 기능, 아키텍처와 문제 해결 사례를 확인할 수 있습니다.",
-  );
-  expect(helpBtn).toHaveAttribute("aria-expanded", "true");
-
-  await userEvent.unhover(helpBtn);
-  expect(screen.queryByRole("tooltip")).not.toBeInTheDocument();
-  expect(helpBtn).toHaveAttribute("aria-expanded", "false");
-});
-
-test("기존 개별 페이지 경로(/education, /ProjectsList2 등)로 접속하면 메인 원페이지 해당 포스터로 리다이렉트된다", async () => {
+test("기존 개별 페이지 경로(/education, /ProjectsList2 등)로 접속하면 현재 노선도로 리다이렉트된다", async () => {
   const { unmount } = await renderAt("/education");
-  expect(window.location.pathname).toBe(paths.old);
-  expect(window.location.hash).toBe("");
+  expect(window.location.pathname).toBe(paths.home);
+  expect(window.location.hash).toBe("#ucamp");
   unmount();
 
   await renderAt("/ProjectsList2");
-  expect(window.location.pathname).toBe(paths.old);
+  expect(window.location.pathname).toBe(paths.home);
   expect(window.location.hash).toBe("#project-cloudxper-billing");
 });
 
@@ -420,40 +316,6 @@ test("경력기술서 전용 주소(/resume/career)는 소개·자격 없이 경
   expect(screen.getByRole("link", { name: "전체 이력서 보기" })).toHaveAttribute("href", paths.resume);
 });
 
-test("사이드 프로젝트가 ON이면 별도 버튼 없이 카드와 탐색 메뉴를 표시한다", async () => {
-  siteConfig.sideProjects = "ON";
-  await renderAt(paths.old);
-  expect(screen.queryByRole("button", { name: "사이드 프로젝트" })).not.toBeInTheDocument();
-  expect(screen.getByRole("link", { name: "Side Projects" })).toBeInTheDocument();
-  expect(screen.getByRole("link", { name: "사이드" })).toBeInTheDocument();
-  const poster = screen.getByRole("region", { name: "Side Projects" });
-  expect(within(poster).getByRole("link", { name: /통합 상세 보기/ })).toHaveAttribute("href", paths.sideProjectDetail());
-  sideProjects.forEach((project) => {
-    const card = poster.querySelector(`#project-${project.slug}`);
-    expect(within(card).getByRole("heading", { name: project.shortTitle })).toBeInTheDocument();
-    expect(within(card).getByRole("heading", { name: "구현 기능" })).toBeInTheDocument();
-    expect(within(card).queryByRole("heading", { name: "요약 성과" })).not.toBeInTheDocument();
-    const columns = [...card.querySelectorAll(".side-project-features")];
-    expect(columns.map((column) => column.querySelectorAll("dt").length)).toEqual([3, 3]);
-    project.implementations.forEach((group) => {
-      expect(within(card).getByText(group.category)).toBeInTheDocument();
-      expect(within(card).getByText(group.result)).toBeInTheDocument();
-    });
-    expect(within(card).getByRole("link", { name: /상세 보기/ })).toHaveAttribute("href", paths.sideProjectDetail(project.slug));
-  });
-});
-
-test.each([paths.old, paths.projectAnchor("seulgae-odyssey")])(
-  "사이드 프로젝트가 OFF이면 홈 주소 %s에서 카드와 탐색 메뉴를 숨긴다",
-  async (path) => {
-    await renderAt(path);
-    expect(screen.queryByRole("button", { name: "사이드 프로젝트" })).not.toBeInTheDocument();
-    expect(screen.queryByRole("region", { name: "Side Projects" })).not.toBeInTheDocument();
-    expect(screen.queryByRole("link", { name: "Side Projects" })).not.toBeInTheDocument();
-    expect(screen.queryByRole("link", { name: "사이드" })).not.toBeInTheDocument();
-  },
-);
-
 test.each([paths.sideProjectDetail(), paths.projectDetail("seulgae-odyssey")])(
   "사이드 프로젝트가 OFF이면 상세 주소 %s를 열어도 404를 표시한다",
   async (path) => {
@@ -461,13 +323,6 @@ test.each([paths.sideProjectDetail(), paths.projectDetail("seulgae-odyssey")])(
     expect(await screen.findByRole("heading", { name: "요청한 프로젝트를 찾을 수 없습니다." })).toBeInTheDocument();
   },
 );
-
-test("사이드 프로젝트가 ON이면 카드 해시로 접속했을 때 해당 메뉴가 활성화된다", async () => {
-  siteConfig.sideProjects = "ON";
-  await renderAt(paths.projectAnchor("seulgae-odyssey"));
-  expect(screen.getByRole("region", { name: "Side Projects" })).toBeInTheDocument();
-  expect(screen.getByRole("link", { name: "Side Projects" })).toHaveAttribute("aria-current", "location");
-});
 
 test.each(["seulgae-tech-lab", "seulgae-odyssey"])("%s 기존 상세 주소는 통합 상세의 해당 서비스로 이동한다", async (slug) => {
   siteConfig.sideProjects = "ON";
@@ -491,9 +346,8 @@ test.each(["seulgae-tech-lab", "seulgae-odyssey"])("%s 기존 상세 주소는 �
       expect(within(service).getByText(group.result, { exact: false })).toBeInTheDocument();
     });
   });
-  await userEvent.click(screen.getByRole("link", { name: /프로젝트 목록/ }));
-  expect(window.location.hash).toBe("#side-projects");
-  expect(screen.getByRole("link", { name: "Side Projects" })).toHaveAttribute("aria-current", "location");
+  await userEvent.click(screen.getByRole("link", { name: /경력 타임라인/ }));
+  expect(window.location.pathname).toBe(paths.home);
 });
 
 test("서비스 체험 창은 버튼을 누른 서비스만 불러오고 닫을 때 프레임을 제거한다", async () => {
@@ -515,7 +369,7 @@ test("서비스 체험 창은 버튼을 누른 서비스만 불러오고 닫을 
 test("새 홈(/)은 경력 노선을 시간순으로 보여주고 이력서와 사례 문서를 연결한다", async () => {
   await renderAt(paths.home);
   expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("측정 가능한 성과로 검증하는 개발자 길태형입니다.");
-  profile.intro.split("\n\n")[0].split("\n").forEach((line) => {
+  profile.intro.background.forEach((line) => {
     expect(screen.getByText(line, { exact: true })).toBeInTheDocument();
   });
   expect(screen.getByRole("heading", { name: "문제의 원인을 분석하고, 개선 효과를 검증합니다." })).toBeInTheDocument();
@@ -621,14 +475,14 @@ test("새 홈(/)은 경력 노선을 시간순으로 보여주고 이력서와 �
   expect(within(stops[1]).getByRole("img", { name: "애버커스 통신사업본부 우수사원 표창장" }))
     .toHaveAttribute("src", "/portfolio-evidence/abacus-award.jpg");
   expect(stops[3]).toHaveAttribute("id", "sqld");
-  expect(screen.getByRole("link", { name: "이력서", exact: true })).toHaveAttribute("href", paths.resume);
-  expect(screen.getByRole("link", { name: "경력기술서" })).toHaveAttribute("href", paths.resumeCareer);
-  expect(screen.getByRole("link", { name: "기존 포트폴리오" })).toHaveAttribute("href", paths.old);
-  const contactBar = within(screen.getByRole("region", { name: "연락처와 이력서" }));
-  expect(contactBar.getByRole("link", { name: profile.email })).toHaveAttribute("href", `mailto:${profile.email}`);
-  expect(contactBar.getByRole("link", { name: "GitHub (@seulgae)" })).toHaveAttribute("href", profile.links.github);
-  expect(contactBar.getByRole("link", { name: "출력용 이력서 (A4)" })).toHaveAttribute("href", paths.resume);
-  expect(contactBar.queryByText(getBirthLabel())).not.toBeInTheDocument();
+  expect(screen.queryByRole("link", { name: "이력서", exact: true })).not.toBeInTheDocument();
+  expect(screen.queryByRole("link", { name: "경력기술서", exact: true })).not.toBeInTheDocument();
+  expect(screen.queryByRole("link", { name: "기존 포트폴리오" })).not.toBeInTheDocument();
+  expect(screen.queryByRole("region", { name: "연락처" })).toBeNull();
+  expect(screen.queryByRole("link", { name: "릴리스 전체 보기" })).toBeNull();
+  const resumeLink = screen.getByRole("link", { name: "출력용 이력서 (A4)" });
+  expect(screen.getByRole("banner")).toContainElement(resumeLink);
+  expect(resumeLink).toHaveAttribute("href", paths.resume);
 
   await userEvent.click(await screen.findByRole("button", { name: "53초 조회 CUBRID 복합 인덱스 설계" }));
   const release = screen.getByRole("dialog", { name: /53초짜리 목록 조회/ });
