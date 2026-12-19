@@ -93,7 +93,7 @@ const homeStops = [
             application: "이벤트 검증·변환 및 컬럼 매핑",
             storage: "원천·응용 연동 데이터 DB",
             cache: "매핑 규칙과 연동 DB 형상",
-            dependencies: "공통 DTO JAR 버전 관리",
+            dependencies: "공통 JAR",
           },
           stackLabels: { cache: "연동 메타데이터" },
         },

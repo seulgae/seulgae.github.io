@@ -249,7 +249,7 @@ export const billingOperationsProject = {
     client: "유큐브 업무 화면",
     application: "빌링·청구 API와 배치 처리",
     storage: "청구 업무 데이터 적재",
-    dependencies: "공통 JAR 버전 관리",
+    dependencies: "공통 JAR",
   },
   achievements: [
     {
