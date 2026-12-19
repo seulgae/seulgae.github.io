@@ -76,7 +76,7 @@ const homeStops = [
         },
       },
       {
-        title: "LG U+ 빌링 GW 연동 운영",
+        title: "빌링 GW 시스템 운영·개발",
         tasks: [
           "Kafka 기반 GW 연동 시스템 모니터링·장애 대응 및 로그 기반 원인 분석·조치",
           "Kafka 토픽 구독 및 발행 이벤트의 데이터 변환·매핑 로직 개발",
@@ -85,7 +85,7 @@ const homeStops = [
           skills: [
             { label: "핵심 기술", value: "Java, Spring Boot(2.x.x), JPA, Kafka, Oracle, MySQL, Redis" },
             { label: "개발 환경", value: "Linux(CentOS)" },
-            { label: "개발 도구", value: "Maven, GitLab, Swagger" },
+            { label: "개발 도구", value: "Maven, GitLab, Swagger, Nexus" },
             { label: "모니터링", value: "WhaTap" },
           ],
           stackNotes: {
@@ -93,6 +93,7 @@ const homeStops = [
             application: "이벤트 검증·변환 및 컬럼 매핑",
             storage: "원천·응용 연동 데이터 DB",
             cache: "매핑 규칙과 연동 DB 형상",
+            dependencies: "공통 DTO JAR 버전 관리",
           },
           stackLabels: { cache: "연동 메타데이터" },
         },

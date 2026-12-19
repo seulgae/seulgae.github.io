@@ -547,8 +547,8 @@ test("새 홈(/)은 경력 노선을 시간순으로 보여주고 이력서와 �
   expect(within(cloudSkills).getByRole("heading", { name: "데이터 저장소" }).closest(".stack-zone")).toHaveTextContent("MySQL");
   expect(within(cloudSkills).getByRole("heading", { name: "캐시" }).closest(".stack-zone")).toHaveTextContent("Redis");
   expect(cloudSkills).not.toHaveTextContent("Kafka");
-  const billingEntry = screen.getByRole("heading", { name: "LG CNS 빌링 및 디지털 서비스 시스템 운영·개발" }).closest("li");
-  const gwEntry = screen.getByRole("heading", { name: "LG U+ 빌링 GW 연동 운영" }).closest("li");
+  const billingEntry = screen.getByRole("heading", { name: "빌링 디지털 서비스 시스템 운영·개발" }).closest("li");
+  const gwEntry = screen.getByRole("heading", { name: "빌링 GW 시스템 운영·개발" }).closest("li");
   const gwProject = within(gwEntry);
   expect(billingEntry).toHaveTextContent("2022–2024");
   expect(billingEntry.nextElementSibling).toBe(cloudEntry);
@@ -566,6 +566,7 @@ test("새 홈(/)은 경력 노선을 시간순으로 보여주고 이력서와 �
   expect(within(billingEntry).getByRole("link", { name: /프로젝트 상세 보기/ }))
     .toHaveAttribute("href", paths.projectDetail(billingOperationsProject.slug));
   const billingSkills = within(billingEntry).getByRole("region", { name: "사용 기술" });
+  expect(within(billingSkills).getByRole("heading", { name: "의존성 관리" }).closest(".stack-zone")).toHaveTextContent(/공통 JAR 버전 관리.*Nexus/);
   const billingClient = within(billingSkills).getByRole("heading", { name: "화면", exact: true }).closest(".stack-zone");
   expect(billingClient).toHaveTextContent("유큐브 업무 화면");
   expect(billingClient).toHaveTextContent("WebSquare");
@@ -581,6 +582,7 @@ test("새 홈(/)은 경력 노선을 시간순으로 보여주고 이력서와 �
   expect(gwTasks).toHaveTextContent("Kafka 기반 GW 연동 시스템 모니터링");
   expect(gwTasks).toHaveTextContent("Kafka 토픽 구독 및 발행 이벤트의 데이터 변환·매핑 로직 개발");
   const gwSkills = gwProject.getByRole("region", { name: "사용 기술" });
+  expect(within(gwSkills).getByRole("heading", { name: "의존성 관리" }).closest(".stack-zone")).toHaveTextContent(/공통 DTO JAR 버전 관리.*Nexus/);
   expect(within(gwSkills).getByRole("heading", { name: "메시징" }).closest(".stack-zone")).toHaveTextContent("Kafka");
   const gwStorage = within(gwSkills).getByRole("heading", { name: "데이터 저장소" }).closest(".stack-zone");
   expect(gwStorage).toHaveTextContent("원천·응용 연동 데이터 DB");

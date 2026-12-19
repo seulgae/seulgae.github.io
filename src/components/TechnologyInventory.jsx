@@ -68,6 +68,11 @@ export const inventoryZones = {
   },
 };
 
+const projectInventoryZones = {
+  ...inventoryZones,
+  dependencies: { label: "의존성 관리", items: ["Nexus"] },
+};
+
 const technologyGroups = groupProjectTechnologies([...projects.flatMap((project) => project.skills), ...inventoryOnlySkills].map((group) => ({
   ...group,
   value: group.value.split(",").map((token) => token.trim()).filter((token) => !inventoryExcludedSkills.has(token)).join(", ")
@@ -163,23 +168,24 @@ export function ProjectStackInventory({ stack: { skills, stackNotes, stackLabels
   const tools = itemsOf("tools");
   const vcs = tools.filter((name) => inventoryZones.vcs.items.includes(name));
   const build = tools.filter((name) => inventoryZones.build.items.includes(name));
+  const dependencies = tools.filter((name) => projectInventoryZones.dependencies.items.includes(name));
   const deploy = tools.filter((name) => inventoryZones.deploy.items.includes(name));
   const zoneItems = {
     client: itemsOf("frontend"), application: itemsOf("backend"), server: itemsOf("runtime"),
     storage: databases.filter((name) => !/^Redis\b/i.test(name)),
     cache: databases.filter((name) => /^Redis\b/i.test(name)), messaging: itemsOf("messaging"),
-    vcs, build, deploy, analysis: itemsOf("quality"), monitoring: itemsOf("monitoring"), ai: itemsOf("ai"),
-    tools: tools.filter((name) => ![...vcs, ...build, ...deploy].includes(name)),
+    vcs, build, dependencies, deploy, analysis: itemsOf("quality"), monitoring: itemsOf("monitoring"), ai: itemsOf("ai"),
+    tools: tools.filter((name) => ![...vcs, ...build, ...dependencies, ...deploy].includes(name)),
   };
   const zoneMap = Object.fromEntries(Object.entries(zoneItems).map(([id, items]) => [id, {
-    label: stackLabels?.[id] ?? inventoryZones[id]?.label ?? "개발 도구",
+    label: stackLabels?.[id] ?? projectInventoryZones[id]?.label ?? "개발 도구",
     detail: stackNotes?.[id],
     usage: inventoryZones[id]?.usage,
     items,
   }]));
   const entry = zoneItems.client.length ? "client" : zoneItems.messaging.length ? "messaging" : null;
   const toolGroups = [
-    { title: "빌드와 개발", ids: ["vcs", "build", "deploy", "tools"] },
+    { title: "빌드와 개발", ids: ["vcs", "build", "dependencies", "deploy", "tools"] },
     { title: "품질과 운영", ids: ["analysis", "monitoring"] },
     { title: "AI 어시스트", ids: ["ai"] },
   ].filter(({ ids }) => ids.some((id) => zoneItems[id].length));

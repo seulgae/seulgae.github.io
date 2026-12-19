@@ -231,8 +231,8 @@ export const billingOperationsProject = {
   slug: "lgu-billing-operations",
   companyId: "abacus",
   affiliation: "(주)애버커스 | 통신사업본부 빌링시스템팀",
-  title: "LG CNS 빌링 및 디지털 서비스 시스템 운영·개발",
-  shortTitle: "LG CNS 빌링 및 디지털 서비스 시스템 운영·개발",
+  title: "빌링 디지털 서비스 시스템 운영·개발",
+  shortTitle: "빌링 디지털 서비스 시스템 운영·개발",
   period: "2022–2024",
   role: "빌링·청구 API 및 배치 개발·운영",
   mainTasks: [
@@ -243,11 +243,13 @@ export const billingOperationsProject = {
     { label: "화면 기술", value: "WebSquare" },
     { label: "핵심 기술", value: "Java, Spring Boot(2.x.x), Spring Batch(4.x.x), MyBatis, Oracle" },
     { label: "개발 환경", value: "Linux(CentOS)" },
+    { label: "개발 도구", value: "Nexus" },
   ],
   stackNotes: {
     client: "유큐브 업무 화면",
     application: "빌링·청구 API와 배치 처리",
     storage: "청구 업무 데이터 적재",
+    dependencies: "공통 JAR 버전 관리",
   },
   achievements: [
     {
