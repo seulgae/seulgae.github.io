@@ -566,6 +566,10 @@ test("새 홈(/)은 경력 노선을 시간순으로 보여주고 이력서와 �
   expect(within(billingEntry).getByRole("link", { name: /프로젝트 상세 보기/ }))
     .toHaveAttribute("href", paths.projectDetail(billingOperationsProject.slug));
   const billingSkills = within(billingEntry).getByRole("region", { name: "사용 기술" });
+  const billingBuild = within(billingSkills).getByRole("heading", { name: "빌드와 개발" }).closest("section");
+  for (const tool of ["GitLab", "Maven", "Nexus", "Swagger"]) expect(billingBuild).toHaveTextContent(tool);
+  const billingQuality = within(billingSkills).getByRole("heading", { name: "품질과 운영" }).closest("section");
+  expect(billingQuality).toHaveTextContent("WhaTap");
   expect(within(billingSkills).getByRole("heading", { name: "의존성 관리" }).closest(".stack-zone")).toHaveTextContent(/공통 JAR\s*Nexus/);
   const billingClient = within(billingSkills).getByRole("heading", { name: "화면", exact: true }).closest(".stack-zone");
   expect(billingClient).toHaveTextContent("유큐브 업무 화면");

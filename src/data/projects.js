@@ -243,7 +243,8 @@ export const billingOperationsProject = {
     { label: "화면 기술", value: "WebSquare" },
     { label: "핵심 기술", value: "Java, Spring Boot(2.x.x), Spring Batch(4.x.x), MyBatis, Oracle" },
     { label: "개발 환경", value: "Linux(CentOS)" },
-    { label: "개발 도구", value: "Nexus" },
+    { label: "개발 도구", value: "Maven, GitLab, Swagger, Nexus" },
+    { label: "모니터링", value: "WhaTap" },
   ],
   stackNotes: {
     client: "유큐브 업무 화면",
