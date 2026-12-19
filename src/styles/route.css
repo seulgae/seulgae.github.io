@@ -29,17 +29,11 @@
 }
 
 .route-brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
   color: var(--route-fg);
-  font-weight: 800;
-  font-size: 1.15rem;
-  letter-spacing: -0.03em;
-  line-height: 1;
   text-decoration: none;
-}
-
-.route-brand span {
-  color: var(--route-muted);
-  font-weight: 500;
 }
 
 .route-topnav {

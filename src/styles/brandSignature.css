@@ -19,3 +19,16 @@
   font: inherit;
   letter-spacing: inherit;
 }
+
+/* 메인·기존 포트폴리오 공통 워드마크: 테마의 본문색과 중립적인 마침표. */
+.brand-signature--wordmark {
+  font-family: "Inter", var(--font-sans, system-ui, sans-serif);
+  font-size: 1.7rem;
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 1;
+}
+
+.brand-signature-dot {
+  color: #737373;
+}
