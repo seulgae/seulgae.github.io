@@ -9,6 +9,7 @@ const ucamp = education.find(({ id }) => id === "lgcns-ucamp");
 const abacusAward = awards.find(({ id }) => id === "abacus-2024");
 const sqld = licenses.find(({ id }) => id === "sqld");
 const engineer = licenses.find(({ id }) => id === "engineer-information-processing");
+const cloudProject = findProjectBySlug("cloudxper-billing");
 
 // 노선도에서 개인 프로젝트를 다시 공개할 때 사용할 GitHub 링크입니다.
 const sideProjectEntry = (slug) => {
@@ -46,8 +47,8 @@ const homeStops = [
   {
     id: "abacus",
     date: "2022.11",
-    title: "애버커스 입사",
-    summaryTitle: "애버커스",
+    title: "지이씨랩 입사",
+    summaryTitle: "(주)지이씨랩",
     endId: "abacus-end",
     text: "U-CAMP 수료 후 통신사업본부 빌링시스템팀 합류",
     entries: [
@@ -60,11 +61,8 @@ const homeStops = [
       {
         date: "2024.10–2025.02",
         title: "CloudXper 플랫폼 고도화",
-        tasks: [
-          "백엔드 모듈 구조 설계·표준화 및 코드 리팩토링",
-          "가입·청구·상품 REST API 개발, Redis 권한 캐시 적용 및 대용량 청구 목록 조회 최적화",
-        ],
-        project: findProjectBySlug("cloudxper-billing"),
+        tasks: cloudProject.summaryTasks,
+        project: cloudProject,
       },
       {
         date: abacusAward.date,
@@ -85,7 +83,7 @@ const homeStops = [
         ],
         stack: {
           skills: [
-            { label: "핵심 기술", value: "Java, Spring Boot(2.x.x), JPA, Kafka, Oracle, MySQL, Redis" },
+            { label: "핵심 기술", value: "Java, Spring Boot(2.x.x), JPA, Kafka, Oracle, Redis" },
             { label: "개발 환경", value: "Linux(CentOS)" },
             { label: "개발 도구", value: "Maven, GitLab, Swagger, Nexus" },
             { label: "모니터링", value: "WhaTap" },
@@ -106,7 +104,7 @@ const homeStops = [
   {
     id: "abacus-end",
     date: "2025.05",
-    title: "애버커스 퇴사",
+    title: "지이씨랩 퇴사",
   },
   {
     id: "sqld",
@@ -137,10 +135,10 @@ const homeStops = [
     endId: "microservice-end",
     entries: [
       {
-        title: "국토교통부 전세사기 피해자 지원관리시스템 운영·개발",
+        title: "전세사기 피해자 지원관리시스템 개발·운영",
         tasks: [
           "시스템 요청 게시판 기반 개선 요청 분석 및 오류 대응, 기능 유지보수 및 데이터 검증 자동화 수행",
-          "SVN 기반 JAR 패키징과 SFTP/SSH를 통한 운영 환경 배포",
+          "Maven으로 JAR 패키징 후 SFTP/SSH를 통해 운영 환경에 배포",
           "서버 용량 점검 및 파일 관리, 리소스 모니터링을 통한 운영 환경 관리",
         ],
         link: { label: "대민 서비스 바로가기", href: "https://jeonse.kgeop.go.kr/" },
@@ -150,7 +148,7 @@ const homeStops = [
   },
   {
     id: "microservice-end",
-    date: "2026.08",
+    date: "2026.09",
     title: "마이크로 서비스 퇴사",
   },
   {

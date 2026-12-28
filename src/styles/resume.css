@@ -10,13 +10,14 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 16px;
-  padding: 16px 18px;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.92);
-  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+  gap: 12px 20px;
+  width: min(100%, 210mm);
+  margin: 0 auto 18px;
+  padding: 14px 18px;
+  border: 1px solid #2e2e2e;
+  border-radius: 8px;
+  background: #0b0b0b;
+  color: #f5f5f5;
 }
 
 .resume-print-toolbar strong,
@@ -26,19 +27,36 @@
 
 .resume-print-toolbar span {
   margin-top: 4px;
-  color: var(--muted);
+  color: #bdbdbd;
   font-size: 0.9rem;
   line-height: 1.5;
 }
 
 .resume-print-button {
-  border: none;
-  border-radius: var(--radius-pill);
-  padding: 11px 16px;
-  background: var(--accent);
-  color: #fff;
-  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 7px 12px;
+  border: 1px solid #f5f5f5;
+  border-radius: 6px;
+  background: #f5f5f5;
+  color: #0b0b0b;
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 650;
   cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.resume-print-button:hover {
+  background: #dedede;
+}
+
+.resume-print-button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
 }
 
 .resume-print-actions {
@@ -47,17 +65,17 @@
   gap: 8px;
 }
 
-.resume-print-button-monochrome {
-  background: #292929;
+.resume-print-button-monochrome,
+.resume-print-button-career {
+  border-color: #444;
+  background: transparent;
+  color: #f5f5f5;
 }
 
-.resume-print-button-career {
-  display: inline-flex;
-  align-items: center;
-  text-decoration: none;
-  border: 1px solid var(--accent);
-  background: transparent;
-  color: var(--accent);
+.resume-print-button-monochrome:hover,
+.resume-print-button-career:hover {
+  border-color: #888;
+  background: #1b1b1b;
 }
 
 .resume-paper {
@@ -71,523 +89,453 @@
   box-shadow: 0 24px 48px rgba(15, 23, 42, 0.12);
 }
 
-/* 표지: A4 비율 안에서 사진·소개·기술을 한눈에 읽는 구성. */
-.resume-cover {
-  padding: 15mm 14mm 18mm;
-  color: #0f172a;
-}
-
-.resume-cover-header {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 42mm;
-  align-items: stretch;
-  gap: 10mm;
-  padding-bottom: 6mm;
-  border-bottom: 1.5px solid #e2e8f0;
-}
-
-.resume-cover-header::after {
-  content: "";
-  position: absolute;
-  bottom: -1.5px;
-  left: 0;
-  width: 24mm;
-  height: 2px;
-  background: #087e80;
-}
-
-.resume-cover-identity {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: space-between;
-  min-width: 0;
-  gap: 4mm;
-}
-
-.resume-cover-eyebrow {
+.resume-intro {
   display: flex;
   align-items: center;
-  gap: 3mm;
-  margin: 1mm 0 0;
-  color: #087e80;
-  font-size: 11px;
-  font-weight: 750;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-}
-
-.resume-cover-eyebrow::before {
-  content: "";
-  width: 5mm;
-  height: 2px;
-  background: currentColor;
-}
-
-.resume-cover-identity h1 {
-  margin: 0;
-  font-size: 52px;
-  font-weight: 800;
-  line-height: 1.25;
-  letter-spacing: 0.06em;
-}
-
-.resume-cover-message {
-  padding-left: 4mm;
-  border-left: 2px solid #087e80;
-}
-
-.resume-cover-tagline {
-  margin: 0 0 1.5mm;
-  color: #526176;
-  font-size: 14px;
-  letter-spacing: -0.02em;
-  line-height: 1.6;
-}
-
-.resume-cover-role {
-  margin: 0;
-  font-size: 18px;
-  font-weight: 750;
-  line-height: 1.5;
-  letter-spacing: -0.025em;
-  word-break: keep-all;
-}
-
-.resume-cover-portrait-frame {
-  width: 42mm;
-  height: 56mm;
-  padding: 1.8mm;
-  border: 1px solid #d9e5e5;
-  background: #f4f8f8;
-  box-sizing: border-box;
-}
-
-.resume-cover-portrait {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.resume-cover-meta {
-  display: flex;
   justify-content: space-between;
-  gap: 12px;
-  margin: 5.5mm 0 8mm;
+  gap: 6mm;
+  margin-bottom: 3mm;
   font-size: 13px;
 }
 
-.resume-cover-meta > div {
+.resume-profile {
+  margin-bottom: 3mm;
+}
+
+.resume-career-label {
   display: flex;
   align-items: baseline;
-  gap: 10px;
+  justify-content: space-between;
+  gap: 3mm;
+  margin: 0 0 3mm;
+  padding: 1.8mm 3mm;
+  border-left: 2px solid #355472;
+  background: #edf2f6;
+  color: #284563;
+  font-size: 14px;
+  line-height: 1.4;
+  break-after: avoid;
 }
 
-.resume-cover-meta dt {
-  color: #087e80;
-  font-weight: 750;
-  letter-spacing: 0.16em;
-}
-
-.resume-cover-meta dd,
-.resume-cover-stack dd {
+.resume-career-label h2 {
   margin: 0;
+  font-size: inherit;
 }
 
-.resume-cover-meta a {
-  color: #0065cb;
+.resume-career-label span {
+  color: #475569;
+  font-size: 12px;
+}
+
+.resume-intro h1 {
+  margin: 0;
+  font-size: 34px;
+  letter-spacing: 0.035em;
+}
+
+.resume-intro p {
+  margin: 1.5mm 0;
+}
+
+.resume-intro-tagline {
+  color: #475569;
+  font-size: 14px;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+.resume-intro-role {
+  color: #0f172a;
+  font-weight: 750;
+}
+
+.resume-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1mm 4mm;
+  margin-top: 3mm;
+}
+
+.resume-contact a {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.2mm;
+  font-size: 12px;
+  color: #334155;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
-.resume-cover-section h2 {
-  display: flex;
-  align-items: center;
-  gap: 14mm;
-  margin: 0 0 5mm;
-  color: #087e80;
-  font-size: 15px;
-  font-weight: 750;
-  letter-spacing: 0.28em;
+.resume-contact svg {
+  flex: none;
 }
 
-.resume-cover-section h2::after {
-  content: "";
-  flex: 1;
-  height: 1.5px;
-  background: #e2e8f0;
-}
-
-.resume-cover-section h3 {
-  margin: 0 0 3mm;
-  color: #087a75;
-  font-size: 23px;
-  font-weight: 750;
-  letter-spacing: -0.025em;
-  line-height: 1.45;
-}
-
-.resume-cover-prose p {
-  margin: 0 0 2mm;
-  color: #26374d;
-  font-size: 14px;
-  line-height: 1.65;
-  word-break: keep-all;
-  overflow-wrap: break-word;
-}
-
-.resume-cover-stack {
-  margin-top: 12mm;
-}
-
-.resume-cover-stack dl {
-  margin: 0;
-  display: grid;
-  gap: 3.5mm;
-  font-size: 13px;
-  line-height: 1.65;
-}
-
-.resume-cover-stack dl > div {
-  display: grid;
-  grid-template-columns: 27mm minmax(0, 1fr);
-  gap: 2.5mm;
-  break-inside: avoid;
-}
-
-.resume-cover-stack dt {
-  color: #087779;
-  font-weight: 650;
+.resume-intro img {
+  box-sizing: border-box;
+  flex: none;
+  padding: 3px;
+  border: 1px solid #d6dce3;
+  border-radius: 3px;
+  background: #fff;
+  object-fit: cover;
 }
 
 .resume-page-number {
   position: absolute;
-  right: 14mm;
-  bottom: 7mm;
+  right: 11mm;
+  bottom: 6mm;
+  left: 11mm;
+  padding-top: 1mm;
+  border-top: 1px solid #dce4ed;
   color: #64748b;
   font-size: 10px;
   font-variant-numeric: tabular-nums;
+  text-align: right;
 }
 
-/* 경력 상세: 번호·소속·핵심 결과·수행 내용을 같은 읽기 순서로 정렬합니다. */
+/* 경력 상세: 재직 기간과 프로젝트 수행 기간을 회사별로 보여 줍니다. */
 .resume-career-page {
-  padding: 11mm 13mm 17mm;
+  padding: var(--resume-page-top, 8mm) 11mm var(--resume-page-bottom, 12mm);
   color: #0f172a;
 }
 
-.resume-career-header {
-  border-bottom: 2px solid #172033;
-  padding-bottom: 3mm;
+.resume-career-first-page {
+  --resume-page-top: 6mm;
+  --resume-page-bottom: 10.5mm;
 }
 
-.resume-career-header > h2 {
-  margin: 0 0 3mm;
-  font-size: 33px;
-  line-height: 1.35;
-  letter-spacing: 0.24em;
-  font-weight: 800;
+.resume-career-company {
+  display: grid;
+  grid-template-columns: 46mm minmax(0, 1fr);
+  column-gap: 3mm;
+  padding-top: 0.5mm;
 }
 
-.resume-career-person {
-  display: flex;
-  align-items: baseline;
-  gap: 4mm;
-  margin: 0 0 1.5mm;
-  font-size: 13px;
-}
-
-.resume-career-person strong {
-  font-size: 20px;
-}
-
-.resume-career-person-meta {
-  margin: 0;
-  font-size: 12px;
-  line-height: 1.6;
-  color: #64748b;
-}
-
-.resume-career-person-meta > span {
-  padding: 0 4mm;
-}
-
-.resume-work-title {
-  margin: 2mm 0 1.5mm;
-  color: #087e80;
-  font-size: 13px;
-  font-weight: 750;
-  letter-spacing: 0.14em;
-  line-height: 1.6;
-}
-
-.resume-work-title > span {
-  margin-left: 4mm;
-  color: #64748b;
-  font-size: 12px;
-  font-weight: 400;
-  letter-spacing: 0.06em;
+.resume-career-projects {
+  padding-left: 3mm;
+  border-left: 1px solid #b6c7dc;
+  min-width: 0;
 }
 
 .resume-career-entry + .resume-career-entry {
-  margin-top: 3mm;
-  padding-top: 3mm;
-  border-top: 1.5px solid #e2e8f0;
+  margin-top: 3.5mm;
+  padding-top: 3.5mm;
+  border-top: 1px solid #9aafc3;
 }
 
-.resume-career-title {
-  display: flex;
-  align-items: center;
-  gap: 4mm;
-  margin-bottom: 2.5mm;
-}
-
-.resume-career-number {
+.resume-company-meta {
   display: grid;
-  place-items: center;
-  flex: 0 0 11mm;
-  height: 9mm;
-  background: #0f7d78;
-  border-radius: 6px;
-  color: #fff;
-  font-size: 17px;
-  font-weight: 750;
-}
-
-.resume-career-title h3 {
-  margin: 0;
-  font-size: 18px;
-  font-weight: 750;
-  line-height: 1.4;
-  letter-spacing: -0.025em;
-}
-
-.resume-career-meta {
-  display: flex;
-  flex-wrap: wrap;
-  column-gap: 4mm;
-  row-gap: 1mm;
+  gap: 0.9mm;
+  margin-top: 1mm;
+  color: #475569;
   font-size: 12px;
-  line-height: 1.6;
-  color: #64748b;
-}
-
-.resume-career-meta strong {
-  color: #172033;
-  font-weight: 700;
-}
-
-.resume-career-stack {
-  display: flex;
-  gap: 3mm;
-  margin: 1mm 0;
-  font-size: 11.5px;
-  line-height: 1.5;
-}
-
-.resume-career-stack strong {
-  color: #087e80;
-  letter-spacing: 0.1em;
-}
-
-.resume-career-description {
-  margin: 1mm 0 3mm;
-  color: #334155;
-  font-size: 12px;
-  line-height: 1.5;
-  word-break: keep-all;
-}
-
-.resume-career-key-result {
-  display: flex;
-  align-items: baseline;
-  gap: 5mm;
-  margin-bottom: 4mm;
-  padding: 3mm 5mm;
-  border: 1px solid #b5e9df;
-  border-radius: 5px;
-  background: #f0fbf8;
-  font-size: 12px;
-  line-height: 1.6;
-  break-inside: avoid;
-}
-
-.resume-career-key-result > strong {
-  flex-shrink: 0;
-  color: #087e80;
-  letter-spacing: 0.07em;
-}
-
-.resume-career-key-result p {
-  margin: 0;
-  font-weight: 700;
-}
-
-.resume-career-achievements {
-  padding: 0;
-  margin: 0;
-  list-style: none;
-}
-
-.resume-career-achievements > li {
-  position: relative;
-  padding-left: 6mm;
-  break-inside: avoid;
-}
-
-.resume-career-achievements > li + li {
-  margin-top: 3mm;
-}
-
-.resume-career-achievements > li::before {
-  position: absolute;
-  top: 6px;
-  left: 0;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #0f7d78;
-  content: "";
-}
-
-.resume-career-achievements h4 {
-  margin: 0 0 1.5mm;
-  font-size: 14.5px;
-  font-weight: 750;
   line-height: 1.45;
-  letter-spacing: -0.02em;
 }
 
-.resume-career-achievements p {
-  white-space: pre-line;
-  margin: 0;
-  font-size: 12px;
-  line-height: 1.5;
-  word-break: keep-all;
-  overflow-wrap: break-word;
-}
-
-.resume-career-achievements .resume-career-result {
-  margin-top: 2mm;
-  color: #087e80;
+.resume-company-role {
+  width: fit-content;
+  margin-top: 0.8mm;
+  padding-top: 0.9mm;
+  border-top: 1px solid #dce4ed;
+  color: #284563;
   font-weight: 650;
 }
 
-.resume-credentials-page {
-  padding-bottom: 32mm;
-}
-
-.resume-record-section > h2 {
-  display: flex;
-  align-items: center;
-  gap: 10mm;
-  margin: 0 0 5mm;
-  color: #087e80;
-  font-size: 15px;
-  font-weight: 750;
-  letter-spacing: 0.25em;
-  line-height: 1.5;
-}
-
-.resume-awards {
-  margin-top: 12mm;
-}
-
-.resume-awards > h2::after {
-  content: "";
-  flex: 1;
-  height: 1.5px;
-  background: #e2e8f0;
-}
-
-.resume-record-entry {
-  break-inside: avoid;
-}
-
-.resume-record-entry + .resume-record-entry {
-  margin-top: 5mm;
-}
-
-.resume-record-title {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  column-gap: 5mm;
-  row-gap: 1mm;
-  margin-bottom: 1mm;
-}
-
-.resume-record-title h3 {
+.resume-career-company-header h3 {
   margin: 0;
-  color: #0f172a;
-  font-size: 16px;
+  font-size: 19px;
+  line-height: 1.35;
   font-weight: 750;
-  line-height: 1.5;
   word-break: keep-all;
 }
 
-.resume-record-title > span {
-  color: #64748b;
+.resume-career-period {
+  color: #475569;
   font-size: 12px;
-  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
 }
 
-.resume-record-entry > p {
+.resume-career-title {
+  margin: 0 0 0.4mm;
+  color: #284563;
+  font-size: 17px;
+  font-weight: 750;
+  line-height: 1.3;
+  word-break: keep-all;
+}
+
+.resume-project-header {
+  display: grid;
+  gap: 1.15mm;
+  margin-bottom: 1.3mm;
+}
+
+.resume-career-first-page .resume-project-header {
+  gap: 0.6mm;
+  margin-bottom: 0.7mm;
+}
+
+.resume-project-meta {
+  display: grid;
+  grid-template-columns: 21mm minmax(0, 1fr);
+  column-gap: 2mm;
+  align-items: baseline;
   margin: 0;
   color: #334155;
   font-size: 12px;
-  line-height: 1.65;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+.resume-project-meta strong {
+  color: #284563;
+  font-size: 12.5px;
+  font-weight: 750;
+  line-height: 1.2;
+}
+
+.resume-project-meta.resume-inline-stack {
+  margin-top: 1.1mm;
+  color: #475569;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.resume-inline-stack > span > span {
+  display: block;
+}
+
+.resume-inline-stack > span > span + span {
+  margin-top: 0.25mm;
+}
+
+.resume-career-achievements section {
+  break-inside: avoid;
+}
+
+.resume-career-achievements section + section {
+  margin-top: 2.5mm;
+  padding-top: 2.5mm;
+  border-top: 1px solid #e2e8f0;
+}
+
+.resume-career-achievements h5 {
+  margin: 0 0 1.5mm;
+  font-size: 14px;
+  font-weight: 750;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+}
+
+.resume-career-tasks {
+  margin: 0 0 2.5mm;
+  padding-block: 0.9mm;
+  border-block: 1px solid #e2e8f0;
+}
+
+.resume-career-subheading {
+  margin: 0 0 1mm;
+  color: #284563;
+  font-size: 14px;
+  line-height: 1.25;
+}
+
+.resume-career-tasks ul,
+.resume-career-achievements ul {
+  margin: 0;
+  padding-left: 4mm;
+  list-style: disc;
+  color: #334155;
+  font-size: 13px;
+  line-height: 1.55;
   word-break: keep-all;
   overflow-wrap: break-word;
+}
+
+.resume-career-tasks ul {
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.resume-career-tasks li::marker,
+.resume-career-achievements li::marker {
+  color: #526b85;
+}
+
+.resume-career-tasks li + li {
+  margin-top: 0.6mm;
+}
+
+.resume-career-first-page .resume-career-achievements ul {
+  font-size: 12.5px;
+  line-height: 1.42;
+}
+
+.resume-career-first-page .resume-career-achievements section + section {
+  margin-top: 1.6mm;
+  padding-top: 1.6mm;
+}
+
+.resume-career-first-page:has(.resume-profile) .resume-career-achievements section + section {
+  margin-top: 2.5mm;
+  padding-top: 2.5mm;
+}
+
+.resume-career-achievements li + li {
+  margin-top: 1mm;
+}
+
+.resume-career-achievements strong {
+  color: #0f172a;
+  font-weight: 750;
+}
+
+.resume-career-only-page .resume-career-company {
+  grid-template-columns: 39mm minmax(0, 1fr);
+}
+
+.resume-career-only-page .resume-career-company-header h3 {
+  font-size: 17px;
+}
+
+.resume-career-only-page .resume-company-meta {
+  font-size: 11px;
+}
+
+.resume-career-only-page .resume-company-meta .resume-career-period {
+  font-size: 10.5px;
+  letter-spacing: -0.015em;
+}
+
+.resume-career-only-page .resume-career-title {
+  font-size: 19px;
+}
+
+.resume-career-only-page .resume-project-meta {
+  font-size: 13px;
+}
+
+.resume-career-only-page .resume-project-meta strong {
+  font-size: 13px;
+}
+
+.resume-career-only-page .resume-inline-stack {
+  font-size: 11.5px;
+}
+
+.resume-career-only-page .resume-career-tasks ul {
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.resume-career-only-page .resume-career-achievements h5 {
+  font-size: 15px;
+}
+
+.resume-career-only-page .resume-career-achievements ul {
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.resume-career-only-page .resume-career-achievements li {
+  text-wrap: pretty;
+}
+
+.resume-career-only-page.resume-career-first-page .resume-project-header {
+  gap: 1.3mm;
+  margin-bottom: 2mm;
+}
+
+.resume-career-only-page.resume-career-first-page .resume-career-achievements section + section {
+  margin-top: 4mm;
+  padding-top: 4mm;
+}
+
+.resume-career-only-page.resume-career-first-page .resume-career-achievements ul {
+  line-height: 1.7;
+}
+
+.resume-career-only-page.resume-career-first-page .resume-career-achievements li + li {
+  margin-top: 1.4mm;
 }
 
 .resume-credentials-grid {
   display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
-  margin-top: 10mm;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 1.5mm 0;
+  border-block: 1px solid #cbd5e1;
+  break-inside: avoid;
 }
 
-.resume-credentials-grid > section:first-child {
-  padding-right: 8mm;
+.resume-credentials-column {
+  padding-right: 5mm;
+  border-right: 1px solid #e2e8f0;
 }
 
-.resume-credentials-grid > section + section {
-  padding-left: 8mm;
-  border-left: 1.5px solid #e2e8f0;
+.resume-credentials-grid > section {
+  padding-left: 5mm;
 }
 
-.resume-credentials-grid .resume-record-title {
-  column-gap: 4mm;
+.resume-credentials-column section + section {
+  margin-top: 1.5mm;
+  padding-top: 1.5mm;
+  border-top: 1px solid #e2e8f0;
 }
 
-.resume-credentials-grid .resume-record-title h3 {
-  font-size: 14px;
+.resume-credentials-grid h2 {
+  margin: 0 0 0.5mm;
+  color: #284563;
+  font-size: 12px;
+  line-height: 1.3;
 }
 
-.resume-portfolio-footer {
-  position: absolute;
-  right: 13mm;
-  bottom: 19mm;
-  left: 13mm;
-  display: flex;
-  align-items: baseline;
-  gap: 5mm;
-  padding-top: 3mm;
-  border-top: 2px solid #172033;
+.resume-credentials-grid ul {
+  margin: 0;
+  padding-left: 3mm;
+  list-style: disc;
+}
+
+.resume-credentials-grid li {
+  color: #0f172a;
   font-size: 12px;
   line-height: 1.5;
+  font-weight: 600;
+  word-break: keep-all;
 }
 
-.resume-portfolio-footer > strong {
-  color: #087e80;
-  letter-spacing: 0.18em;
+.resume-credentials-grid li + li {
+  margin-top: 0.6mm;
 }
 
-.resume-portfolio-footer > a {
-  color: #0065cb;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+.resume-credentials-grid li::marker {
+  color: #52637a;
+}
+
+.resume-credentials-grid li > span,
+.resume-dated-credential time {
+  color: #52637a;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.resume-credentials-grid li > span {
+  margin-left: 1mm;
+}
+
+.resume-dated-credential {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 23mm;
+  align-items: baseline;
+  gap: 2mm;
+}
+
+.resume-dated-credential time {
+  font-variant-numeric: tabular-nums;
+}
+
+.resume-credentials-grid .resume-education-meta {
+  display: block;
+  margin-left: 0;
 }
 
 @page resume {
@@ -626,8 +574,8 @@
     min-height: 0;
     margin: 0;
     padding: 10mm 12mm;
-    border: 1px solid var(--line);
-    box-shadow: 0 24px 48px rgba(15, 23, 42, 0.12);
+    border: 0;
+    box-shadow: none;
     box-sizing: border-box;
     overflow: visible;
     break-inside: avoid-page;
@@ -641,22 +589,10 @@
     page-break-after: auto;
   }
 
-  .resume-paper.resume-cover {
-    padding: 15mm 14mm 18mm;
-  }
-
   .resume-paper.resume-career-page {
-    padding: 11mm 13mm 17mm;
+    padding: var(--resume-page-top, 8mm) 11mm var(--resume-page-bottom, 12mm);
   }
 
-  .resume-paper.resume-credentials-page {
-    padding-bottom: 32mm;
-  }
-
-  .page-break {
-    page-break-before: always;
-    break-before: page;
-  }
 }
 
 /* 모바일: A4 폭(210mm)은 유지하고 가로 스크롤로 열람합니다. 인쇄 결과에는 영향 없음. */

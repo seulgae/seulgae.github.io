@@ -14,10 +14,10 @@ test("역할별 재분류에서 기존 기술을 누락하거나 중복하지 �
 test("화면·서버·AI 도구를 백엔드 기술과 구분한다", () => {
   const groups = groupProjectTechnologies(projects[0].skills);
   const items = (id) => groups.find((group) => group.id === id).items;
-  expect(items("backend")).toEqual(["Java", "Spring", "eGovFrame 4.1", "MyBatis"]);
+  expect(items("backend")).toEqual(["Java", "Spring", "eGovFrame 4.1", "MyBatis", "Quartz"]);
   expect(items("database")).toEqual(["CUBRID"]);
   expect(items("frontend")).toEqual(["JSP/JSTL", "JavaScript/jQuery"]);
-  expect(items("runtime")).toEqual(["Apache Tomcat 9", "JBoss", "Linux(Fedora)"]);
+  expect(items("runtime")).toEqual(["Apache Tomcat 9", "JBoss", "Linux(Fedora)", "Apache MINA SSHD"]);
   expect(items("ai")).toEqual(["Claude", "ChatGPT", "Gemini"]);
   expect(items("quality")).toEqual(["CodeRay"]);
 });

@@ -1,62 +1,82 @@
-import profile from "../../data/profile";
+function CareerPoint({ text }) {
+  return (
+    <li>
+      {text.split(/\*\*(.+?)\*\*/g).map((part, index) =>
+        index % 2 === 1 ? <strong key={index}>{part}</strong> : part
+      )}
+    </li>
+  );
+}
 
-/**
- * 이력서에 프로젝트의 역할, 사용 기술, 주요 성과를 한 항목으로 표시합니다.
- * @see "../../data/projects.js"
- * @param {object} props.project 경력 프로젝트 정보
- * @param {number} props.number 이력서에서의 표시 순서
- * @param {boolean} [props.includeTools=false] 개발 도구 포함 여부
- * @param {boolean} [props.showAllAchievements=false] hideInResume 성과까지 모두 표시할지 여부 (경력기술서 전용 화면)
- */
-export function CareerEntry({ project, number, includeTools = false, showAllAchievements = false }) {
-  const stack = project.skills
-    .filter((group) => includeTools || group.label !== "개발 도구")
-    .map((group) => group.value)
-    .join(", ")
-    .split(",")
-    .map((token) => token.trim())
-    .join(" · ");
+function CareerTasks({ tasks }) {
+  return (
+    <section className="resume-career-tasks" aria-label="주요 담당 업무">
+      <h4 className="resume-career-subheading">주요 담당 업무</h4>
+      <ul>{tasks.map((task) => <li key={task}>{task}</li>)}</ul>
+    </section>
+  );
+}
+
+function CareerEntry({ entry }) {
+  const { project, title, scope, stack, tasks, cases } = entry;
   return (
     <article className="resume-career-entry">
-      <div className="resume-career-title">
-        <span className="resume-career-number">{String(number).padStart(2, "0")}</span>
-        <h3>{project.title}</h3>
-      </div>
-      <div className="resume-career-meta">
-        <strong>{project.company}</strong>
-        <span>{project.period}</span>
-        <span>{project.role}{project.team ? ` | ${project.team}` : ""}</span>
-      </div>
-      <p className="resume-career-stack"><strong>STACK</strong><span>{stack}</span></p>
-      <p className="resume-career-description">{project.description}</p>
-      <div className="resume-career-key-result">
-        <strong>KEY RESULT</strong><p>{project.resumeKeyResult || project.achievements[0]?.result}</p>
-      </div>
-      <ul className="resume-career-achievements">
-        {project.achievements.filter((achievement) => showAllAchievements || !achievement.hideInResume).map((achievement) => (
-          <li key={achievement.title}>
-            <h4>{achievement.title}</h4>
-            <p>{achievement.detail}</p>
-            <p className="resume-career-result"><span aria-hidden="true">→ </span>{achievement.result}</p>
-          </li>
+      <header className="resume-project-header">
+        <h4 className="resume-career-title">{title}</h4>
+        <p className="resume-project-meta resume-career-period">
+          <strong>프로젝트 기간</strong>
+          <span>{project.period}</span>
+        </p>
+        <p className="resume-project-meta">
+          <strong>프로젝트 개요</strong>
+          <span>{scope}</span>
+        </p>
+        <p className="resume-project-meta resume-inline-stack">
+          <strong>기술 스택</strong>
+          <span>
+            {stack.map((group) => (
+              <span key={group[0]}>{group.join(" · ")}</span>
+            ))}
+          </span>
+        </p>
+      </header>
+      <CareerTasks tasks={tasks} />
+      <div className="resume-career-achievements">
+        <h4 className="resume-career-subheading">주요 업무 성과</h4>
+        {cases.map((item) => (
+          <section key={item.title}>
+            <h5>{item.title}</h5>
+            <ul>
+              {item.points.map((point) => <CareerPoint key={point} text={point} />)}
+            </ul>
+          </section>
         ))}
-      </ul>
+      </div>
     </article>
   );
 }
 
-/**
- * 경력기술서 머리말(이름·생년월일·총 경력)과 경력 사항 제목을 표시합니다.
- */
-export function CareerHeader() {
+export function CareerCompany({ entries }) {
+  const { project, tenure, position, responsibility } = entries[0];
+  const { companyId, company, companyPeriod, team } = project;
+  const titleId = `resume-company-${companyId}`;
   return (
-    <>
-      <header className="resume-career-header">
-        <h2>경력기술서</h2>
-        <p className="resume-career-person"><strong>{profile.name}</strong><span>{profile.role}</span></p>
-        <p className="resume-career-person-meta">생년월일 {profile.birthDate.replaceAll("-", ".")}<span aria-hidden="true"> | </span>총 경력 {profile.careerSummary.replace(/^약\s*/, "")}</p>
+    <section className="resume-career-company" aria-labelledby={titleId}>
+      <header className="resume-career-company-header">
+        <h3 id={titleId}>{company}</h3>
+        <div className="resume-company-meta">
+          <span className="resume-career-period">
+            {companyPeriod}{tenure && ` (${tenure})`}
+          </span>
+          <span>{position ? `${team.replace("SI 본부", "SI본부")} | ${position}` : team}</span>
+          <span className="resume-company-role">{responsibility}</span>
+        </div>
       </header>
-      <h2 className="resume-work-title" id="resume-work-title">WORK EXPERIENCE <span>경력 사항</span></h2>
-    </>
+      <div className="resume-career-projects">
+        {entries.map((entry) => (
+          <CareerEntry key={entry.project.slug} entry={entry} />
+        ))}
+      </div>
+    </section>
   );
 }

@@ -1,5 +1,5 @@
 /**
- * 프로젝트 skills에는 없지만 홈 기술 인벤토리에 보여야 하는 기술입니다. (profile.js techStack 기준)
+ * 프로젝트 skills에는 없지만 홈 기술 인벤토리에 보여야 하는 기술입니다.
  * 프로젝트 상세의 "사용 기술"에는 영향을 주지 않습니다. 프로젝트에도 보여야 한다면 projects.js에 추가하세요.
  * label은 분류 규칙(AI·모니터링 판단)에만 쓰이며 화면에 표시되지 않습니다.
  */
@@ -21,8 +21,8 @@ export const inventoryExcludedSkills = new Set(["SonarQube", "Swagger", "React",
 // 영역에 등록하지 않은 기술은 기타 도구로 표시합니다.
 export const inventoryZones = {
   client: { detail: "웹 화면 분석 및 서버 데이터 연동", label: "화면", items: ["JSP/JSTL", "JavaScript/jQuery", "HTML/CSS"] },
-  server: { label: "서버 · 인프라", items: ["Linux", "Apache Tomcat 9", "JBoss"] },
-  application: { detail: "REST API 설계 및 업무 로직 구현", label: "애플리케이션", items: ["Java", "Spring", "MyBatis", "JPA"] },
+  server: { label: "서버 · 인프라", items: ["Linux", "Apache Tomcat 9", "JBoss", "Apache MINA SSHD"] },
+  application: { detail: "REST API 설계 및 업무 로직 구현", label: "애플리케이션", items: ["Java", "Spring", "MyBatis", "JPA", "Quartz"] },
   storage: { detail: "실행계획 분석과 인덱스 튜닝", label: "데이터 저장소", items: ["Oracle", "MySQL", "CUBRID"] },
   cache: { detail: "캐시 설계 · TTL 및 메모리 사용량 관리", label: "캐시", items: ["Redis"] },
   messaging: { detail: "Topic 구독 로직 작성 · 이벤트 연동 기능 개발", label: "메시징", items: ["Kafka"] },

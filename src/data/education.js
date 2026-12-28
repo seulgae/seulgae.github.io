@@ -34,7 +34,7 @@ const education = [
     degree: "컴퓨터공학과 학사",
     school: "한양사이버대학교",
     period: "2016.03 - 2021.03",
-    summary: "평점 4.05 / 4.5",
+    summary: "학점 4.05 / 4.5",
   },
 ];
 

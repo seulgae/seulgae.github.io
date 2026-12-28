@@ -3,10 +3,11 @@
 const awards = [
   {
     id: "abacus-2024",
+    resumeTitle: "2024년 통신사업본부 우수사원 본부장상",
     title: "(주)애버커스 통신사업본부 우수사원",
+    issuer: "(주)애버커스",
     date: "2025.01",
-    description:
-      "성실한 업무 수행과 모범적인 근무 태도를 인정받아 2024년 우수사원으로 선정되었으며, 2025년 1월 표창을 받았습니다.",
+    description: "2024년 통신사업본부 우수사원 본부장상 수상",
     links: [
       {
         label: "회사 홈페이지",
@@ -20,10 +21,11 @@ const awards = [
   },
   {
     id: "ucamp-2022",
+    resumeTitle: "U-CAMP 36기 프로젝트 최우수상",
     title: "LG CNS UCAMP 프로젝트 최우수상",
+    issuer: "LG CNS",
     date: "2022.11",
-    description:
-      "사전 평가 시험에서 반 2등을 기록해 2팀 팀장을 맡았고, 4명의 팀원과 협업하여 프로젝트를 최우수상으로 이끌었습니다.",
+    description: "UCAMP 36기 프로젝트 최우수상 수상",
     links: [
       {
         label: "GitHub",

@@ -3,10 +3,8 @@
 // slug        : 프로젝트 고유 식별자 (#project-<slug> 앵커 및 아키텍처 다이어그램 매핑 키)
 // affiliation : 소속 회사 및 부서/팀 표기
 // title       : 홈·이력서에 쓰는 정식 프로젝트 명칭
-// achievements: { caseId?, title, detail, result, compactSummary?, routeSummary?, relatedPosts?, references?, hideInResume?, hideInRoute? }
-//               hideInResume이 true이면 전체 이력서(/resume)에서만 빼고 포트폴리오·경력기술서(/resume/career)에는 표시합니다.
+// achievements: { caseId?, title, detail, result, compactSummary?, routeSummary?, relatedPosts?, references?, hideInRoute? }
 //               hideInRoute가 true이면 새 홈(노선도)의 주요 성과 목록에서 뺍니다.
-//               result는 출력용 이력서의 성과 한 줄로 그대로 재사용됩니다.
 
 const projects = [
   {
@@ -15,16 +13,15 @@ const projects = [
     company: "(주)마이크로 서비스",
     team: "SI 본부",
     affiliation: "(주)마이크로 서비스 | SI 본부",
-    companyPeriod: "2025.09 ~ 2026.08",
+    companyPeriod: "2025.09 ~ 2026.09",
     companySummary:
       "공공 행정 시스템 기능 개선, 조회 성능·보안 취약점 조치 및 서버 점검 자동화 수행",
-    title: "전세사기 피해자 지원관리시스템 개발·운영 유지보수",
-    shortTitle: "전세사기 피해자 지원관리시스템 개발·운영 유지보수",
+    title: "전세사기 피해자 지원관리시스템 개발·운영",
+    shortTitle: "전세사기 피해자 지원관리시스템 개발·운영",
     description:
       "전세사기 피해자 관리 시스템 레거시 고도화, 성능 최적화, 보안 강화, 운영 안정화 및 신규 기능 개발",
-    period: "2025.09 ~ 2026.08",
-    role: "시스템 운영·기능 개발",
-    resumeKeyResult: "SAST 358건 → 4건 · 조회 53초 → 1초 미만 · 서버 점검 4시간 주기 자동화",
+    period: "2025.09 ~ 2026.09",
+    role: "Full-Stack Engineer",
     stackNotes: {
       client: "대민·행정 업무 화면",
       application: "업무 기능과 망간 동기화",
@@ -32,8 +29,8 @@ const projects = [
       storage: "접수 목록 조회와 연계 데이터 저장",
     },
     skills: [
-      { label: "핵심 기술", value: "Java, Spring, eGovFrame 4.1, MyBatis, CUBRID" },
-      { label: "개발 환경", value: "JSP/JSTL, JavaScript/jQuery, Apache Tomcat 9, JBoss, Linux(Fedora)" },
+      { label: "핵심 기술", value: "Java, Spring, eGovFrame 4.1, MyBatis, CUBRID, Quartz" },
+      { label: "개발 환경", value: "JSP/JSTL, JavaScript/jQuery, Apache Tomcat 9, JBoss, Linux(Fedora), Apache MINA SSHD" },
       { label: "개발 도구", value: "Maven, SVN" },
       { label: "품질·보안 분석", value: "CodeRay" },
       { label: "AI 활용 도구", value: "Claude, ChatGPT, Gemini" },
@@ -41,14 +38,14 @@ const projects = [
     mainTasks: [
       "요청 기반 개선 대응 및 오류 분석, 기능 유지보수·자동화 수행",
       "서버 용량 점검, 파일 관리, 리소스 모니터링 등 인프라 운영",
-      "SVN 기반 JAR 패키징 및 SFTP/SSH 활용 운영 환경 배포",
+      "Maven으로 JAR 패키징 후 SFTP/SSH를 통해 운영 환경에 배포",
     ],
     achievements: [
       {
         caseId: "security",
         title: "CodeRay SAST · 웹 취약점 조치 및 연계 SQL 개선",
         detail:
-          "CodeRay 결과를 CWE 유형별로 분류하고 Claude 세션을 나눠 분석·조치안 검토·구현·디버깅에 활용.\n시큐어코딩·미사용 코드 정리, 망간 동기화 정적 SQL 재설계(9개 테이블·97개 컬럼) 및 Jasypt 기반 4개 환경 계정 설정 암호화 수행.\n브라우저 동작 확인 후 직접 재테스트·AS-IS 데이터 대조로 반영 여부 판단",
+          "CodeRay 결과를 CWE 유형별로 분류하고 Claude 세션을 나눠 분석·조치안 검토·구현·디버깅에 활용.\n시큐어코딩·미사용 코드 정리, 망간 동기화 정적 SQL 재설계(9개 테이블·97개 컬럼) 및 Jasypt로 이중화 WEB·WAS 4대의 계정정보 17건 암호화.\n브라우저 동작 확인 후 직접 재테스트·AS-IS 데이터 대조로 반영 여부를 판단하고 SAST 4회 재검증",
         result:
           "SAST 취약점 358건 → 4건 감축, 웹 취약점 16건·SQL Injection 14건 해소 및 계정정보 17건 암호화",
         routeSummary: "CodeRay 검출 358건 → 4건 · 망간 동기화 SQL 정적 전환 및 데이터 대조",
@@ -83,7 +80,7 @@ const projects = [
         detail:
           "Apache SSHD 의존성을 적용하여 SSH 기반 서버 접속 기능을 구현하고, CPU·메모리·디스크 사용률 정보를 주기 수집해 화면에서 시각적으로 확인 가능한 기능 개발",
         result:
-          "서버 용량 정보를 4시간마다 수집하고 화면에서 조회하도록 구현해 수동 점검·월말 보고 업무 개선",
+          "이중화 서버 12대의 자원 정보를 4시간마다 자동 수집하고 화면에서 조회하도록 구현해 수기 점검 시간 단축 및 월말 보고 개선",
         routeSummary: "월말 수기 점검을 SSH 4시간 주기 수집으로 자동화",
         relatedPosts: [
           { slug: "jsch-to-mina-sshd", label: "JSch 협상 실패와 MINA SSHD 전환" },
@@ -95,7 +92,6 @@ const projects = [
           "전세사기피해 도메인 업무를 Markdown 기반 템플릿으로 정형화하고 AI 활용 개발 프로세스를 적용하여 자동화 기능 개발 속도 및 업무 처리 효율을 개선",
         result: "유지보수 시간 30~40% 단축, 업무 효율 60% 향상",
         routeSummary: "반복 유지보수 업무를 Markdown 템플릿으로 정리해 AI 작업에 적용",
-        hideInResume: true,
         hideInRoute: true,
       },
       {
@@ -104,7 +100,6 @@ const projects = [
           "WAI-ARIA 표준 준수 기반 접근성 부적합 항목을 전수 개선하고, UI 가시성 및 사용성 향상을 통해 웹 접근성 품질 개선 수행",
         result: "접근성 준수율 99.7% 달성, 웹 접근성 품질인증마크 획득",
         routeSummary: "웹 접근성 점검 항목 개선과 품질인증 대응",
-        hideInResume: true,
         hideInRoute: true,
       },
     ],
@@ -112,20 +107,19 @@ const projects = [
   {
     slug: "lgu-billing-gw",
     companyId: "abacus",
-    company: "(주)애버커스",
+    company: "(주)지이씨랩",
     team: "빌링시스템팀",
-    affiliation: "(주)애버커스 | 빌링시스템팀",
+    affiliation: "(주)지이씨랩 | 빌링시스템팀",
     companyPeriod: "2022.11 ~ 2025.05",
     companySummary:
       "LG U+ 빌링·GW 연계 시스템 유지보수 및 CloudXper 기업별 청구 관리 기능 개선",
     trackBadge: "개발·운영",
-    title: "빌링 서비스·GW 연계 시스템 유지보수",
-    shortTitle: "빌링 서비스·GW 연계 시스템 유지보수",
+    title: "빌링 서비스·GW 연계 시스템 개발 및 운영",
+    shortTitle: "빌링 서비스·GW 연계 시스템 개발 및 운영",
     description:
       "Kafka 기반 청구·빌링 GW 시스템의 개발 및 운영, 이기종 시스템 연동 및 데이터 흐름 표준화",
     period: "2022.11 ~ 2025.05",
-    role: "SM/SI 서비스 개발 및 연동 시스템 유지보수",
-    resumeKeyResult: "주간 연동 오류 약 70건 → 5건 · 인코딩 오류 95% 감소",
+    role: "Backend Engineer · SM/SI 서비스 개발 및 연동 시스템 유지보수",
     stackNotes: {
       messaging: "원천 시스템의 이벤트 수신",
       application: "이벤트 변환·매핑과 청구 배치",
@@ -149,7 +143,7 @@ const projects = [
         title: "GW 연동 오류 분석 및 대응 체계 개선",
         detail:
           "WhaTap 히트맵 기반 실패 패턴 분석, 오류 유형별 대응 시나리오 매뉴얼화 및 데이터 보정 스크립트 정비로 즉시 대응 절차 마련.\n파트별 오류를 종합·공유하는 일일 메일 보고 체계 구축으로 운영자 대응·PL 검토 지원",
-        result: "주간 Kafka 연동 오류 약 70건 → 5건",
+        result: "주간 Kafka 연동 오류 약 93% 감소(70건 → 5건)에 기여",
         routeSummary: "오류 분류와 담당 파트 일일 보고 · 평소 주간 오류 약 70건 → 5건 수준",
         relatedPosts: [
           { slug: "kafka-gw-data-integrity", label: "Kafka 도메인 GW 데이터 정합성 지키기" },
@@ -173,15 +167,15 @@ const projects = [
   {
     slug: "cloudxper-billing",
     companyId: "abacus",
-    company: "(주)애버커스",
+    company: "(주)지이씨랩",
     team: "빌링시스템팀",
-    affiliation: "(주)애버커스 | 빌링시스템팀",
+    affiliation: "(주)지이씨랩 | 빌링시스템팀",
     companyPeriod: "2022.11 ~ 2025.05",
     companySummary:
       "LG U+ 빌링·GW 연계 시스템 유지보수 및 CloudXper 기업별 청구 관리 기능 개선",
     trackBadge: "SI 프로젝트",
-    title: "CloudXper 플랫폼 고도화 프로젝트",
-    shortTitle: "CloudXper 플랫폼 고도화 프로젝트",
+    title: "CloudXper 플랫폼 고도화",
+    shortTitle: "CloudXper 플랫폼 고도화",
     description:
       "클라우드 저장소 대여 내역과 기업별 청구 정보를 관리하는 서비스의 백엔드 기능 개선 및 대용량 조회 최적화",
     period: "2024.10 ~ 2025.02",
@@ -202,6 +196,10 @@ const projects = [
       "가입·청구·상품·공통 조회 REST API 구현 및 청구 산정 결과 조회 SQL 작성",
       "프로젝트 구조 표준 정의 및 코드 리팩토링 후 팀 공유 및 적용",
       "청구 그룹 필터링에 쓰는 전체 권한 목록을 Redis에 캐싱하는 모듈 개발",
+    ],
+    summaryTasks: [
+      "백엔드 모듈 구조 설계·표준화 및 코드 리팩토링",
+      "가입·청구·상품 REST API 개발, Redis 권한 캐시 적용 및 대용량 청구 목록 조회 최적화",
     ],
     achievements: [
       {
@@ -236,7 +234,7 @@ const projects = [
 export const billingOperationsProject = {
   slug: "lgu-billing-operations",
   companyId: "abacus",
-  affiliation: "(주)애버커스 | 통신사업본부 빌링시스템팀",
+  affiliation: "(주)지이씨랩 | 통신사업본부 빌링시스템팀",
   title: "빌링 디지털 서비스 시스템 운영·개발",
   shortTitle: "빌링 디지털 서비스 시스템 운영·개발",
   period: "2022–2024",

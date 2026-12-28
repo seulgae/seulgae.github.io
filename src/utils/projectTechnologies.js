@@ -8,7 +8,7 @@
  * 아래 분류 규칙에 HTML·CSS·Jasypt가 있어도, 입력(skills)에 그 이름이 없으면 화면에 나오지 않습니다.
  * 과거 홈 기술 인벤토리에서 HTML·CSS·Jasypt가 빠졌던 원인이 바로 이것입니다.
  * 인벤토리가 projects.js의 프로젝트 skills만 입력으로 사용했는데, 세 프로젝트의 skills에는
- * 해당 기술이 없었습니다. (profile.js의 techStack에는 있었음)
+ * 해당 기술이 없었습니다.
  *
  * ▶ 화면에 기술이 안 보일 때 확인 순서
  *   1. 입력 데이터에 그 기술 이름이 있는지 확인합니다.
@@ -58,10 +58,10 @@ export function groupProjectTechnologies(skills) {
       else if (/Kafka/i.test(token)) id = "messaging";
       else if (/^(Oracle|MySQL|CUBRID|Redis|PostgreSQL|Flyway)\b/i.test(token)) id = "database";
       else if (/^(React|JSP|JSTL|JavaScript|jQuery|HTML|CSS|TypeScript|Phaser|Vite|Material UI|WebSquare)\b/i.test(token)) id = "frontend";
-      else if (/^(Linux|Apache Tomcat|Tomcat|JBoss|Docker|nginx|Tailscale)\b/i.test(token)) id = "runtime";
+      else if (/^(Linux|Apache Tomcat|Apache MINA SSHD|Tomcat|JBoss|Docker|nginx|Tailscale)\b/i.test(token)) id = "runtime";
       else if (/^(CodeRay|SonarQube)\b/i.test(token)) id = "quality";
       else if (/WhaTap|모니터링/i.test(token + group.label)) id = "monitoring";
-      else if (/^(Java|Spring|eGovFrame|MyBatis|JPA|Jasypt|WebSocket)\b/i.test(token) || /^카카오/.test(token)) id = "backend";
+      else if (/^(Java|Spring|eGovFrame|MyBatis|JPA|Jasypt|Quartz|WebSocket)\b/i.test(token) || /^카카오/.test(token)) id = "backend";
       groups.get(id).items.push(token);
     });
   });

@@ -155,7 +155,7 @@ SELECT column_name, data_type, data_length, char_length, char_used   -- B: BYTE,
         <table className="rdoc-table rdoc-compare">
           <thead><tr><th>항목</th><th>내용</th></tr></thead>
           <tbody>
-            <tr><td>포트폴리오 기록</td><td>인코딩 오류 약 95% 감소, 신규 연동 실패율 5% 미만 유지 — 문자열 보정과 연동 검증 공통화를 함께 한 결과이며, 원본 자료(분모·처리량)는 추가 확인 대상</td></tr>
+            <tr><td>포트폴리오 기록</td><td>인코딩 오류 95% 감소, 신규 연동 실패율 5% 미만 유지 — 문자열 보정과 연동 검증 공통화를 함께 한 결과이며, 원본 자료(분모·처리량)는 추가 확인 대상</td></tr>
             <tr className="is-key"><td>한계</td><td>데이터 관리 체계의 제약으로 모든 대상 컬럼에 규칙을 등록하지 못함 → 등록하지 못한 컬럼에는 같은 유형의 오류가 남아 0%로 만들지 못함</td></tr>
             <tr><td>구분해서 볼 것</td><td>변환 기능을 만드는 일과, 필요한 컬럼 전체에 규칙을 반영하는 일은 별개의 작업</td></tr>
           </tbody>

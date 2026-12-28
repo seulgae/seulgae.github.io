@@ -5,6 +5,7 @@ import App from "./App";
 import projects, { billingOperationsProject } from "./data/projects";
 import sideProjects, { sideProjectInfrastructure } from "./data/sideProjects";
 import awards from "./data/awards";
+import { careerPages } from "./data/resumeCareer";
 import education from "./data/education";
 import licenses from "./data/licenses";
 import profile from "./data/profile";
@@ -74,7 +75,7 @@ test("간단히 보기를 눌러도 홈의 노선도와 상세 링크가 같은 
   expect(summary.getByText(/CSV 약 10만 건을 4개 요금 유형으로 분류/)).toBeInTheDocument();
   expect(summary.queryByText(/실패 시 JobPass/)).toBeNull();
   await userEvent.click(screen.getByRole("button", { name: "노선도 보기" }));
-  expect(within(main).getByRole("heading", { name: "애버커스 입사" })).toBeInTheDocument();
+  expect(within(main).getByRole("heading", { name: "지이씨랩 입사" })).toBeInTheDocument();
   expect(within(main).queryByText(/CSV 약 10만 건을 4개 요금 유형으로 분류/)).not.toBeInTheDocument();
 });
 
@@ -84,50 +85,52 @@ test.each(["/old", "/old#projects", "/#%", "/#%E0%A4%A"])("%s에서 현재 홈�
   expect(screen.getByRole("button", { name: "간단히 보기" })).toBeInTheDocument();
 });
 
-test("출력용 이력서는 소개 표지와 경력 상세를 분리하고 자격 날짜의 의미를 표시한다", async () => {
+test("출력용 이력서는 두 장에 경력과 수상·자격·학력을 배치한다", async () => {
   await renderAt(paths.resume);
   expect(document.title).toBe("길태형_이력_경력기술서");
 
   const cover = screen.getByRole("region", { name: "이력서 첫 장" });
   expect(within(cover).getByRole("heading", { level: 1, name: "길태형" })).toBeInTheDocument();
   expect(within(cover).getByRole("img", { name: "길태형 증명사진" })).toHaveAttribute("src", "/resume-portrait.jpg");
-  expect(within(cover).getByRole("heading", { name: "ABOUT", exact: true })).toBeInTheDocument();
-  expect(within(cover).getByRole("heading", { name: "TECH STACK", exact: true })).toBeInTheDocument();
-  expect(within(cover).queryByRole("heading", { name: "경력 기술서" })).not.toBeInTheDocument();
-  expect(document.querySelectorAll(".resume-paper")).toHaveLength(3);
-  const careerPage = screen.getByRole("region", { name: "이력서 두 번째 장" });
-  expect(within(careerPage).getAllByRole("article")).toHaveLength(2);
-  expect(within(careerPage).getByRole("heading", { name: projects[0].title })).toBeInTheDocument();
-  expect(within(careerPage).getByRole("heading", { name: projects[1].title })).toBeInTheDocument();
-  expect(within(careerPage).queryByRole("heading", { name: projects[2].title })).not.toBeInTheDocument();
-  expect(within(careerPage).getByText(projects[1].achievements[0].result)).toBeInTheDocument();
-  projects[0].achievements.forEach((item) => {
-    const heading = within(careerPage).queryByRole("heading", { name: item.title });
-    if (item.hideInResume) expect(heading).not.toBeInTheDocument();
-    else expect(heading).toBeInTheDocument();
-  });
-  expect(careerPage.querySelectorAll(".resume-career-key-result")).toHaveLength(2);
+  expect(within(cover).queryByRole("heading", { name: "ABOUT" })).not.toBeInTheDocument();
+  expect(within(cover).queryByRole("heading", { name: "TECH STACK", exact: true })).not.toBeInTheDocument();
+  expect(within(cover).getByText(profile.resumeCover.tagline)).toBeInTheDocument();
+  expect(within(cover).getByText(profile.resumeCover.role)).toBeInTheDocument();
+  expect(within(cover).getByRole("link", { name: profile.email })).toHaveAttribute("href", `mailto:${profile.email}`);
+  expect(document.querySelectorAll(".resume-paper")).toHaveLength(2);
+  const latestCompany = within(cover).getByRole("region", { name: projects[0].company });
+  expect(within(latestCompany).getByRole("heading", { level: 3, name: projects[0].company })).toBeInTheDocument();
+  expect(within(latestCompany).getByRole("heading", { level: 4, name: careerPages[0][0].title })).toBeInTheDocument();
+  expect(within(cover).queryByRole("region", { name: projects[1].company })).not.toBeInTheDocument();
+  const achievements = within(latestCompany).getAllByRole("heading", { level: 5 });
+  expect(achievements).toHaveLength(4);
+  expect(achievements[0]).toHaveTextContent("운영 행정망 Slow Query 분석 및 인덱스 튜닝");
+  expect(within(latestCompany).getByText("SQL Injection 14건 해소")).toBeInTheDocument();
+  expect(within(latestCompany).getByText("Full-Stack Engineer")).toBeInTheDocument();
+  expect(within(latestCompany).getByRole("region", { name: "주요 담당 업무" })).toHaveTextContent(/Maven을 활용한 JAR 패키징/);
 
-  const lastPage = screen.getByRole("region", { name: "이력서 세 번째 장" });
-  expect(within(lastPage).getByRole("heading", { name: projects[2].title })).toBeInTheDocument();
-  projects[2].achievements.forEach((item) => {
-    expect(within(lastPage).getByText(item.detail)).toBeInTheDocument();
-    expect(within(lastPage).getAllByText(item.result).length).toBeGreaterThan(0);
-  });
-  awards.forEach((item) => {
-    expect(within(lastPage).getByRole("heading", { name: item.title })).toBeInTheDocument();
-    expect(within(lastPage).getByText(item.description)).toBeInTheDocument();
-  });
-  education.forEach((item) => {
-    expect(within(lastPage).getByRole("heading", { name: item.degree })).toBeInTheDocument();
-  });
+  const lastPage = screen.getByRole("region", { name: "이력서 두 번째 장" });
+  const previousCompany = within(lastPage).getByRole("region", { name: projects[1].company });
+  expect(within(previousCompany).getByRole("heading", { level: 3, name: projects[1].company })).toBeInTheDocument();
+  expect(within(previousCompany).getAllByRole("heading", { level: 5 })).toHaveLength(5);
+  expect(within(previousCompany).getByRole("heading", { name: "대용량 데이터 처리 및 운영 업무 자동화" })).toBeInTheDocument();
+  expect(within(previousCompany).getByText("4개 요금 유형 분류·적재 자동화")).toBeInTheDocument();
+  expect(within(previousCompany).getByText(/WebSquare/)).toBeInTheDocument();
+  const awardsSection = within(cover).getByRole("region", { name: "수상 이력" });
+  expect(awardsSection.compareDocumentPosition(latestCompany) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  awards.forEach((item) => expect(awardsSection).toHaveTextContent(`${item.resumeTitle} ${item.date}`));
+  const certifications = within(cover).getByRole("region", { name: "보유 자격" });
   licenses.forEach((item) => {
-    const entry = within(lastPage).getByRole("heading", { name: item.title, exact: true }).closest("article");
-    expect(entry).toHaveTextContent(item.date);
-    expect(entry).toHaveTextContent(item.description);
+    expect(certifications).toHaveTextContent(`${item.title} ${item.date.slice(0, 7)}`);
   });
-  const sqldRow = within(lastPage).getByRole("heading", { name: "SQLD", exact: true }).closest("article");
-  expect(sqldRow).not.toHaveTextContent("합격자 발표일");
+  const degree = education.find((item) => item.id === "hycu-bachelor");
+  const academic = within(cover).getByRole("region", { name: "학력·교육" });
+  expect(academic).toHaveTextContent(degree.degree);
+  education.forEach(({ school, period }) => {
+    expect(academic).toHaveTextContent(`${school} | ${period}`);
+  });
+  expect(academic).toHaveTextContent(degree.summary);
+  expect(within(lastPage).queryByRole("heading", { name: /^(수상 이력|보유 자격|학력·교육)$/ })).not.toBeInTheDocument();
 });
 
 test("간단히 보기에서 프로젝트 상세와 문제 해결 사례를 열 수 있다", async () => {
@@ -211,7 +214,7 @@ test("상세 하단 뒤로가기는 이전 화면으로 돌아가고 직접 접�
 
 test("GW 상세 페이지는 해당 프로젝트의 성과와 아키텍처만 표시한다", async () => {
   await renderAt(paths.projectDetail("lgu-billing-gw"));
-  expect(screen.getByRole("heading", { level: 1, name: "빌링 서비스·GW 연계 시스템 유지보수" })).toBeInTheDocument();
+  expect(screen.getByRole("heading", { level: 1, name: "빌링 서비스·GW 연계 시스템 개발 및 운영" })).toBeInTheDocument();
   projects[1].achievements.forEach((item) => {
     expect(screen.getAllByText(item.result)).toHaveLength(1);
   });
@@ -303,15 +306,25 @@ test("경력기술서 전용 주소(/resume/career)는 소개·자격 없이 경
   expect(document.title).toBe("길태형_경력기술서");
   expect(document.querySelectorAll(".resume-paper")).toHaveLength(2);
   expect(screen.queryByRole("region", { name: "이력서 첫 장" })).not.toBeInTheDocument();
-  expect(screen.queryByRole("heading", { name: "AWARDS" })).not.toBeInTheDocument();
+  expect(screen.queryByRole("heading", { name: "수상 이력" })).not.toBeInTheDocument();
   const first = screen.getByRole("region", { name: "경력기술서 첫 장" });
-  expect(within(first).getByRole("heading", { name: projects[0].title })).toBeInTheDocument();
-  expect(within(first).queryByRole("heading", { name: projects[1].title })).not.toBeInTheDocument();
   const second = screen.getByRole("region", { name: "경력기술서 둘째 장" });
-  expect(within(second).getByRole("heading", { name: projects[1].title })).toBeInTheDocument();
-  expect(within(second).getByRole("heading", { name: projects[2].title })).toBeInTheDocument();
-  projects[0].achievements.forEach((item) => {
-    expect(within(first).getByRole("heading", { name: item.title })).toBeInTheDocument();
+  [first, second].forEach((page, index) => {
+    const entries = careerPages[index];
+    const { company, companyPeriod } = entries[0].project;
+    const region = within(page).getByRole("region", { name: company });
+    expect(region.querySelector("header")).toHaveTextContent(companyPeriod);
+    expect(within(region).getAllByRole("heading", { level: 5 }))
+      .toHaveLength(entries.reduce((count, entry) => count + entry.cases.length, 0));
+    for (const entry of entries) {
+      const article = within(region).getByRole("heading", { name: entry.title }).closest("article");
+      expect(within(article.querySelector(".resume-project-header")).getByText(entry.project.period)).toBeInTheDocument();
+      for (const item of entry.cases) {
+        const section = within(article).getByRole("heading", { name: item.title }).closest("section");
+        const points = within(section).getAllByRole("listitem");
+        expect(points.map((point) => point.textContent)).toEqual(item.points.map((text) => text.replaceAll("**", "")));
+      }
+    }
   });
   expect(screen.getByRole("link", { name: "전체 이력서 보기" })).toHaveAttribute("href", paths.resume);
 });
@@ -378,7 +391,7 @@ test("새 홈(/)은 경력 노선을 시간순으로 보여주고 이력서와 �
   expect(document.querySelector(".portfolio-shell")).toBeNull();
   const stops = document.querySelectorAll(".route-stop");
   expect([...stops].map((stop) => stop.querySelector("h2").textContent)).toEqual([
-    "LG CNS U-CAMP 36기", "애버커스 입사", "애버커스 퇴사", "SQLD 취득",
+    "LG CNS U-CAMP 36기", "지이씨랩 입사", "지이씨랩 퇴사", "SQLD 취득",
     "마이크로 서비스 입사", "마이크로 서비스 퇴사", "정보처리기사 취득",
   ]);
   expect(stops[2]).toHaveTextContent("2025.05");
@@ -445,7 +458,7 @@ test("새 홈(/)은 경력 노선을 시간순으로 보여주고 이력서와 �
   const gwStorage = within(gwSkills).getByRole("heading", { name: "데이터 저장소" }).closest(".stack-zone");
   expect(gwStorage).toHaveTextContent("원천·응용 연동 데이터 DB");
   expect(gwStorage).toHaveTextContent("Oracle");
-  expect(gwStorage).toHaveTextContent("MySQL");
+  expect(gwStorage).not.toHaveTextContent("MySQL");
   const gwMetadata = within(gwSkills).getByRole("heading", { name: "연동 메타데이터" }).closest(".stack-zone");
   expect(gwMetadata).toHaveTextContent("매핑 규칙과 연동 DB 형상");
   expect(gwMetadata).toHaveTextContent("Redis");

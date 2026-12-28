@@ -116,7 +116,7 @@ export default function RemediationVerificationDoc() {
           <tbody>
             <tr><td>CodeRay SAST 검출</td><td>358 → 4건</td><td>AI만의 효과가 아니라 전체 보안 조치의 결과</td></tr>
             <tr><td>웹 취약점 · SQL Injection</td><td>16건 · 14건 조치</td><td>점검 항목이 달라 합산하지 않음</td></tr>
-            <tr><td>계정 설정 암호화</td><td>4개 환경 17건</td><td>검출 감소를 모든 보안 문제의 해소로 보지 않음</td></tr>
+            <tr><td>계정 설정 암호화</td><td>이중화 WEB·WAS 4대의 계정정보 17건</td><td>검출 감소를 모든 보안 문제의 해소로 보지 않음</td></tr>
           </tbody>
         </table>
 
