@@ -441,6 +441,19 @@
   text-wrap: pretty;
 }
 
+.resume-career-only-page:not(.resume-career-first-page) {
+  --resume-page-top: 6mm;
+}
+
+.resume-career-only-page:not(.resume-career-first-page) .resume-career-label {
+  margin-bottom: 2mm;
+}
+
+.resume-career-only-page:not(.resume-career-first-page) .resume-career-achievements section + section {
+  margin-top: 2mm;
+  padding-top: 2mm;
+}
+
 .resume-career-only-page.resume-career-first-page .resume-project-header {
   gap: 1.3mm;
   margin-bottom: 2mm;

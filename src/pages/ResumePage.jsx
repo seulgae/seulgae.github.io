@@ -80,12 +80,10 @@ function ResumePage({ careerOnly = false }) {
                 <ResumeCredentials />
               </section>
             )}
-            {index === 0 && (
-              <header className="resume-career-label">
-                <h2>경력기술서</h2>
-                <span>총 경력 {profile.careerSummary}</span>
-              </header>
-            )}
+            <header className="resume-career-label">
+              <h2>경력기술서</h2>
+              <span>총 경력 {profile.careerSummary}</span>
+            </header>
             <CareerCompany entries={entries} />
             <div className="resume-page-number">{index + 1} / {careerPages.length}</div>
           </section>
