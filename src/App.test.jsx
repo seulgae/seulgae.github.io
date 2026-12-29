@@ -56,8 +56,11 @@ test("간단히 보기를 눌러도 홈의 노선도와 상세 링크가 같은 
     name: "프로젝트 상세 보기 · 빌링 디지털 서비스 시스템 운영·개발",
   });
   const open = screen.getByRole("button", { name: "간단히 보기" });
+  const inventory = within(main).getByRole("region", { name: "기술 인벤토리" });
+  expect(within(main).getByRole("link", { name: /최근 경력 바로가기/ }).nextElementSibling).toContainElement(inventory);
   await userEvent.click(open);
 
+  expect(main.querySelectorAll("#skills")).toHaveLength(1);
   expect(window.location.pathname).toBe(paths.home);
   expect(screen.getByRole("main")).toBe(main);
   expect(main).toContainElement(education);

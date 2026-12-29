@@ -130,9 +130,7 @@ export default function TechnologyInventory() {
 
   return (
     <section className="technology-inventory" id="skills" aria-labelledby="technology-inventory-title">
-      <header>
-        <h2 id="technology-inventory-title">기술 인벤토리</h2>
-      </header>
+      <h2 id="technology-inventory-title">기술 인벤토리</h2>
       {mobile ? <InventoryTable /> : (
         <>
           <section className="stack-blueprint" aria-labelledby="stack-service-title">

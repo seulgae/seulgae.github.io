@@ -7,6 +7,7 @@ import useRouteView from "../hooks/useRouteView";
 import useRouteProgress from "../hooks/useRouteProgress";
 import { useTheme } from "../hooks/useTheme";
 import RouteSummary from "../components/route/RouteSummary";
+import TechnologyInventory from "../components/TechnologyInventory";
 import RouteStop from "../components/route/RouteStop";
 import RouteTopbar from "../components/route/RouteTopbar";
 import homeStops from "../data/homeStops";
@@ -49,6 +50,13 @@ function HomePage() {
             ))}
           </nav>
           <a className="route-recent" href="#microservice">최근 경력 바로가기 ↓</a>
+          {!compact && (
+            <div className="route-summary">
+              <div className="route-inventory" data-piece="skills">
+                <TechnologyInventory />
+              </div>
+            </div>
+          )}
         </section>
         <div className="route-line-wrap" ref={routeRef}>
           <span className="route-line" aria-hidden="true"><span className="route-line-fill" /></span>
