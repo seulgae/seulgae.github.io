@@ -81,14 +81,15 @@ test("간단히 보기를 눌러도 홈의 노선도와 상세 링크가 같은 
 
 test("포트폴리오 테마는 간단히 보기와 프로젝트 상세에서 이어진다", async () => {
   const { container } = await renderAt(paths.home);
-  await userEvent.click(screen.getByRole("button", { name: "밝은 테마로 전환" }));
   expect(container.querySelector(".route-home")).toHaveAttribute("data-theme", "light");
+  await userEvent.click(screen.getByRole("button", { name: "어두운 테마로 전환" }));
+  expect(container.querySelector(".route-home")).toHaveAttribute("data-theme", "dark");
   await userEvent.click(screen.getByRole("button", { name: "간단히 보기" }));
   const summary = within(screen.getByRole("article", { name: "포트폴리오 요약" }));
   await userEvent.click(summary.getAllByRole("link", { name: "상세 보기" })[0]);
-  await waitFor(() => expect(container.querySelector(".route-detail")).toHaveAttribute("data-theme", "light"));
-  await userEvent.click(screen.getByRole("button", { name: "어두운 테마로 전환" }));
-  expect(container.querySelector(".route-detail")).toHaveAttribute("data-theme", "dark");
+  await waitFor(() => expect(container.querySelector(".route-detail")).toHaveAttribute("data-theme", "dark"));
+  await userEvent.click(screen.getByRole("button", { name: "밝은 테마로 전환" }));
+  expect(container.querySelector(".route-detail")).toHaveAttribute("data-theme", "light");
 });
 
 test.each(["/old", "/old#projects", "/#%", "/#%E0%A4%A"])("%s에서 현재 홈을 표시한다", async (path) => {

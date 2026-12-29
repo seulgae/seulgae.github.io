@@ -8,7 +8,7 @@ export const ThemeContext = createContext(null);
  * @param {import('react').ReactNode} props.children 테마 상태를 사용하는 하위 화면
  */
 export default function ThemeProvider({ children }) {
-  const [theme, setTheme] = useState("dark");
+  const [theme, setTheme] = useState("light");
   const toggleTheme = () => setTheme((current) => current === "dark" ? "light" : "dark");
 
   return <ThemeContext.Provider value={[theme, toggleTheme]}>{children}</ThemeContext.Provider>;
