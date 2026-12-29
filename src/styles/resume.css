@@ -315,6 +315,27 @@
   line-height: 1.45;
 }
 
+.resume-career-page:not(.resume-career-only-page) {
+  .resume-project-meta:not(.resume-inline-stack) {
+    font-size: 11.5px;
+    line-height: 1.4;
+  }
+
+  .resume-project-meta strong {
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .resume-inline-stack > span {
+    color: #606975;
+  }
+
+  .resume-career-achievements strong {
+    color: #081d36;
+    font-weight: 800;
+  }
+}
+
 .resume-inline-stack > span > span {
   display: block;
 }
@@ -334,8 +355,8 @@
 }
 
 .resume-career-page:not(.resume-career-first-page, .resume-career-only-page) .resume-career-achievements section + section {
-  margin-top: 3.1mm;
-  padding-top: 3.1mm;
+  margin-top: 3.65mm;
+  padding-top: 3.65mm;
 }
 
 .resume-career-achievements h5 {
@@ -396,8 +417,8 @@
 }
 
 .resume-career-first-page:has(.resume-profile) .resume-career-achievements section + section {
-  margin-top: 2.1mm;
-  padding-top: 2.1mm;
+  margin-top: 2.5mm;
+  padding-top: 2.5mm;
 }
 
 .resume-career-achievements li + li {
