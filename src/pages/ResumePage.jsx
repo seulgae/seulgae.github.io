@@ -77,17 +77,14 @@ function ResumePage({ careerOnly = false }) {
             {index === 0 && !careerOnly && (
               <section className="resume-profile" aria-label="프로필">
                 <ResumeCover />
+                <ResumeCredentials />
               </section>
             )}
             <header className="resume-career-label">
               <h2>경력기술서</h2>
               <span>총 경력 {profile.careerSummary}</span>
             </header>
-            <CareerCompany entries={entries} continued={!careerOnly && index === 1} />
-            {!careerOnly && index === 0 && (
-              <CareerCompany entries={[careerPages[1][0]]} introductionOnly />
-            )}
-            {!careerOnly && index === careerPages.length - 1 && <ResumeCredentials />}
+            <CareerCompany entries={entries} />
             <div className="resume-page-number">{index + 1} / {careerPages.length}</div>
           </section>
         );
