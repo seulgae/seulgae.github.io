@@ -402,10 +402,10 @@ test("새 홈(/)은 경력 노선을 시간순으로 보여주고 이력서와 �
     paths.projectCase("lgu-billing-gw", 0),
     paths.projectCase("jeonse-support-system", 0),
   ]);
-  for (const toggle of document.querySelectorAll(".route-stack summary")) {
-    expect(toggle.parentElement.open).toBe(false);
-    await userEvent.click(toggle);
-    expect(toggle.parentElement.open).toBe(true);
+  const stacks = screen.getAllByRole("region", { name: "사용 기술" });
+  expect(stacks).toHaveLength(4);
+  for (const stack of stacks) {
+    expect(stack.closest("details")).toBeNull();
   }
   expect(document.querySelector(".route-page")).not.toBeNull();
   expect(document.querySelector(".portfolio-shell")).toBeNull();

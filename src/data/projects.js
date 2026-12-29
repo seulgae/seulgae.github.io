@@ -34,7 +34,6 @@ const projects = [
     description:
       "국토교통부 전세사기 피해 신청 및 공공기관 업무 처리 시스템",
     period: "2025.09 ~ 2026.09",
-    stackPreview: "Java · Spring · MyBatis · CUBRID",
     role: "Full-Stack Engineer",
     stackNotes: {
       client: "대민·행정 업무 화면",
@@ -126,7 +125,6 @@ const projects = [
     description:
       "LG U+ 빌링 디지털 서비스 시스템 및 Kafka 기반 GW 연동 시스템",
     period: "2022.11 ~ 2025.05",
-    stackPreview: "Kafka · Spring Boot · Oracle · Redis",
     role: "Backend Engineer · SM/SI 서비스 개발 및 연동 시스템 유지보수",
     stackNotes: {
       messaging: "원천 시스템의 이벤트 수신",
@@ -179,7 +177,6 @@ const projects = [
     description:
       "기업별 클라우드 대여 내역 관리 플랫폼",
     period: "2024.10 ~ 2025.02",
-    stackPreview: "Spring Boot · MyBatis · MySQL · Redis",
     role: "플랫폼 서버 백엔드 개발",
     stackNotes: {
       client: "기업별 대여·청구 관리 화면",
@@ -234,7 +231,6 @@ export const billingOperationsProject = {
   title: "빌링 디지털 서비스 시스템 운영·개발",
   shortTitle: "빌링 디지털 서비스 시스템 운영·개발",
   period: "2022–2024",
-  stackPreview: "Spring Boot · Spring Batch · Oracle",
   role: "빌링·청구 API 및 배치 개발·운영",
   mainTasks: [
       billingTasks[2],

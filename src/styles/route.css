@@ -237,9 +237,6 @@
 
 .route-recent { display: inline-block; margin-top: 18px; text-decoration: none; }
 .route-stop { scroll-margin-top: 84px; }
-.route-stack { margin-top: 14px; }
-.route-stack summary { cursor: pointer; font-size: .9rem; font-weight: 600; }
-.route-stack summary span { font-weight: 400; margin-left: 8px; color: var(--route-body); }
 
 @media (max-width: 680px) {
   .route-identity { display: block; }
@@ -258,7 +255,6 @@
   .route-highlights strong { font-size: 1.12rem; margin: 0; }
   .route-highlights span { font-size: .86rem; }
   .route-intro { margin: 4px 0 36px; }
-  .route-stack summary span { display: none; }
 }
 
 .route-stop-text,
@@ -476,10 +472,6 @@
   --accent-wash: #ededed;
 }
 
-.route-page[data-theme="light"] :is(.technology-logo, .architecture-diagrams) {
-  filter: grayscale(1);
-}
-
 .route-inventory .stack-blueprint {
   margin-top: 0;
   padding: 16px;
@@ -535,11 +527,11 @@
   font-size: 0.85rem;
 }
 
-.route-inventory .logo-apachekafka {
+.route-page[data-theme="dark"] .route-inventory .logo-apachekafka {
   filter: invert(1);
 }
 
-.route-inventory :is(.logo-mysql, .logo-oracle, .logo-gradle, .logo-sonarqube) {
+.route-page[data-theme="dark"] .route-inventory :is(.logo-mysql, .logo-oracle, .logo-gradle, .logo-sonarqube) {
   filter: brightness(1.6);
 }
 
