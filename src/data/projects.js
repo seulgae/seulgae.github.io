@@ -177,7 +177,7 @@ const projects = [
     title: "CloudXper 플랫폼 고도화",
     shortTitle: "CloudXper 플랫폼 고도화",
     description:
-      "기업별 클라우드 대여 이용 내역 관리 플랫폼",
+      "기업별 클라우드 대여 내역 관리 플랫폼",
     period: "2024.10 ~ 2025.02",
     stackPreview: "Spring Boot · MyBatis · MySQL · Redis",
     role: "플랫폼 서버 백엔드 개발",
