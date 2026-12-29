@@ -2,6 +2,10 @@
  * 프로젝트 상세를 새 홈(route.css)과 같은 흑백 팔레트로 맞춥니다.
  * 기존 상세 스타일은 portfolio-dark 변수를 쓰므로, 여기서는 변수와 일부 색만 덮어씁니다.
  */
+.route-detail {
+  --header-height: 57px;
+}
+
 .route-detail.portfolio-dark {
   color-scheme: dark;
   --bg: #000;
@@ -19,7 +23,6 @@
   --accent-tint: rgb(255 255 255 / 8%);
   --accent-border: rgb(255 255 255 / 18%);
   --accent-rule: rgb(255 255 255 / 45%);
-  --header-height: 57px;
   --header-bg: rgb(0 0 0 / 90%);
   --header-border: var(--line);
   --overlay: rgb(0 0 0 / 88%);
@@ -107,19 +110,19 @@
 }
 
 @media screen {
-  .route-detail.portfolio-dark .project-case-page {
+  .route-page.route-detail .project-case-page {
     --detail-paper: transparent;
-    --detail-panel: #0b0b0b;
-    --detail-inset: #141414;
-    --detail-title: #fff;
-    --detail-copy: #bdbdbd;
-    --detail-label: #8f8f8f;
-    --detail-rule: #262626;
-    --detail-accent: #fff;
-    --detail-link-bg: #0b0b0b;
-    --detail-link-hover: #1a1a1a;
-    --detail-result: #0b0b0b;
-    --detail-result-ink: #fff;
+    --detail-panel: var(--surface);
+    --detail-inset: var(--surface-strong);
+    --detail-title: var(--route-fg);
+    --detail-copy: var(--route-body);
+    --detail-label: var(--route-muted);
+    --detail-rule: var(--route-line);
+    --detail-accent: var(--route-fg);
+    --detail-link-bg: var(--surface);
+    --detail-link-hover: var(--surface-soft);
+    --detail-result: var(--surface-soft);
+    --detail-result-ink: var(--route-fg);
     padding: 0;
     border: 0;
     border-radius: 0;
@@ -127,7 +130,7 @@
   }
 
   .route-detail .project-case-page .project-detail-header {
-    padding-top: 8px;
+    padding: 8px 0 18px;
   }
 
   .route-detail .project-case-page .project-detail-eyebrow,
@@ -137,13 +140,15 @@
   }
 
   .route-detail .project-case-page .project-detail-header h1 {
+    margin: 8px 0;
     font-size: clamp(1.6rem, 3.4vw, 2.3rem);
     font-weight: 700;
     line-height: 1.32;
   }
 
-  .route-detail .project-case-page .project-detail-meta-line {
+  .route-detail .project-case-page .project-detail-header .project-detail-meta-line {
     margin: 0;
+    line-height: 1.55;
     color: var(--muted);
     font-size: 0.92rem;
   }
@@ -165,17 +170,32 @@
     text-underline-offset: 5px;
   }
 
-  .route-detail .project-case-page .project-case-section {
-    border-color: var(--line);
-  }
-
-  .route-detail .project-case-page .project-case-related a {
-    border-radius: 999px;
+  .route-detail .project-case-page .project-case-related :is(a, button) {
+    border: 1px solid var(--detail-rule);
+    border-radius: 6px;
+    padding: 8px 12px;
     color: var(--text);
   }
 
   .route-detail .project-case-related-featured > :first-child {
     background: var(--surface-soft);
+  }
+
+  .route-detail .project-inline-architecture .architecture-diagrams {
+    border: 1px solid var(--detail-rule);
+    background: var(--surface);
+  }
+
+  .route-detail .project-inline-architecture .arch-figure {
+    margin: 12px 0 16px;
+  }
+
+  .route-detail .project-case-studies > .project-inline-architecture {
+    margin: 0;
+  }
+
+  .route-detail .project-case-service-areas p + p {
+    margin-top: 5px;
   }
 
   /* 구성도: 청록 강조를 흰색·회색 단계로 바꾸고, 재시도처럼 의미 있는 선 색만 남깁니다. */
