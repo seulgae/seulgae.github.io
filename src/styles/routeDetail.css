@@ -198,43 +198,45 @@
     margin-top: 5px;
   }
 
-  /* 구성도: 청록 강조를 흰색·회색 단계로 바꾸고, 재시도처럼 의미 있는 선 색만 남깁니다. */
-  .route-detail.portfolio-dark .project-inline-architecture .architecture-diagrams {
-    border-color: var(--line);
-    background: #070707;
-    color: #e6e6e6;
-  }
+  /* 모든 프로젝트가 같은 명도 체계를 쓰며, 조회는 점선으로 구분합니다. */
+  .route-detail[data-theme] .project-inline-architecture {
+    --diagram-rule: color-mix(in srgb, var(--route-fg) 30%, var(--route-bg));
+    --diagram-highlight: color-mix(in srgb, var(--route-fg) 6%, var(--route-bg));
 
-  .route-detail.portfolio-dark .project-inline-architecture :is(.arch-figure, .arch-theme-event, .arch-theme-cloud, .arch-theme-public) {
-    --arch-color: #f2f2f2;
-    --arch-wash: #1c1c1c;
-  }
+    .arch-figure {
+      --arch-color: var(--route-fg);
+      --arch-wash: var(--diagram-highlight);
+    }
 
-  .route-detail.portfolio-dark .project-inline-architecture :is(.architecture-diagrams h4, .arch-reading-guide strong, .arch-tech, .arch-tool-groups h5, .arch-selection) {
-    color: #e6e6e6;
-  }
+    .architecture-diagrams, .arch-scroll {
+      border-color: var(--line);
+      background: var(--route-bg);
+      color: var(--route-body);
+    }
 
-  .route-detail.portfolio-dark .project-inline-architecture :is(.arch-intro, .arch-legend, .arch-help, .arch-reading-guide p, .arch-tool-groups p, .architecture-diagrams small, .arch-business-context > span) {
-    color: #9a9a9a;
+    :is(.architecture-diagrams h4, .arch-reading-guide strong, .arch-tech, .arch-tool-groups h5, .arch-selection, .arch-selection strong) { color: var(--route-fg); }
+    :is(.arch-intro, .arch-legend, .arch-help, .arch-reading-guide p, .arch-tool-groups p, .architecture-diagrams small, .arch-business-context > span) { color: var(--route-muted); }
+    .arch-canvas pattern circle { fill: var(--route-hair); }
+    .arch-zone rect { fill: var(--surface); stroke: var(--diagram-rule); }
+    .arch-zone text { fill: var(--route-body); }
+    .arch-zone-owned rect { fill: var(--arch-wash); stroke: var(--route-muted); }
+    .arch-zone-owned text, .arch-node-title { fill: var(--route-fg); }
+    .arch-node-bg { fill: var(--surface); stroke: var(--diagram-rule); }
+    .arch-node-owned .arch-node-bg { stroke: var(--arch-color); }
+    .arch-node:is(:hover, :focus-visible, [aria-pressed="true"]) .arch-node-bg {
+      fill: color-mix(in srgb, var(--route-fg) 14%, var(--route-bg));
+      stroke: var(--arch-color);
+    }
+    .arch-node-line { fill: var(--route-body); }
+    .arch-glyph { stroke: var(--route-body); }
+    .arch-edge text { fill: var(--route-body); stroke: var(--route-bg); }
+    .arch-edge.arch-lookup path { stroke: var(--route-muted); }
+    .arch-arrowhead.arch-lookup { fill: var(--route-muted); }
+    .arch-edge.arch-retry path { stroke: var(--route-body); stroke-dasharray: 8 3 2 3; }
+    .arch-arrowhead.arch-retry { fill: var(--route-body); }
+    .arch-reading-guide li { border-color: var(--line); }
+    .arch-business-context, .arch-selection { background: var(--diagram-highlight); }
   }
-
-  .route-detail.portfolio-dark .project-inline-architecture .arch-scroll {
-    border-color: var(--line);
-    background: #000;
-  }
-
-  .route-detail.portfolio-dark .project-inline-architecture .arch-canvas pattern circle { fill: #1f1f1f; }
-  .route-detail.portfolio-dark .project-inline-architecture .arch-zone rect { fill: #0d0d0d; stroke: #3a3a3a; }
-  .route-detail.portfolio-dark .project-inline-architecture .arch-zone text { fill: #a6a6a6; }
-  .route-detail.portfolio-dark .project-inline-architecture .arch-node-bg { fill: #141414; stroke: #4a4a4a; }
-  .route-detail.portfolio-dark .project-inline-architecture .arch-node-title { fill: #fff; }
-  .route-detail.portfolio-dark .project-inline-architecture .arch-node-line { fill: #b0b0b0; }
-  .route-detail.portfolio-dark .project-inline-architecture .arch-glyph { stroke: #b0b0b0; }
-  .route-detail.portfolio-dark .project-inline-architecture .arch-edge text { fill: #c8c8c8; stroke: #000; }
-  .route-detail.portfolio-dark .project-inline-architecture .arch-edge.arch-lookup path { stroke: #9a9a9a; }
-  .route-detail.portfolio-dark .project-inline-architecture .arch-arrowhead.arch-lookup { fill: #9a9a9a; }
-  .route-detail.portfolio-dark .project-inline-architecture .arch-reading-guide li { border-color: var(--line); }
-  .route-detail.portfolio-dark .project-inline-architecture .arch-business-context { background: #141414; }
 }
 
 @media (max-width: 1024px) {
