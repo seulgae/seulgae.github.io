@@ -122,7 +122,12 @@ function RouteStop({ id, date, title, text, reference, image, entries, current, 
                       {entry.link.label}<FiArrowUpRight aria-hidden="true" />
                     </a>
                   )}
-                  {(entry.stack || entry.project) && <ProjectStackInventory stack={entry.stack ?? entry.project} />}
+                  {entry.project && (
+                    <details className="route-stack">
+                      <summary>기술 구성 <span>{entry.project.stackPreview}</span></summary>
+                      <ProjectStackInventory stack={entry.stack ?? entry.project} />
+                    </details>
+                  )}
                   {entry.project && <RouteProject project={entry.project} />}
                 </div>
                 {entry.image && <RoutePhoto image={entry.image} />}

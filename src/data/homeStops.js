@@ -1,7 +1,7 @@
 import awards from "./awards";
 import education from "./education";
 import licenses from "./licenses";
-import { billingOperationsProject, findProjectBySlug } from "./projects";
+import { abacusPortfolioCompany, billingOperationsProject, findProjectBySlug } from "./projects";
 import sideProjects from "./sideProjects";
 
 const ucampAward = awards.find(({ id }) => id === "ucamp-2022");
@@ -28,7 +28,7 @@ const homeStops = [
     id: "ucamp",
     date: "2022.09",
     title: "LG CNS U-CAMP 36기",
-    text: "애버커스 협력사 교육 · Java/Spring 팀 프로젝트",
+    text: "LG CNS 중소기업 상생 협력사 교육",
     reference: ucamp.reference,
     entries: [
       {
@@ -47,10 +47,10 @@ const homeStops = [
   {
     id: "abacus",
     date: "2022.11",
-    title: "지이씨랩 입사",
-    summaryTitle: "(주)지이씨랩",
+    title: "(주)지이씨랩 입사",
+    summaryTitle: abacusPortfolioCompany,
     endId: "abacus-end",
-    text: "U-CAMP 수료 후 통신사업본부 빌링시스템팀 합류",
+    text: "애버커스 통신사업본부 빌링시스템팀 합류",
     entries: [
       {
         date: billingOperationsProject.period,
@@ -59,7 +59,7 @@ const homeStops = [
         project: billingOperationsProject,
       },
       {
-        date: "2024.10–2025.02",
+        date: cloudProject.period,
         title: "CloudXper 플랫폼 고도화",
         tasks: cloudProject.summaryTasks,
         project: cloudProject,
@@ -77,10 +77,8 @@ const homeStops = [
       },
       {
         title: "빌링 GW 시스템 운영·개발",
-        tasks: [
-          "Kafka 기반 GW 연동 시스템 모니터링·장애 대응 및 로그 기반 원인 분석·조치",
-          "Kafka 토픽 구독 및 발행 이벤트의 데이터 변환·매핑 로직 개발",
-        ],
+        date: `빌링·GW 전체 기간 ${findProjectBySlug("lgu-billing-gw").period}`,
+        tasks: findProjectBySlug("lgu-billing-gw").mainTasks,
         stack: {
           skills: [
             { label: "핵심 기술", value: "Java, Spring Boot(2.x.x), JPA, Kafka, Oracle, Redis" },
@@ -104,7 +102,7 @@ const homeStops = [
   {
     id: "abacus-end",
     date: "2025.05",
-    title: "지이씨랩 퇴사",
+    title: "(주)지이씨랩 퇴사",
   },
   {
     id: "sqld",
@@ -131,16 +129,13 @@ const homeStops = [
     id: "microservice",
     date: "2025.09",
     title: "마이크로 서비스 입사",
-    summaryTitle: "마이크로 서비스",
+    summaryTitle: "(주)마이크로 서비스",
     endId: "microservice-end",
     entries: [
       {
         title: "전세사기 피해자 지원관리시스템 개발·운영",
-        tasks: [
-          "시스템 요청 게시판 기반 개선 요청 분석 및 오류 대응, 기능 유지보수 및 데이터 검증 자동화 수행",
-          "Maven으로 JAR 패키징 후 SFTP/SSH를 통해 운영 환경에 배포",
-          "서버 용량 점검 및 파일 관리, 리소스 모니터링을 통한 운영 환경 관리",
-        ],
+        date: findProjectBySlug("jeonse-support-system").period,
+        tasks: findProjectBySlug("jeonse-support-system").mainTasks,
         link: { label: "대민 서비스 바로가기", href: "https://jeonse.kgeop.go.kr/" },
         project: findProjectBySlug("jeonse-support-system"),
       },

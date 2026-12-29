@@ -10,7 +10,7 @@ import { jeonseCases } from "../data/projectCases";
 const securityPostOrder = [
   "claude-assisted-security-remediation", "cwe-79-xss-remediation", "cwe-476-null-dereference",
   "cwe-330-489-dead-code-removal", "cwe-209-error-message-exposure",
-  "dynamic-to-static-sync-query", "cwe-615-sensitive-comments",
+  "cwe-615-sensitive-comments",
 ];
 
 /**
@@ -29,7 +29,8 @@ export default function JeonseProjectDetail({ project, showMobileBack = false })
 
       <section className="project-case-section" id="overview" aria-labelledby="overview-title">
         <p className="project-case-kicker">01 · OVERVIEW</p><h2 id="overview-title">프로젝트 소개</h2>
-        <p><strong>피해 신청부터 심의·의결, 결정문 발급과 진위확인까지 연결하는 공공 서비스입니다.</strong></p>
+        <p><strong>{project.description}</strong></p>
+        <p>피해 신청부터 심의·의결, 결정문 발급과 진위확인까지 연결하는 공공 서비스입니다.</p>
         <p>피해자는 온라인으로 신청하고 처리 현황과 결정 결과를 확인합니다.<br />행정기관은 접수된 피해 건을 조사·심의하고, 지원기관은 결정의 진위를 확인해 후속 지원에 활용합니다.</p>
         <p>이 시스템의 운영·유지보수를 담당하며 보안 점검 조치, 목록 조회 성능 개선과 서버 점검 자동화를 수행했습니다.</p>
       </section>
@@ -73,7 +74,7 @@ export default function JeonseProjectDetail({ project, showMobileBack = false })
           const isSecurity = achievement.caseId === "security";
           return (
             <article className="project-case-study" id={`case-${index + 1}`} key={achievement.caseId}>
-              <header><span>CASE 0{index + 1}</span><h3>{context.title}</h3></header>
+              <header><span>CASE 0{index + 1}</span><h3>{achievement.title}</h3></header>
               {achievement.architectureSlug && <InlineProjectArchitecture slug={achievement.architectureSlug} label={achievement.architectureLabel} figureIds={achievement.architectureFigures} showHelp={false} />}
               <div className="project-case-step"><h4>발생한 문제</h4>{context.problem.map((line) => <p key={line}>{line}</p>)}</div>
               <div className="project-case-step"><h4>해결 과정</h4>

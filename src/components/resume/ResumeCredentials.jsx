@@ -39,7 +39,7 @@ export default function ResumeCredentials() {
         <ul>
           {education.map((item) => (
             <li key={item.id}>
-              {item.id === "lgcns-ucamp" ? "U-CAMP 36기 협력사 상생 교육 프로그램" : item.degree}
+              {item.degree}
               {item.id === "hycu-bachelor" && <span>{item.summary}</span>}
               <span className="resume-education-meta">
                 {item.school} | {item.period}

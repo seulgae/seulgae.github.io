@@ -72,7 +72,7 @@ const diagrams = {
   "cloudxper-billing": {
     theme: "cloud",
     intro: "로그인할 때 Redis 권한 캐시(TTL 12시간)를 먼저 확인하고, 로그인 사용자의 권한 키로 청구 그룹을 단계별로 조회하는 흐름입니다.",
-    businessContext: { label: "서비스 목적", items: ["클라우드 저장소 대여 내역", "기업별 청구 관리"], description: "저장소 대여 내역을 바탕으로 기업별 청구 정보를 조회·관리하는 서비스" },
+    businessContext: { label: "서비스 목적", items: ["클라우드 가상 서버 대여 내역", "기업별 청구 관리"], description: "가상 서버 대여 내역을 바탕으로 기업별 청구 정보를 조회·관리하는 서비스" },
     figures: [{
       id: "cloud-request", title: "01 / 로그인 권한 캐시 · TTL 12시간", height: 470,
       summary: "로그인하면 사용자 권한 API로 로그인 사용자의 권한을 받고, Redis의 전체 권한 목록 캐시를 확인합니다. 캐시가 없을 때만 전체 권한 목록 API(요건 문서 기준 수십만~100만 건)를 호출해 Redis에 적재하고(TTL 12시간), 받은 권한 코드로 필요한 항목만 꺼내(HMGET) 청구 그룹 조회를 거릅니다.",

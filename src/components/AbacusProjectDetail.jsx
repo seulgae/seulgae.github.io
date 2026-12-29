@@ -30,6 +30,7 @@ export default function AbacusProjectDetail({ project, showMobileBack = false })
 
       <section className="project-case-section" id="overview" aria-labelledby="overview-title">
         <p className="project-case-kicker">01 · OVERVIEW</p><h2 id="overview-title">{detail.overviewTitle}</h2>
+        {project.description && <p><strong>{project.description}</strong></p>}
         {detail.overview.map((line) => <p key={line}>{line}</p>)}
       </section>
 
@@ -51,7 +52,7 @@ export default function AbacusProjectDetail({ project, showMobileBack = false })
           return <Fragment key={achievement.caseId}>
             {context.figureBefore && <InlineProjectArchitecture slug={project.slug} label={context.figureBefore.label} figureIds={context.figureBefore.figureIds} showHelp={false} />}
             <article className="project-case-study" id={`case-${index + 1}`}>
-            <header><span>CASE 0{index + 1} · {context.label}</span><h3>{context.title}</h3></header>
+            <header><span>CASE 0{index + 1} · {context.label}</span><h3>{achievement.title}</h3></header>
             {context.figureInside && <InlineProjectArchitecture slug={project.slug} label={context.figureInside.label} figureIds={context.figureInside.figureIds} showHelp={false} />}
             <div className="project-case-step"><h4>발생한 문제</h4>{context.problem.map((line) => <p key={line}>{line}</p>)}</div>
             {context.rationale && (

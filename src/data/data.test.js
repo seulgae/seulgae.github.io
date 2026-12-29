@@ -1,6 +1,8 @@
 import { describe, expect, test } from "vitest";
 import { jeonseCases } from "./projectCases";
 import projects, { billingOperationsProject, projectCases } from "./projects";
+import { highlights } from "./careerContent";
+import { careerPages } from "./resumeCareer";
 import homeStops from "./homeStops";
 import education from "./education";
 import awards from "./awards";
@@ -35,6 +37,18 @@ describe("projects", () => {
     expect(listed.map(({ slug }) => slug).sort()).toEqual(
       [...projects, billingOperationsProject].map(({ slug }) => slug).sort(),
     );
+  });
+
+  test("이력서의 모든 성과와 대표 수치가 공개된 프로젝트 사례와 일치한다", () => {
+    const cases = [...projects, billingOperationsProject].flatMap(projectCases);
+    const printed = careerPages.flat().flatMap(({ cases }) => cases);
+    expect(cases.map(({ title }) => title).sort()).toEqual(printed.map(({ title }) => title).sort());
+    for (const { title, points } of printed) {
+      expect(cases.find((item) => item.title === title).result).toBe(points.at(-1).replaceAll("**", ""));
+    }
+    for (const { caseId, metric } of highlights) {
+      expect(cases.find((item) => item.caseId === caseId).result).toContain(metric);
+    }
   });
 
   test("성과 항목에는 이력서에 쓰이는 result가 있다", () => {

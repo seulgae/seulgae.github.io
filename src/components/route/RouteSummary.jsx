@@ -31,18 +31,14 @@ export default function RouteSummary() {
   return (
     <article className="route-summary" aria-label="포트폴리오 요약">
       <header className="summary-intro">
-        <h1 data-piece="identity">{profile.name} <span>백엔드 개발자 · {profile.careerSummary}</span></h1>
-        <p data-piece="about">{profile.intro.background[0]}</p>
+        <h1 data-piece="identity">{profile.name} <span>{profile.resumeCover.jobTitle} · {profile.careerSummary}</span></h1>
+        <p data-piece="about">{profile.resumeCover.tagline} <strong>{profile.resumeCover.role}</strong></p>
         <div className="summary-links" data-piece="contact">
           <a href={`mailto:${profile.email}`}>{profile.email}</a>
           <a href={profile.links.github}>GitHub (@seulgae) ↗</a>
           <Link to={paths.resumeCareer}>경력기술서 (A4)</Link>
         </div>
       </header>
-
-      <div className="route-inventory" data-piece="skills">
-        <TechnologyInventory />
-      </div>
 
       <section className="summary-work" aria-label="프로젝트 경험">
         <h2>프로젝트 경험</h2>
@@ -54,7 +50,7 @@ export default function RouteSummary() {
               <div key={stop.id} className="summary-company">
                 <header>
                   <span className="route-date">{stop.date}–{stop.endDate}</span>
-                  <h3>{company?.company ?? stop.summaryTitle}</h3>
+                  <h3>{stop.summaryTitle ?? company?.company}</h3>
                   <span>{company?.team}</span>
                 </header>
                 <div>
@@ -80,6 +76,10 @@ export default function RouteSummary() {
           })}
         </div>
       </section>
+
+      <div className="route-inventory" data-piece="skills">
+        <TechnologyInventory />
+      </div>
 
       <div className="summary-history">
         <Records title="수상 이력" items={awards} />

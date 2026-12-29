@@ -18,7 +18,7 @@ function CareerTasks({ tasks }) {
 }
 
 function CareerEntry({ entry }) {
-  const { project, title, scope, stack, tasks, cases } = entry;
+  const { project, title, stack, tasks, cases } = entry;
   return (
     <article className="resume-career-entry">
       <header className="resume-project-header">
@@ -29,7 +29,7 @@ function CareerEntry({ entry }) {
         </p>
         <p className="resume-project-meta">
           <strong>프로젝트 개요</strong>
-          <span>{scope}</span>
+          <span>{project.description}</span>
         </p>
         <p className="resume-project-meta resume-inline-stack">
           <strong>기술 스택</strong>

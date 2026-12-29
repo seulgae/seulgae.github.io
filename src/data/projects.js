@@ -1,3 +1,7 @@
+import { careerCases, publicServiceTasks, billingTasks } from "./careerContent";
+
+export const abacusPortfolioCompany = "(주)지이씨랩 · 애버커스 통신사업본부";
+
 // 프로젝트 경력의 단일 출처(single source of truth).
 //
 // slug        : 프로젝트 고유 식별자 (#project-<slug> 앵커 및 아키텍처 다이어그램 매핑 키)
@@ -5,6 +9,15 @@
 // title       : 홈·이력서에 쓰는 정식 프로젝트 명칭
 // achievements: { caseId?, title, detail, result, compactSummary?, routeSummary?, relatedPosts?, references?, hideInRoute? }
 //               hideInRoute가 true이면 새 홈(노선도)의 주요 성과 목록에서 뺍니다.
+
+function careerOutcome(caseId) {
+  const { title, points } = careerCases[caseId];
+  return { title, result: points.at(-1).replaceAll("**", "") };
+}
+
+function careerActions(caseId) {
+  return careerCases[caseId].points.slice(0, -1).map((point) => point.replaceAll("**", "")).join("\n");
+}
 
 const projects = [
   {
@@ -19,8 +32,9 @@ const projects = [
     title: "전세사기 피해자 지원관리시스템 개발·운영",
     shortTitle: "전세사기 피해자 지원관리시스템 개발·운영",
     description:
-      "전세사기 피해자 관리 시스템 레거시 고도화, 성능 최적화, 보안 강화, 운영 안정화 및 신규 기능 개발",
+      "국토교통부 전세사기 피해 신청 및 공공기관 업무 처리 시스템",
     period: "2025.09 ~ 2026.09",
+    stackPreview: "Java · Spring · MyBatis · CUBRID",
     role: "Full-Stack Engineer",
     stackNotes: {
       client: "대민·행정 업무 화면",
@@ -35,23 +49,15 @@ const projects = [
       { label: "품질·보안 분석", value: "CodeRay" },
       { label: "AI 활용 도구", value: "Claude, ChatGPT, Gemini" },
     ],
-    mainTasks: [
-      "요청 기반 개선 대응 및 오류 분석, 기능 유지보수·자동화 수행",
-      "서버 용량 점검, 파일 관리, 리소스 모니터링 등 인프라 운영",
-      "Maven으로 JAR 패키징 후 SFTP/SSH를 통해 운영 환경에 배포",
-    ],
+    mainTasks: publicServiceTasks,
     achievements: [
       {
         caseId: "security",
-        title: "CodeRay SAST · 웹 취약점 조치 및 연계 SQL 개선",
+        ...careerOutcome("security"),
         detail:
-          "CodeRay 결과를 CWE 유형별로 분류하고 Claude 세션을 나눠 분석·조치안 검토·구현·디버깅에 활용.\n시큐어코딩·미사용 코드 정리, 망간 동기화 정적 SQL 재설계(9개 테이블·97개 컬럼) 및 Jasypt로 이중화 WEB·WAS 4대의 계정정보 17건 암호화.\n브라우저 동작 확인 후 직접 재테스트·AS-IS 데이터 대조로 반영 여부를 판단하고 SAST 4회 재검증",
-        result:
-          "SAST 취약점 358건 → 4건 감축, 웹 취약점 16건·SQL Injection 14건 해소 및 계정정보 17건 암호화",
-        routeSummary: "CodeRay 검출 358건 → 4건 · 망간 동기화 SQL 정적 전환 및 데이터 대조",
+          "CodeRay 결과를 CWE 유형별로 분류하고 Claude 세션을 나눠 분석·조치안 검토·구현·디버깅에 활용.\n시큐어코딩·미사용 코드 정리 및 Jasypt로 이중화 WEB·WAS 4대의 계정정보 17건 암호화.\n브라우저 재테스트와 SAST 4회 재검증으로 반영 결과 확인",
         relatedPosts: [
           { slug: "claude-assisted-security-remediation", label: "Claude 세션 분리와 취약점 조치·검증 과정" },
-          { slug: "dynamic-to-static-sync-query", label: "망간 동기화 정적 쿼리 전환기" },
           { slug: "cwe-79-xss-remediation", label: "CWE-79 XSS 200건 조치" },
           { slug: "cwe-476-null-dereference", label: "CWE-476 NPE 공통 유틸 해결" },
           { slug: "cwe-330-489-dead-code-removal", label: "CWE-330·489 미사용 코드 제거" },
@@ -61,29 +67,30 @@ const projects = [
       },
       {
         caseId: "query-tuning",
-        title: "운영 행정망 Slow Query 분석 및 인덱스 튜닝",
+        ...careerOutcome("query-tuning"),
         anchorId: "achievement-query-index-tuning",
-        detail:
-          "실행계획을 기반으로 Full Scan 및 병목 구간을 분석하고, 조회 패턴에 맞는 인덱스 설계와 SQL 조건 개선을 수행하여 반복 발생하는 Slow Query를 최적화",
-        result: "조회 53초 → 1초 미만, 이후 월간 점검에서 주요 업무 화면 조회 Slow Query 관련 특이사항 0건",
-        routeSummary: "복합 인덱스 적용 · 접수 목록 SQL 약 53초 → 1초 미만",
+        detail: careerActions("query-tuning"),
         relatedPosts: [
           { slug: "cubrid-query-plan-index-tuning", label: "53초 조회 CUBRID 복합 인덱스 설계" },
         ],
       },
       {
         caseId: "server-monitoring",
-        title: "인프라 용량 관리 모니터링 자동화 및 점검 프로세스 표준화",
+        ...careerOutcome("server-monitoring"),
         architectureSlug: "jeonse-support-system",
         architectureFigures: ["public-monitoring"],
         architectureLabel: "서버 점검 수집",
-        detail:
-          "Apache SSHD 의존성을 적용하여 SSH 기반 서버 접속 기능을 구현하고, CPU·메모리·디스크 사용률 정보를 주기 수집해 화면에서 시각적으로 확인 가능한 기능 개발",
-        result:
-          "이중화 서버 12대의 자원 정보를 4시간마다 자동 수집하고 화면에서 조회하도록 구현해 수기 점검 시간 단축 및 월말 보고 개선",
-        routeSummary: "월말 수기 점검을 SSH 4시간 주기 수집으로 자동화",
+        detail: careerActions("server-monitoring"),
         relatedPosts: [
           { slug: "jsch-to-mina-sshd", label: "JSch 협상 실패와 MINA SSHD 전환" },
+        ],
+      },
+      {
+        caseId: "static-sync",
+        ...careerOutcome("static-sync"),
+        detail: careerActions("static-sync"),
+        relatedPosts: [
+          { slug: "dynamic-to-static-sync-query", label: "망간 동기화 정적 쿼리 전환기" },
         ],
       },
       {
@@ -109,7 +116,7 @@ const projects = [
     companyId: "abacus",
     company: "(주)지이씨랩",
     team: "빌링시스템팀",
-    affiliation: "(주)지이씨랩 | 빌링시스템팀",
+    affiliation: `${abacusPortfolioCompany} | 빌링시스템팀`,
     companyPeriod: "2022.11 ~ 2025.05",
     companySummary:
       "LG U+ 빌링·GW 연계 시스템 유지보수 및 CloudXper 기업별 청구 관리 기능 개선",
@@ -117,8 +124,9 @@ const projects = [
     title: "빌링 서비스·GW 연계 시스템 개발 및 운영",
     shortTitle: "빌링 서비스·GW 연계 시스템 개발 및 운영",
     description:
-      "Kafka 기반 청구·빌링 GW 시스템의 개발 및 운영, 이기종 시스템 연동 및 데이터 흐름 표준화",
+      "LG U+ 빌링 디지털 서비스 시스템 및 Kafka 기반 GW 연동 시스템",
     period: "2022.11 ~ 2025.05",
+    stackPreview: "Kafka · Spring Boot · Oracle · Redis",
     role: "Backend Engineer · SM/SI 서비스 개발 및 연동 시스템 유지보수",
     stackNotes: {
       messaging: "원천 시스템의 이벤트 수신",
@@ -132,19 +140,13 @@ const projects = [
       { label: "개발 도구", value: "Maven, GitLab, Swagger" },
       { label: "모니터링", value: "WhaTap" },
     ],
-    mainTasks: [
-      "Kafka Topic 기반 데이터 처리 로직 설계·구현 및 연동 시스템 모니터링·장애 대응",
-      "빌링 요금·위약금 조회 및 전자세금계산서·청구 API 설계·개발",
-      "Spring Batch 기반 배치 처리 및 리포팅 자동화 시스템 개발·운영",
-    ],
+    mainTasks: billingTasks.slice(0, 2),
     achievements: [
       {
         caseId: "gw-error-reporting",
-        title: "GW 연동 오류 분석 및 대응 체계 개선",
+        ...careerOutcome("gw-error-reporting"),
         detail:
           "WhaTap 히트맵 기반 실패 패턴 분석, 오류 유형별 대응 시나리오 매뉴얼화 및 데이터 보정 스크립트 정비로 즉시 대응 절차 마련.\n파트별 오류를 종합·공유하는 일일 메일 보고 체계 구축으로 운영자 대응·PL 검토 지원",
-        result: "주간 Kafka 연동 오류 약 93% 감소(70건 → 5건)에 기여",
-        routeSummary: "오류 분류와 담당 파트 일일 보고 · 평소 주간 오류 약 70건 → 5건 수준",
         relatedPosts: [
           { slug: "kafka-gw-data-integrity", label: "Kafka 도메인 GW 데이터 정합성 지키기" },
           { slug: "gw-daily-error-reporting-workflow", label: "일일 오류 보고와 담당 파트 조치 연결" },
@@ -152,12 +154,10 @@ const projects = [
       },
       {
         caseId: "gw-validation",
-        title: "GW 연동 데이터 검증 공통화 및 정합성 대응",
+        ...careerOutcome("gw-validation"),
         architectureSlug: "lgu-billing-gw",
         detail:
           "유큐브 화면(MS949)과 응용 DB의 인코딩 차이로 생긴 바이트 길이 초과를 Java 변환 로직과 Subscriber 검증으로 개선\n연동 검증 로직을 공통 모듈로 표준화하여 신규 연동 추가 시 자동 적용",
-        result: "인코딩 오류 95% 감소, 신규 연동 실패율 5% 미만 유지",
-        routeSummary: "인코딩 차이에 따른 바이트 길이 오류 보정 및 검증 로직 공통화",
         relatedPosts: [
             { slug: "gw-encoding-byte-length-validation", label: "문자셋 차이와 Java 바이트 길이 보정" },
         ],
@@ -169,7 +169,7 @@ const projects = [
     companyId: "abacus",
     company: "(주)지이씨랩",
     team: "빌링시스템팀",
-    affiliation: "(주)지이씨랩 | 빌링시스템팀",
+    affiliation: `${abacusPortfolioCompany} | 빌링시스템팀`,
     companyPeriod: "2022.11 ~ 2025.05",
     companySummary:
       "LG U+ 빌링·GW 연계 시스템 유지보수 및 CloudXper 기업별 청구 관리 기능 개선",
@@ -177,8 +177,9 @@ const projects = [
     title: "CloudXper 플랫폼 고도화",
     shortTitle: "CloudXper 플랫폼 고도화",
     description:
-      "클라우드 저장소 대여 내역과 기업별 청구 정보를 관리하는 서비스의 백엔드 기능 개선 및 대용량 조회 최적화",
+      "기업별 클라우드 컴퓨팅 인스턴스 이용 내역 및 과금 관리 플랫폼",
     period: "2024.10 ~ 2025.02",
+    stackPreview: "Spring Boot · MyBatis · MySQL · Redis",
     role: "플랫폼 서버 백엔드 개발",
     stackNotes: {
       client: "기업별 대여·청구 관리 화면",
@@ -204,24 +205,19 @@ const projects = [
     achievements: [
       {
         caseId: "permission-cache",
-        title: "로그인 권한 조회 Redis 캐시 전환 및 응답 단축",
+        ...careerOutcome("permission-cache"),
         architectureSlug: "cloudxper-billing",
         detail:
           "권한 데이터 저장소를 DB에서 Redis 캐시(TTL 12h, Cache-Aside)로 전환",
-        result:
-          "로그인 권한 조회 약 99% 단축 (10분 이상 → 캐시 적중 시 5초 이내, 최초 적재 1분 15초)",
-        routeSummary: "10분 이상 → 캐시 적중 시 5초 이내 · 최초 적재 1분 15초",
         relatedPosts: [
           { slug: "redis-permission-cache-ttl", label: "Redis 권한 캐시와 TTL·무효화" },
         ],
       },
       {
         caseId: "billing-query",
-        title: "청구 목록 조회 N+1 제거 및 응답 시간 단축",
+        ...careerOutcome("billing-query"),
         detail:
           "권한 키 목록을 IN 쿼리 일괄 조회로 전환(N+1 제거) 및 결과 가공 병렬화",
-        result: "청구 목록 조회 약 70% 단축 (10초 → 3초 이내) · 화면 렌더링 대기 개선",
-        routeSummary: "IN 일괄 조회와 결과 가공 병렬화 · API 응답 약 10초 → 3초 이내",
         relatedPosts: [
           { slug: "mybatis-builder-parallel-refactoring", label: "사용자 권한 키로 청구 명단 조회 개선" },
         ],
@@ -234,13 +230,14 @@ const projects = [
 export const billingOperationsProject = {
   slug: "lgu-billing-operations",
   companyId: "abacus",
-  affiliation: "(주)지이씨랩 | 통신사업본부 빌링시스템팀",
+  affiliation: `${abacusPortfolioCompany} | 빌링시스템팀`,
   title: "빌링 디지털 서비스 시스템 운영·개발",
   shortTitle: "빌링 디지털 서비스 시스템 운영·개발",
   period: "2022–2024",
+  stackPreview: "Spring Boot · Spring Batch · Oracle",
   role: "빌링·청구 API 및 배치 개발·운영",
   mainTasks: [
-    "빌링·청구 시스템 및 API 개발·유지보수",
+      billingTasks[2],
     "Spring Batch 기반 청구 데이터 일괄 처리 및 리포팅 자동화 개발·운영",
   ],
   skills: [
@@ -259,10 +256,7 @@ export const billingOperationsProject = {
   achievements: [
     {
       caseId: "billing-batch",
-      title: "Spring Batch 기반 대용량 과금 데이터 처리 자동화",
-      compactSummary: "CSV 약 10만 건을 4개 요금 유형으로 분류·적재해 수작업 시간 단축",
-      routeSummary: "CSV 분류·적재 자동화로 운영 업무 시간 단축",
-      result: "운영자가 CSV를 올리면 Spring Batch로 약 10만 건의 데이터를 4개 요금 유형으로 분류하고 DB에 자동 적재해 수작업 시간을 줄였습니다. 실패 시 JobPass에서 마지막 적재 성공 지점 다음부터 이어서 처리할 수 있습니다.",
+      ...careerOutcome("billing-batch"),
       relatedPosts: [
         { slug: "vcoloring-billing-chunk", label: "대용량 CSV 분류·적재 자동화" },
       ],

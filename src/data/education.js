@@ -6,7 +6,7 @@
 const education = [
   {
     id: "lgcns-ucamp",
-    degree: "LG CNS U-CAMP 36기 신입 교육 프로그램",
+    degree: "U-CAMP 36기 중소기업 상생 협력사 교육",
     school: "LG CNS",
     period: "2022.09 - 2022.11",
     summary: "Full-Stack Web Development Bootcamp 과정",

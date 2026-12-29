@@ -93,7 +93,7 @@ function ScrollAndTitleManager() {
     } else if (pathname === paths.release) {
       document.title = "Release | 길태형";
     } else {
-      document.title = "길태형 포트폴리오 | Developer";
+      document.title = "길태형 포트폴리오 | Java/Spring 백엔드 개발자";
     }
 
     if (hash) {

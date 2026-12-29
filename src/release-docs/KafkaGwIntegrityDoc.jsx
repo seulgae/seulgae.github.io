@@ -34,7 +34,7 @@ export default function KafkaGwIntegrityDoc() {
         </p>
 
         <div className="rdoc-metrics">
-          <div><span>개선 전</span><strong>주간 약 70건</strong><em>운영 중 파악한 어림값</em></div>
+          <div><span>개선 전</span><strong>주간 약 70건</strong><em>파트별 보고표 기준</em></div>
           <div><span>원인</span><strong>4갈래</strong><em>누락·순서·바이트·매핑</em></div>
           <div className="is-key"><span>개선 후</span><strong>주간 약 5건</strong><em>분석·공유·파트 조치</em></div>
         </div>
@@ -155,7 +155,7 @@ export default function KafkaGwIntegrityDoc() {
               </g>
             ))}
           </svg>
-          <figcaption>약 70건은 운영 중 파악한 주간 수준을 어림한 값입니다. 원인 분석, 대응 절차·보정 스크립트 정비, 일일 메일 공유와 각 파트의 조치가 함께 만든 결과입니다. 운영 데이터 수정은 담당 파트가 했습니다.</figcaption>
+          <figcaption>파트별 일일 보고표를 기준으로 주간 오류 건수를 비교했습니다. 저는 오류 분석과 보고·재연동 검증을 맡았고, 담당 파트에서 원천 데이터를 수정·재발행했습니다.</figcaption>
         </figure>
 
         <h3 className="rdoc-h">9. 배운 점</h3>
