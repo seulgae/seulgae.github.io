@@ -12,7 +12,7 @@ function PageHead({ page }) {
 export default function VColoringBillingChunkDoc() {
   return (
     <>
-      <article className="release-a4 rdoc">
+      <article className="release-a4 rdoc rdoc-flow">
         <PageHead page={1} />
         <h2 className="rdoc-title">대용량 CSV를 4개 유형으로 분류해 DB 적재를 자동화하다</h2>
         <p className="rdoc-lead">
@@ -29,10 +29,7 @@ export default function VColoringBillingChunkDoc() {
           ItemProcessor에서 각 행을 A·B·C·D로 분류해 적재 형식으로 변환하고, ItemWriter에서 결과를 DB에 기록하도록 구성했습니다.
         </p>
         <p>유형별 처리 규칙은 DB의 REF 테이블로, 입력 파일 위치는 SFTP 경로 설정으로 관리했습니다.</p>
-      </article>
 
-      <article className="release-a4 rdoc">
-        <PageHead page={2} />
         <h3 className="rdoc-h">3. 약 10만 건 규모에서 Chunk 방식을 선택한 이유</h3>
         <p>
           기존 Tasklet은 한 요금제의 대상을 조회하고 파일 처리까지 맡았습니다. 대상 조회 범위만 넓히면 유형별 분류 규칙과 DB 적재 로직의 변경이
@@ -43,7 +40,10 @@ export default function VColoringBillingChunkDoc() {
           <li><strong>DB에 쓰는 양 제어</strong> · CSV 전체를 한 트랜잭션으로 묶으면 한 번에 기록할 양과 실패 시 되돌릴 범위가 커집니다. 결과를 Chunk로 나눠 기록하도록 설계했습니다.</li>
           <li><strong>묶음 크기의 기준</strong> · 작은 Chunk는 쓰기와 커밋이 잦고, 큰 Chunk는 한 번에 보관할 데이터와 롤백 범위가 커집니다. 처리량과 실패 시 영향 범위를 함께 고려해야 했습니다.</li>
         </ul>
+      </article>
 
+      <article className="release-a4 rdoc rdoc-flow">
+        <PageHead page={2} />
         <h3 className="rdoc-h">4. JobPass에서 실패한 배치 이어서 실행</h3>
         <p>
           운영 배치의 실행과 재실행은 JobPass에서 했습니다. 배치가 실패하면 원인을 조치한 뒤 재실행해,

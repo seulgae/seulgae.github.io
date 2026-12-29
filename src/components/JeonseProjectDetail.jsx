@@ -1,3 +1,4 @@
+import { ProjectStackInventory } from "./TechnologyInventory";
 import { Link } from "react-router-dom";
 import InlineProjectArchitecture from "./InlineProjectArchitecture";
 import PosterHeading from "./posters/PosterHeading";
@@ -30,29 +31,23 @@ export default function JeonseProjectDetail({ project, showMobileBack = false })
       <section className="project-case-section" id="overview" aria-labelledby="overview-title">
         <p className="project-case-kicker">01 · OVERVIEW</p><h2 id="overview-title">프로젝트 소개</h2>
         <p><strong>{project.description}</strong></p>
-        <p>피해 신청부터 심의·의결, 결정문 발급과 진위확인까지 연결하는 공공 서비스입니다.</p>
-        <p>피해자는 온라인으로 신청하고 처리 현황과 결정 결과를 확인합니다.<br />행정기관은 접수된 피해 건을 조사·심의하고, 지원기관은 결정의 진위를 확인해 후속 지원에 활용합니다.</p>
-        <p>이 시스템의 운영·유지보수를 담당하며 보안 점검 조치, 목록 조회 성능 개선과 서버 점검 자동화를 수행했습니다.</p>
+        <p>대민·행정 서비스의 기능 개선과 운영을 맡아 조회 지연, 보안 취약점, 망간 데이터 연계 문제를 해결했습니다.</p>
       </section>
 
       <section className="project-case-section" id="features" aria-labelledby="features-title">
         <p className="project-case-kicker">02 · FEATURES</p><h2 id="features-title">주요 기능</h2>
         <div className="project-case-service-areas">
-          <div><h3>대국민망 · 피해 신청과 진행 조회</h3>
-            <p>본인인증 후 피해 내용과 임대차계약서 등 첨부 서류를 등록합니다.</p>
-            <p>나의민원에서 접수·조사·심의 진행 현황을 확인하고, 이의·경정·철회 신청 등 후속 민원을 처리합니다.</p>
+          <div><h3>인터넷망 · 피해 신청</h3>
+            <p>신청자는 계약서 등 증빙을 등록하고 접수·조사·심의 진행 상황을 확인합니다.</p>
           </div>
-          <div><h3>행정망 · 접수·조사와 심의·의결</h3>
-            <p>광역시·도에서 피해 건을 접수·조사하고, 국토교통부 위원회의 심의·의결로 이어집니다.</p>
-            <p>피해자 결정과 결정문 작성·송달을 거쳐 신청자가 결과를 확인할 수 있도록 관리합니다.</p>
+          <div><h3>업무망 · 조사와 심의</h3>
+            <p>광역시·도가 접수 건을 조사하고 국토교통부 위원회가 심의·의결합니다.</p>
           </div>
-          <div><h3>대국민망 · 결정문 조회와 출력</h3>
-            <p>결정 통지 후 본인확인을 거쳐 결정문을 조회·출력합니다.</p>
-            <p>신청자는 결정문을 관련 지원 정책에 필요한 증빙으로 활용할 수 있습니다.</p>
+          <div><h3>인터넷망 · 결정문 발급</h3>
+            <p>신청자는 본인 확인 후 결정문을 조회하고 출력합니다.</p>
           </div>
-          <div><h3>지원기관 · 피해자 결정 진위확인</h3>
-            <p>은행·법원 등 지원기관은 기관사용자 등록과 승인을 거쳐 조회합니다.</p>
-            <p>피해자 성명과 결정번호를 대조하고, 경정·철회 등 변경 이력이 반영된 최종 결정 결과를 확인합니다.</p>
+          <div><h3>지원기관 · 결정 진위 확인</h3>
+            <p>승인된 기관 사용자는 성명과 결정번호로 경정·철회가 반영된 최종 결과를 확인합니다.</p>
           </div>
         </div>
         <ol className="project-case-workflow" aria-label="피해 신청 및 행정 처리 흐름">
@@ -63,7 +58,6 @@ export default function JeonseProjectDetail({ project, showMobileBack = false })
       <section className="project-case-section" id="architecture" aria-labelledby="architecture-title">
         <p className="project-case-kicker">03 · ARCHITECTURE</p>
         <div className="project-case-section-heading"><PosterHeading titleId="architecture-title" title="시스템 아키텍처" helpText="구성 요소를 누르면 연결된 흐름과 역할을 볼 수 있습니다. 모바일에서는 구성 요소와 연결 흐름을 세로로 확인할 수 있습니다." /></div>
-        <p>대민 서비스와 업무망을 구분하고, 망간 데이터 연계 흐름을 나타냈습니다.</p>
         <InlineProjectArchitecture slug={project.slug} label="전체 시스템 구성" figureIds={["public-network"]} showHelp={false} />
       </section>
 
@@ -88,6 +82,7 @@ export default function JeonseProjectDetail({ project, showMobileBack = false })
         })}</div>
       </section>
 
+      <ProjectStackInventory stack={project} number="05" />
       {showMobileBack && <ProjectDetailActions slug={project.slug} />}
     </article>
   );

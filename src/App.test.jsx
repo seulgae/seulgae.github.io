@@ -175,6 +175,9 @@ test("간단히 보기에서 프로젝트 상세와 문제 해결 사례를 열 
   const overview = await screen.findByRole("region", { name: "전체 시스템 구성 시스템 아키텍처 및 데이터 흐름" });
   expect(within(overview).getByRole("heading", { name: "01 / 망 분리 환경과 데이터 동기화" })).toBeInTheDocument();
   expect(within(overview).queryByRole("heading", { name: "02 / SSH 기반 서버 점검과 이력 조회" })).not.toBeInTheDocument();
+  const publicSkills = screen.getByRole("region", { name: "사용 기술" });
+  expect(publicSkills).toHaveTextContent("CUBRID");
+  expect(within(publicSkills).queryByRole("heading", { name: "캐시" })).not.toBeInTheDocument();
   const infrastructure = screen.getByRole("heading", { name: "인프라 자원 모니터링 시스템 구축 및 운영 자동화" }).closest("article");
   expect(within(infrastructure).getByRole("region", { name: "서버 점검 수집 시스템 아키텍처 및 데이터 흐름" })).toBeInTheDocument();
   expect(screen.queryByRole("img", { name: /공개 메인 화면/ })).not.toBeInTheDocument();
@@ -199,7 +202,7 @@ test("간단히 보기에서 프로젝트 상세와 문제 해결 사례를 열 
 test("상세 목차는 스크롤 위치를 표시하고 클릭해도 현재 프로젝트 경로를 유지한다", async () => {
   await renderAt(paths.projectDetail("jeonse-support-system"));
   const navigation = screen.getByRole("navigation", { name: "프로젝트 상세 목차" });
-  ["overview", "features", "architecture", "cases"].forEach((id, index) => {
+  ["overview", "features", "architecture", "cases", "stack"].forEach((id, index) => {
     document.getElementById(id).getBoundingClientRect = () => ({ top: index < 2 ? 80 : 2000 });
   });
   fireEvent.scroll(window);
@@ -233,6 +236,18 @@ test("GW 상세 페이지는 해당 프로젝트의 성과와 아키텍처만 �
   });
   expect(document.querySelectorAll(".project-case-study")).toHaveLength(2);
   expect(screen.getByRole("heading", { name: "주요 기능" })).toBeInTheDocument();
+  const gwSkills = screen.getByRole("region", { name: "사용 기술" });
+  expect(within(gwSkills).getByRole("heading", { name: "의존성 관리" }).closest(".stack-zone")).toHaveTextContent(/공통 JAR\s*Nexus/);
+  expect(within(gwSkills).getByRole("heading", { name: "메시징" }).closest(".stack-zone")).toHaveTextContent("Kafka");
+  const gwStorage = within(gwSkills).getByRole("heading", { name: "데이터 저장소" }).closest(".stack-zone");
+  expect(gwStorage).toHaveTextContent("원천·응용 연동 데이터 DB");
+  expect(gwStorage).toHaveTextContent("Oracle");
+  expect(gwStorage).not.toHaveTextContent("MySQL");
+  const gwMetadata = within(gwSkills).getByRole("heading", { name: "연동 메타데이터" }).closest(".stack-zone");
+  expect(gwMetadata).toHaveTextContent("매핑 규칙과 연동 DB 형상");
+  expect(gwMetadata).toHaveTextContent("Redis");
+  expect(gwSkills).not.toHaveTextContent(/Spring Batch|MyBatis/);
+  expect(within(gwSkills).queryByRole("heading", { name: "캐시" })).not.toBeInTheDocument();
   expect(screen.getByRole("region", { name: "Kafka GW 시스템 아키텍처 및 데이터 흐름" })).toBeInTheDocument();
   expect(screen.queryByRole("region", { name: "플랫폼 고도화 시스템 아키텍처 및 데이터 흐름" })).not.toBeInTheDocument();
   expect(screen.queryByRole("button", { name: /크게 보기/ })).not.toBeInTheDocument();
@@ -254,6 +269,21 @@ test("빌링·청구 상세는 배치 개선 사례와 노선도 복귀 링크�
   const billingComparison = within(cases[0]).getByRole("figure", { name: "파일 처리 배치 전환 전후 구조도" });
   expect(within(billingComparison).getByRole("list", { name: "AS-IS · 단일 요금제 처리" })).toHaveTextContent("파일당 요금제 유형 하나");
   expect(within(billingComparison).getByRole("list", { name: "TO-BE · 4개 요금제 유형 분류·적재" })).toHaveTextContent("A·B·C·D로 분류하고 적재 형식으로 변환");
+  const billingSkills = screen.getByRole("region", { name: "사용 기술" });
+  const billingBuild = within(billingSkills).getByRole("heading", { name: "빌드와 개발" }).closest("section");
+  for (const tool of ["GitLab", "Maven", "Nexus", "Swagger"]) expect(billingBuild).toHaveTextContent(tool);
+  const billingQuality = within(billingSkills).getByRole("heading", { name: "품질과 운영" }).closest("section");
+  expect(billingQuality).toHaveTextContent("WhaTap");
+  expect(within(billingSkills).getByRole("heading", { name: "의존성 관리" }).closest(".stack-zone")).toHaveTextContent(/공통 JAR\s*Nexus/);
+  const billingClient = within(billingSkills).getByRole("heading", { name: "화면", exact: true }).closest(".stack-zone");
+  expect(billingClient).toHaveTextContent("유큐브 업무 화면");
+  expect(billingClient).toHaveTextContent("WebSquare");
+  expect(billingSkills).toHaveTextContent("Spring Batch");
+  expect(billingSkills).toHaveTextContent("MyBatis");
+  const billingStorage = within(billingSkills).getByRole("heading", { name: "데이터 저장소" }).closest(".stack-zone");
+  expect(billingStorage).toHaveTextContent("Oracle");
+  expect(billingStorage).toHaveTextContent("청구 업무 데이터 적재");
+  expect(billingSkills).not.toHaveTextContent("Kafka");
   expect(screen.getByRole("region", { name: "사용 기술" })).toHaveTextContent("Spring Batch");
   expect(screen.getByRole("link", { name: "← 경력 타임라인" })).toHaveAttribute("href", paths.projectStop(slug));
   await userEvent.click(within(cases[0]).getByRole("button", { name: "대용량 CSV 분류·적재 자동화" }));
@@ -271,10 +301,14 @@ test("CloudXper 상세 페이지는 플랫폼 성과와 아키텍처만 표시�
   expect(screen.getByRole("navigation", { name: "프로젝트 상세 목차" })).toBeInTheDocument();
   expect(document.querySelectorAll(".project-case-study")).toHaveLength(2);
   expect(screen.queryByRole("region", { name: "Kafka GW 시스템 아키텍처 및 데이터 흐름" })).not.toBeInTheDocument();
+  const cloudSkills = screen.getByRole("region", { name: "사용 기술" });
+  expect(within(cloudSkills).getByRole("heading", { name: "데이터 저장소" }).closest(".stack-zone")).toHaveTextContent("MySQL");
+  expect(within(cloudSkills).getByRole("heading", { name: "캐시" }).closest(".stack-zone")).toHaveTextContent("Redis");
+  expect(cloudSkills).not.toHaveTextContent("Kafka");
   expect(screen.getByRole("region", { name: "권한 캐시 시스템 아키텍처 및 데이터 흐름" })).toBeInTheDocument();
   expect(screen.getByRole("region", { name: "단계 조회 시스템 아키텍처 및 데이터 흐름" })).toBeInTheDocument();
   // 병렬 스트림만의 성과로 단정하지 않는다는 안내와, 개선 전·후 수치가 함께 표시된다.
-  expect(screen.getByText("IN 조회와 병렬 스트림의 효과를 따로 나눠 측정한 기록은 없어, 개선 폭을 병렬 스트림만의 성과로 설명하지 않습니다.")).toBeInTheDocument();
+  expect(screen.getByText("조회 방식과 결과 가공을 함께 변경해 각 기법의 효과는 따로 측정하지 않았습니다.")).toBeInTheDocument();
   expect(screen.queryByText(/SQL 호출 수를 줄인 성과가 아니라/)).not.toBeInTheDocument();
 });
 
@@ -395,18 +429,14 @@ test("서비스 체험 창은 버튼을 누른 서비스만 불러오고 닫을 
 test("새 홈(/)은 경력 노선을 시간순으로 보여주고 이력서와 사례 문서를 연결한다", async () => {
   await renderAt(paths.home);
   expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(profile.name);
-  expect(screen.getByText(/Java\/Spring 백엔드 개발자/)).toHaveTextContent(profile.careerSummary);
+  expect(screen.getByText(/백엔드 개발자/)).toHaveTextContent(profile.careerSummary);
   const highlights = within(screen.getByRole("navigation", { name: "대표 성과" }));
   expect(highlights.getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual([
     paths.projectCase("jeonse-support-system", 1),
     paths.projectCase("lgu-billing-gw", 0),
     paths.projectCase("jeonse-support-system", 0),
   ]);
-  const stacks = screen.getAllByRole("region", { name: "사용 기술" });
-  expect(stacks).toHaveLength(4);
-  for (const stack of stacks) {
-    expect(stack.closest("details")).toBeNull();
-  }
+  expect(screen.queryByRole("region", { name: "사용 기술" })).not.toBeInTheDocument();
   expect(document.querySelector(".route-page")).not.toBeNull();
   expect(document.querySelector(".portfolio-shell")).toBeNull();
   const stops = document.querySelectorAll(".route-stop");
@@ -430,10 +460,6 @@ test("새 홈(/)은 경력 노선을 시간순으로 보여주고 이력서와 �
   const cloudEntry = screen.getByRole("heading", { name: "CloudXper 플랫폼 고도화" }).closest("li");
   const cloudTasks = within(cloudEntry).getByRole("list", { name: "주요 업무" });
   expect(within(cloudTasks).getAllByRole("listitem")).toHaveLength(2);
-  const cloudSkills = within(cloudEntry).getByRole("region", { name: "사용 기술" });
-  expect(within(cloudSkills).getByRole("heading", { name: "데이터 저장소" }).closest(".stack-zone")).toHaveTextContent("MySQL");
-  expect(within(cloudSkills).getByRole("heading", { name: "캐시" }).closest(".stack-zone")).toHaveTextContent("Redis");
-  expect(cloudSkills).not.toHaveTextContent("Kafka");
   const billingEntry = screen.getByRole("heading", { name: "빌링 디지털 서비스 시스템 운영·개발" }).closest("li");
   const gwEntry = screen.getByRole("heading", { name: "빌링 GW 시스템 운영·개발" }).closest("li");
   const gwProject = within(gwEntry);
@@ -452,38 +478,11 @@ test("새 홈(/)은 경력 노선을 시간순으로 보여주고 이력서와 �
   expect(await within(billingAchievements).findByRole("button", { name: "대용량 CSV 분류·적재 자동화" })).toBeInTheDocument();
   expect(within(billingEntry).getByRole("link", { name: /프로젝트 상세 보기/ }))
     .toHaveAttribute("href", paths.projectDetail(billingOperationsProject.slug));
-  const billingSkills = within(billingEntry).getByRole("region", { name: "사용 기술" });
-  const billingBuild = within(billingSkills).getByRole("heading", { name: "빌드와 개발" }).closest("section");
-  for (const tool of ["GitLab", "Maven", "Nexus", "Swagger"]) expect(billingBuild).toHaveTextContent(tool);
-  const billingQuality = within(billingSkills).getByRole("heading", { name: "품질과 운영" }).closest("section");
-  expect(billingQuality).toHaveTextContent("WhaTap");
-  expect(within(billingSkills).getByRole("heading", { name: "의존성 관리" }).closest(".stack-zone")).toHaveTextContent(/공통 JAR\s*Nexus/);
-  const billingClient = within(billingSkills).getByRole("heading", { name: "화면", exact: true }).closest(".stack-zone");
-  expect(billingClient).toHaveTextContent("유큐브 업무 화면");
-  expect(billingClient).toHaveTextContent("WebSquare");
-  expect(billingSkills).toHaveTextContent("Spring Batch");
-  expect(billingSkills).toHaveTextContent("MyBatis");
-  const billingStorage = within(billingSkills).getByRole("heading", { name: "데이터 저장소" }).closest(".stack-zone");
-  expect(billingStorage).toHaveTextContent("Oracle");
-  expect(billingStorage).toHaveTextContent("청구 업무 데이터 적재");
-  expect(billingSkills).not.toHaveTextContent("Kafka");
   expect(gwEntry.nextElementSibling).toBeNull();
   expect(gwEntry.closest(".route-stop").nextElementSibling).toBe(stops[2]);
   const gwTasks = gwProject.getByRole("list", { name: "주요 업무" });
   expect(gwTasks).toHaveTextContent("Kafka 토픽 이벤트 구독 로직 설계·구현 및 연동 시스템 운영");
   expect(gwTasks).toHaveTextContent("Kafka 연계 시스템 송수신 건수를 매일 대조해 데이터 정합성 점검");
-  const gwSkills = gwProject.getByRole("region", { name: "사용 기술" });
-  expect(within(gwSkills).getByRole("heading", { name: "의존성 관리" }).closest(".stack-zone")).toHaveTextContent(/공통 JAR\s*Nexus/);
-  expect(within(gwSkills).getByRole("heading", { name: "메시징" }).closest(".stack-zone")).toHaveTextContent("Kafka");
-  const gwStorage = within(gwSkills).getByRole("heading", { name: "데이터 저장소" }).closest(".stack-zone");
-  expect(gwStorage).toHaveTextContent("원천·응용 연동 데이터 DB");
-  expect(gwStorage).toHaveTextContent("Oracle");
-  expect(gwStorage).not.toHaveTextContent("MySQL");
-  const gwMetadata = within(gwSkills).getByRole("heading", { name: "연동 메타데이터" }).closest(".stack-zone");
-  expect(gwMetadata).toHaveTextContent("매핑 규칙과 연동 DB 형상");
-  expect(gwMetadata).toHaveTextContent("Redis");
-  expect(gwSkills).not.toHaveTextContent(/Spring Batch|MyBatis/);
-  expect(within(gwSkills).queryByRole("heading", { name: "캐시" })).not.toBeInTheDocument();
   expect(gwProject.getByRole("link", { name: "Kafka 기반 GW 연동 안정화 및 장애 대응 체계 개선 사례 보기" }))
     .toHaveAttribute("href", paths.projectCase("lgu-billing-gw", 0));
   expect(within(within(stops[4]).getByRole("list", { name: "주요 업무" })).getAllByRole("listitem")).toHaveLength(2);
@@ -491,9 +490,6 @@ test("새 홈(/)은 경력 노선을 시간순으로 보여주고 이력서와 �
   // 상세에 사례 글이 없는 성과(4·5번째)는 사례 링크를 붙이지 않습니다.
   expect(within(stops[4]).getAllByRole("link", { name: /사례 보기$/ })).toHaveLength(4);
   expect(within(stops[4]).queryByRole("heading", { name: "웹 접근성 품질 개선 및 인증마크 획득" })).not.toBeInTheDocument();
-  const publicSkills = within(stops[4]).getByRole("region", { name: "사용 기술" });
-  expect(publicSkills).toHaveTextContent("CUBRID");
-  expect(within(publicSkills).queryByRole("heading", { name: "캐시" })).not.toBeInTheDocument();
   projects.forEach((project) => {
     const link = screen.getByRole("link", { name: `프로젝트 상세 보기 · ${project.shortTitle}` });
     expect(link).toHaveAttribute("href", paths.projectDetail(project.slug));

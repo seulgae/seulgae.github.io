@@ -2,7 +2,6 @@ import { lazy, Suspense, useRef } from "react";
 import { Link } from "react-router-dom";
 import { FiArrowUpRight } from "react-icons/fi";
 import { paths } from "../../routes";
-import { ProjectStackInventory } from "../TechnologyInventory";
 import { projectCases } from "../../data/projects";
 
 const ProjectRelatedPosts = lazy(() => import("../ProjectRelatedPosts"));
@@ -122,7 +121,6 @@ function RouteStop({ id, date, title, text, reference, image, entries, current, 
                       {entry.link.label}<FiArrowUpRight aria-hidden="true" />
                     </a>
                   )}
-                  {entry.project && <ProjectStackInventory stack={entry.stack ?? entry.project} />}
                   {entry.project && <RouteProject project={entry.project} />}
                 </div>
                 {entry.image && <RoutePhoto image={entry.image} />}

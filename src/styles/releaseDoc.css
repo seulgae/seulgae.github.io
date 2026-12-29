@@ -1,6 +1,15 @@
 /* A4 릴리스 문서 공통 스타일 (흰 종이 위 흑백) — src/release-docs/*.jsx */
 .release-a4 + .release-a4 { margin-top: 28px; }
 
+@media screen {
+  .release-a4.rdoc-flow { min-height: 0; box-shadow: none; }
+  .rdoc-flow:not(:last-child) { padding-bottom: 0; }
+  .rdoc-flow:not(:last-child) > :last-child { margin-bottom: 0; }
+  .rdoc-flow + .rdoc-flow { margin-top: 0; padding-top: 22px; }
+  .rdoc-flow + .rdoc-flow .rdoc-head + .rdoc-h { margin-top: 0; }
+  .rdoc-flow .rdoc-head { display: none; }
+}
+
 .rdoc { font-size: 13px; line-height: 1.7; }
 .rdoc p { margin: 0 0 10px; }
 

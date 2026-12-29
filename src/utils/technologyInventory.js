@@ -1,8 +1,9 @@
-import projects from "../data/projects";
+import projects, { billingOperationsProject } from "../data/projects";
 import { inventoryOnlySkills, inventoryExcludedSkills, inventoryZones, projectInventoryZones } from "../data/technologyInventory";
 import { groupProjectTechnologies } from "./projectTechnologies";
 
-const technologyGroups = groupProjectTechnologies([...projects.flatMap((project) => project.skills), ...inventoryOnlySkills].map((group) => ({
+const projectSkills = [...projects, billingOperationsProject].flatMap((project) => project.skills);
+const technologyGroups = groupProjectTechnologies([...projectSkills, ...inventoryOnlySkills].map((group) => ({
   ...group,
   value: group.value.split(",").map((token) => token.trim()).filter((token) => !inventoryExcludedSkills.has(token)).join(", ")
     // 인벤토리에서는 Spring Boot·Spring Batch(버전 표기 포함)를 Spring 하나로 합칩니다.

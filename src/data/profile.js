@@ -8,7 +8,7 @@ const profile = {
     image: "resume-portrait.jpg",
     tagline: "결과를 단순히 구현하는 데 그치지 않고,",
     role: "측정 가능한 성과로 검증하는 개발자",
-    jobTitle: "Java/Spring 백엔드 개발자",
+    jobTitle: "백엔드 개발자",
   },
   links: {
     portfolio: "https://seulgae.github.io",

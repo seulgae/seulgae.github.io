@@ -1,5 +1,5 @@
 import { render, screen, within } from "@testing-library/react";
-import projects from "../data/projects";
+import projects, { billingOperationsProject } from "../data/projects";
 import { groupProjectTechnologies } from "../utils/projectTechnologies";
 import { expect, test } from "vitest";
 import { inventoryZones } from "../data/technologyInventory";
@@ -64,8 +64,7 @@ test("버전 표기를 합쳐 같은 기술을 한 번만 표시한다", () => {
 test("인벤토리는 Spring Boot·Spring Batch를 Spring으로 합치고 프로젝트 상세 분류는 원래 이름을 유지한다", () => {
   render(<TechnologyInventory />);
   expect(itemsOf("애플리케이션")).toEqual(["Java", "Spring", "MyBatis", "JPA", "Quartz"]);
-  const billing = projects.find((project) => project.skills.some((group) => /Spring Batch/.test(group.value)));
-  const backend = groupProjectTechnologies(billing.skills).find((group) => group.id === "backend").items;
+  const backend = groupProjectTechnologies(billingOperationsProject.skills).find((group) => group.id === "backend").items;
   expect(backend).toEqual(expect.arrayContaining([expect.stringMatching(/^Spring Boot/), expect.stringMatching(/^Spring Batch/)]));
 });
 

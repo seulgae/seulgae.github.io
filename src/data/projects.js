@@ -54,7 +54,7 @@ const projects = [
         caseId: "security",
         ...careerOutcome("security"),
         detail:
-          "CodeRay 결과를 CWE 유형별로 분류하고 Claude 세션을 나눠 분석·조치안 검토·구현·디버깅에 활용.\n시큐어코딩·미사용 코드 정리 및 Jasypt로 이중화 WEB·WAS 4대의 계정정보 17건 암호화.\n브라우저 재테스트와 SAST 4회 재검증으로 반영 결과 확인",
+          "Claude 세션을 나눠 CWE 유형별 조치안을 검토하고, 공통 코드를 수정한 뒤 화면을 다시 테스트했습니다.\nJasypt로 이중화 WEB·WAS 4대의 계정정보 17건을 암호화했습니다.",
         relatedPosts: [
           { slug: "claude-assisted-security-remediation", label: "Claude 세션 분리와 취약점 조치·검증 과정" },
           { slug: "cwe-79-xss-remediation", label: "CWE-79 XSS 200건 조치" },
@@ -128,14 +128,16 @@ const projects = [
     role: "Backend Engineer · SM/SI 서비스 개발 및 연동 시스템 유지보수",
     stackNotes: {
       messaging: "원천 시스템의 이벤트 수신",
-      application: "이벤트 변환·매핑과 청구 배치",
-      storage: "청구·연동 데이터 저장",
-      cache: "연동 컬럼 매핑과 DTO 조립",
+      application: "이벤트 검증·변환과 컬럼 매핑",
+      storage: "원천·응용 연동 데이터 DB",
+      cache: "매핑 규칙과 연동 DB 형상",
+      dependencies: "공통 JAR",
     },
+    stackLabels: { cache: "연동 메타데이터" },
     skills: [
-      { label: "핵심 기술", value: "Java, Spring Boot(2.x.x), Spring Batch(4.x.x), MyBatis, JPA, Oracle, Redis, Kafka" },
+      { label: "핵심 기술", value: "Java, Spring Boot(2.x.x), JPA, Kafka, Oracle, Redis" },
       { label: "개발 환경", value: "Linux(CentOS)" },
-      { label: "개발 도구", value: "Maven, GitLab, Swagger" },
+      { label: "개발 도구", value: "Maven, GitLab, Swagger, Nexus" },
       { label: "모니터링", value: "WhaTap" },
     ],
     mainTasks: billingTasks.slice(0, 2),

@@ -79,22 +79,6 @@ const homeStops = [
         title: "빌링 GW 시스템 운영·개발",
         date: `빌링·GW 전체 기간 ${findProjectBySlug("lgu-billing-gw").period}`,
         tasks: findProjectBySlug("lgu-billing-gw").mainTasks,
-        stack: {
-          skills: [
-            { label: "핵심 기술", value: "Java, Spring Boot(2.x.x), JPA, Kafka, Oracle, Redis" },
-            { label: "개발 환경", value: "Linux(CentOS)" },
-            { label: "개발 도구", value: "Maven, GitLab, Swagger, Nexus" },
-            { label: "모니터링", value: "WhaTap" },
-          ],
-          stackNotes: {
-            messaging: "원천 시스템의 이벤트 수신",
-            application: "이벤트 검증·변환 및 컬럼 매핑",
-            storage: "원천·응용 연동 데이터 DB",
-            cache: "매핑 규칙과 연동 DB 형상",
-            dependencies: "공통 JAR",
-          },
-          stackLabels: { cache: "연동 메타데이터" },
-        },
         project: findProjectBySlug("lgu-billing-gw"),
       },
     ],

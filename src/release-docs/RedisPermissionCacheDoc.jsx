@@ -22,7 +22,7 @@ export default function RedisPermissionCacheDoc() {
   return (
     <>
       {/* ---------- 1장 ---------- */}
-      <article className="release-a4 rdoc">
+      <article className="release-a4 rdoc rdoc-flow">
         <PageHead no={1} total={4} />
         <p className="rdoc-kicker">RELEASE · Redis · Cache-Aside</p>
         <h2 className="rdoc-title">전체 권한 목록을 캐시가 없을 때만 받아 Redis에 담다</h2>
@@ -64,7 +64,7 @@ export default function RedisPermissionCacheDoc() {
       </article>
 
       {/* ---------- 2장 ---------- */}
-      <article className="release-a4 rdoc">
+      <article className="release-a4 rdoc rdoc-flow">
         <PageHead no={2} total={4} />
         <h3 className="rdoc-h">3. 왜 DB가 아니라 Redis인가</h3>
         <p>권한 목록의 원본은 우리 DB가 아니라 외부 OAuth 서버에 있습니다. 우리 쪽은 원본을 보관할 필요 없이, 다음 갱신 때까지 빠르게 꺼내 쓰기만 하면 됐습니다.</p>
@@ -108,7 +108,7 @@ export default function RedisPermissionCacheDoc() {
       </article>
 
       {/* ---------- 3장 ---------- */}
-      <article className="release-a4 rdoc">
+      <article className="release-a4 rdoc rdoc-flow">
         <PageHead no={3} total={4} />
         <h3 className="rdoc-h">5. Redis 저장 구조 — 권한 코드로 바로 찾는 Hash</h3>
         <figure className="rdoc-figure">
@@ -141,11 +141,7 @@ export default function RedisPermissionCacheDoc() {
 
         <h3 className="rdoc-h">7. 캐시 보관 기간 — TTL 12시간</h3>
         <p>12시간이 지나 캐시가 만료되면, 다음에 로그인한 사용자가 캐시가 없음을 확인하고 전체 권한 목록 API를 다시 호출해 적재합니다. 외부 권한이 바뀌어도 늦어도 12시간 안에는 새 목록으로 교체됩니다. 캐시 TTL은 로그인 세션·토큰 유효시간과 별개입니다.</p>
-      </article>
 
-      {/* ---------- 4장 ---------- */}
-      <article className="release-a4 rdoc">
-        <PageHead no={4} total={4} />
         <h3 className="rdoc-h">8. 결과</h3>
         <figure className="rdoc-figure">
           <svg viewBox="0 0 640 140" role="img" aria-label="결과 막대: 개선 전 10분 이상, 최초 적재 1분 15초, 이후 5초 이내">
@@ -163,7 +159,11 @@ export default function RedisPermissionCacheDoc() {
           </svg>
           <figcaption>막대는 대략적인 비율입니다. 5초 안의 구간별 시간(Redis 조회, 화면 표시, 이어지는 청구 조회)은 따로 재지 않았습니다.</figcaption>
         </figure>
+      </article>
 
+      {/* ---------- 4장 ---------- */}
+      <article className="release-a4 rdoc rdoc-flow">
+        <PageHead no={4} total={4} />
         <h3 className="rdoc-h">9. 한계와 대응</h3>
         <table className="rdoc-table">
           <thead><tr><th>지점</th><th>문제</th><th>대응</th></tr></thead>

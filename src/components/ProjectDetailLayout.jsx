@@ -9,7 +9,8 @@ import { getHashTarget } from "../utils/text";
 
 const overview = { id: "overview", label: "프로젝트 소개" };
 const features = { id: "features", label: "주요 기능" };
-const jeonseSections = [overview, features, { id: "architecture", label: "시스템 아키텍처" }, { id: "cases", label: "문제 해결 사례" }];
+const stack = { id: "stack", label: "사용 기술" };
+const jeonseSections = [overview, features, { id: "architecture", label: "시스템 아키텍처" }, { id: "cases", label: "문제 해결 사례" }, stack];
 const sideSections = [
   { id: "architecture", label: "공통 인프라 · 배포" },
   ...sideProjects.map(({ slug, shortTitle }) => ({ id: slug, label: shortTitle })),
@@ -19,7 +20,7 @@ const sectionsFor = (slug) => {
   if (slug === sideProjectsSlug) return sideSections;
   const detail = abacusProjectDetails[slug];
   const overviewSection = detail?.overviewTitle ? { ...overview, label: detail.overviewTitle } : overview;
-  return [overviewSection, features, { id: "architecture", label: detail?.navLabel ?? "시스템 구조·문제 해결 사례" }];
+  return [overviewSection, features, { id: "architecture", label: detail?.navLabel ?? "시스템 구조·문제 해결 사례" }, stack];
 };
 
 /**

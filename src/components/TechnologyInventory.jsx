@@ -59,11 +59,13 @@ function StackTopology({ zoneMap = zones, categories, entry = "client", entryLab
   );
 }
 
-export function ProjectStackInventory({ stack }) {
+export function ProjectStackInventory({ stack, number }) {
   const { zoneMap, categories, entry, toolGroups } = buildProjectInventory(stack);
 
   return (
-    <section className="technology-inventory route-inventory" aria-label="사용 기술">
+    <section id="stack" className="project-case-section technology-inventory route-inventory" aria-labelledby="stack-title">
+      <p className="project-case-kicker">{number} · TECH STACK</p>
+      <h2 id="stack-title">사용 기술</h2>
       <div className="stack-blueprint">
         <StackTopology zoneMap={zoneMap} categories={categories} entry={entry} entryLabel={entry === "messaging" ? "이벤트 구독" : "HTTP 요청"} />
       </div>

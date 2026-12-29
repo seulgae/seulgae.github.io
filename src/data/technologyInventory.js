@@ -16,7 +16,7 @@ export const inventoryOnlySkills = [
  *   - React: CloudXper에서 사용했지만 AI 의존도가 높고 생명주기·DOM을 설명하기 어려워 보유 기술에서는 제외
  *   - eGovFrame 4.1: Spring 기반 프레임워크라 인벤토리에서는 Spring으로 충분
  */
-export const inventoryExcludedSkills = new Set(["SonarQube", "Swagger", "React", "eGovFrame 4.1"]);
+export const inventoryExcludedSkills = new Set(["SonarQube", "Swagger", "React", "eGovFrame 4.1", "Nexus", "WebSquare"]);
 
 // 영역에 등록하지 않은 기술은 기타 도구로 표시합니다.
 export const inventoryZones = {

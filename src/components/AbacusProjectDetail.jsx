@@ -44,9 +44,8 @@ export default function AbacusProjectDetail({ project, showMobileBack = false })
       <section className="project-case-section" id="architecture" aria-labelledby="architecture-title">
         <p className="project-case-kicker">03 · ARCHITECTURE</p>
         <div className="project-case-section-heading">
-          <PosterHeading titleId="architecture-title" title={detail.sectionTitle} helpText={detail.showStack ? undefined : "구성 요소를 누르면 연결된 흐름과 역할을 볼 수 있습니다. 모바일에서는 구성 요소와 연결 흐름을 세로로 확인할 수 있습니다."} />
+          <PosterHeading titleId="architecture-title" title={detail.sectionTitle} helpText={!Object.values(detail.cases).some((item) => item.figureBefore || item.figureInside) ? undefined : "구성 요소를 누르면 연결된 흐름과 역할을 볼 수 있습니다. 모바일에서는 구성 요소와 연결 흐름을 세로로 확인할 수 있습니다."} />
         </div>
-        {detail.showStack && <ProjectStackInventory stack={project} />}
         <div className="project-case-studies" id="cases">{projectCases(project).map((achievement, index) => {
           const context = detail.cases[achievement.caseId];
           return <Fragment key={achievement.caseId}>
@@ -72,6 +71,7 @@ export default function AbacusProjectDetail({ project, showMobileBack = false })
         })}</div>
       </section>
 
+      <ProjectStackInventory stack={project} number="04" />
       {showMobileBack && <ProjectDetailActions slug={project.slug} />}
     </article>
   );
