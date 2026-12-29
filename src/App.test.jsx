@@ -117,7 +117,10 @@ test("출력용 이력서는 두 장에 경력과 수상·자격·학력을 배�
   const latestCompany = within(cover).getByRole("region", { name: projects[0].company });
   expect(within(latestCompany).getByRole("heading", { level: 3, name: projects[0].company })).toBeInTheDocument();
   expect(within(latestCompany).getByRole("heading", { level: 4, name: careerPages[0][0].title })).toBeInTheDocument();
-  expect(within(cover).queryByRole("region", { name: projects[1].company })).not.toBeInTheDocument();
+  const billingIntro = within(cover).getByRole("region", { name: projects[1].company });
+  expect(within(billingIntro).getByText(/WebSquare/)).toBeInTheDocument();
+  expect(within(billingIntro).getByRole("region", { name: "주요 담당 업무" })).toBeInTheDocument();
+  expect(within(billingIntro).queryByRole("heading", { level: 5 })).toBeNull();
   const achievements = within(latestCompany).getAllByRole("heading", { level: 5 });
   expect(achievements).toHaveLength(4);
   expect(achievements[0]).toHaveTextContent("운영 행정망 Slow Query 분석 및 인덱스 튜닝");
@@ -131,7 +134,7 @@ test("출력용 이력서는 두 장에 경력과 수상·자격·학력을 배�
   expect(within(previousCompany).getAllByRole("heading", { level: 5 })).toHaveLength(5);
   expect(within(previousCompany).getByRole("heading", { name: "대용량 데이터 처리 및 운영 업무 자동화" })).toBeInTheDocument();
   expect(within(previousCompany).getByText("4개 요금 유형 분류·적재 자동화")).toBeInTheDocument();
-  expect(within(previousCompany).getByText(/WebSquare/)).toBeInTheDocument();
+  expect(within(previousCompany).queryByText(/WebSquare/)).not.toBeInTheDocument();
   const awardsSection = within(lastPage).getByRole("region", { name: "수상 이력" });
   expect(previousCompany.compareDocumentPosition(awardsSection) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   awards.forEach((item) => expect(awardsSection).toHaveTextContent(`${item.resumeTitle} ${item.date}`));
