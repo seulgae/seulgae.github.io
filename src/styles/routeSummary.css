@@ -109,3 +109,20 @@
     }
   }
 }
+
+.route-intro .technology-inventory {
+  .stack-topology .stack-zone { padding-block: 8px; }
+  .stack-zone p { margin: 2px 0 4px; line-height: 1.45; }
+  .stack-targets > .stack-zone { padding-block: 4px; }
+  .stack-toolbelt { margin-top: 10px; }
+  .stack-toolbelt h3 { margin-bottom: 4px; }
+  .stack-toolbelt .stack-zone > div { margin-block: 3px; }
+  .stack-toolbelt .stack-zone-ai > div { margin-top: 0; gap: 0; }
+  .technology-usage { line-height: 1.35; }
+  .inventory-table { margin-top: 0; }
+  .inventory-table :is(th, td) { padding-block: 5px; }
+  .inventory-table td p { margin-top: 3px; line-height: 1.45; }
+  @media (min-width: 721px) {
+    > h2 { margin-bottom: 8px; }
+  }
+}
