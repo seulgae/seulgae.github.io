@@ -77,7 +77,6 @@ function ResumePage({ careerOnly = false }) {
             {index === 0 && !careerOnly && (
               <section className="resume-profile" aria-label="프로필">
                 <ResumeCover />
-                <ResumeCredentials />
               </section>
             )}
             <header className="resume-career-label">
@@ -85,6 +84,7 @@ function ResumePage({ careerOnly = false }) {
               <span>총 경력 {profile.careerSummary}</span>
             </header>
             <CareerCompany entries={entries} />
+            {!careerOnly && index === careerPages.length - 1 && <ResumeCredentials />}
             <div className="resume-page-number">{index + 1} / {careerPages.length}</div>
           </section>
         );
