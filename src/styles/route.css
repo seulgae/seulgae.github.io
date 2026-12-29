@@ -830,6 +830,7 @@
 
 /* 이력서 화면 위의 상단 바: 바 높이만 차지하고, 인쇄에서는 숨깁니다. */
 .route-page.route-resume-bar {
+  --route-header: #fff;
   position: sticky;
   top: 0;
   z-index: 20;

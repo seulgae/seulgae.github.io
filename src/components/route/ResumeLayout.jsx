@@ -10,7 +10,7 @@ import "../../styles/route.css";
 export default function ResumeLayout() {
   return (
     <>
-      <div className="route-page route-resume-bar">
+      <div className="route-page route-resume-bar" data-theme="light">
         <RouteTopbar />
       </div>
       <Outlet />
