@@ -364,16 +364,27 @@ test("경력기술서 전용 주소(/resume/career)는 소개·자격 없이 경
   expect(screen.queryByRole("heading", { name: "수상 이력" })).not.toBeInTheDocument();
   const first = screen.getByRole("region", { name: "경력기술서 첫 장" });
   const second = screen.getByRole("region", { name: "경력기술서 둘째 장" });
+  const billing = careerPages[1][0];
+  const overview = within(first).getByRole("region", { name: billing.project.company });
+  expect(overview).toHaveTextContent(billing.project.companyPeriod);
+  expect(overview).toHaveTextContent(billing.title);
+  expect(overview).toHaveTextContent(billing.project.period);
+  expect(within(overview).queryByRole("heading", { level: 5 })).toBeNull();
+  for (const task of billing.tasks) {
+    expect(overview).toHaveTextContent(task);
+    expect(second).not.toHaveTextContent(task);
+  }
   [first, second].forEach((page, index) => {
     const entries = careerPages[index];
     const { company, companyPeriod } = entries[0].project;
     const region = within(page).getByRole("region", { name: company });
-    expect(region.querySelector("header")).toHaveTextContent(companyPeriod);
+    if (index === 0) expect(region.querySelector("header")).toHaveTextContent(companyPeriod);
+    else expect(region.querySelector("header")).not.toHaveTextContent(companyPeriod);
     expect(within(region).getAllByRole("heading", { level: 5 }))
       .toHaveLength(entries.reduce((count, entry) => count + entry.cases.length, 0));
     for (const entry of entries) {
       const article = within(region).getByRole("heading", { name: entry.title }).closest("article");
-      expect(within(article.querySelector(".resume-project-header")).getByText(entry.project.period)).toBeInTheDocument();
+      if (entry !== billing) expect(article.querySelector(".resume-project-header")).toHaveTextContent(entry.project.period);
       for (const item of entry.cases) {
         const section = within(article).getByRole("heading", { name: item.title }).closest("section");
         const points = within(section).getAllByRole("listitem");

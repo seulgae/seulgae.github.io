@@ -84,7 +84,10 @@ function ResumePage({ careerOnly = false }) {
               <h2>경력기술서</h2>
               <span>총 경력 {profile.careerSummary}</span>
             </header>
-            <CareerCompany entries={entries} />
+            <CareerCompany entries={entries} firstPart={careerOnly && index === 1 ? "results" : undefined} />
+            {careerOnly && index === 0 && (
+              <CareerCompany entries={[careerPages[1][0]]} firstPart="overview" />
+            )}
             <div className="resume-page-number">{index + 1} / {careerPages.length}</div>
           </section>
         );
