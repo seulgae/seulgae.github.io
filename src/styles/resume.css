@@ -573,16 +573,8 @@
   border-right: 1px solid #e2e8f0;
 }
 
-.resume-credentials-grid > section {
-  display: flex;
-  flex-direction: column;
-}
-
-.resume-credentials-grid > section ul {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  flex: 1;
+.resume-credentials-grid > section li + li {
+  margin-top: 6mm;
 }
 
 .resume-credentials-column section + section {
