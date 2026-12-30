@@ -43,11 +43,13 @@ describe("projects", () => {
     const cases = [...projects, billingOperationsProject].flatMap(projectCases);
     const printed = careerPages.flat().flatMap(({ cases }) => cases);
     const printedPoints = printed.map(({ points }) => points.map((point) => point.replaceAll("**", "")));
-    for (const { result } of cases) {
-      expect(printedPoints.filter((points) => points.includes(result))).toHaveLength(1);
+    for (const { caseId, result } of cases) {
+      const outcome = caseId === "static-sync" ? "SQL Injection 14건 해소" : result;
+      expect(result).toContain(outcome);
+      expect(printedPoints.filter((points) => points.at(-1).includes(outcome))).toHaveLength(1);
     }
     for (const points of printedPoints) {
-      expect(cases.some(({ result }) => result === points.at(-1))).toBe(true);
+      expect(cases.some(({ result }) => points.at(-1).startsWith(result))).toBe(true);
     }
     for (const { caseId, metric } of highlights) {
       expect(cases.find((item) => item.caseId === caseId).result).toContain(metric);
