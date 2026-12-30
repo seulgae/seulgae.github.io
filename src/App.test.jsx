@@ -151,9 +151,10 @@ test("출력용 이력서는 두 장에 경력과 수상·자격·학력을 배�
   const degree = education.find((item) => item.id === "hycu-bachelor");
   const academic = within(cover).getByRole("region", { name: "학력·교육" });
   expect(academic).toHaveTextContent(degree.degree);
-  education.forEach(({ school, period, summary }) => {
+  education.forEach(({ school, period, summary, id }) => {
     expect(academic).toHaveTextContent(`${school} | ${period}`);
-    expect(academic).toHaveTextContent(summary);
+    if (id === degree.id) expect(academic).toHaveTextContent(summary);
+    else expect(academic).not.toHaveTextContent(summary);
   });
   expect(within(lastPage).queryByRole("heading", { name: /^(수상 이력|보유 자격|학력·교육)$/ })).not.toBeInTheDocument();
 });

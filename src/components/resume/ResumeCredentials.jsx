@@ -45,9 +45,6 @@ export default function ResumeCredentials() {
               <span className="resume-credential-detail">
                 {item.school} | {item.period}
               </span>
-              {item.id !== "hycu-bachelor" && (
-                <span className="resume-credential-detail">{item.summary}</span>
-              )}
             </li>
           ))}
         </ul>
