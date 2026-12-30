@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { flushSync } from "react-dom";
 import { Link } from "react-router-dom";
-import { careerPages, resumePages } from "../data/resumeCareer";
+import { careerPages } from "../data/resumeCareer";
 import ResumeCover from "../components/resume/ResumeCover";
 import ResumeCredentials from "../components/resume/ResumeCredentials";
 import profile from "../data/profile";
@@ -22,7 +22,6 @@ const pageLabels = {
  */
 function ResumePage({ careerOnly = false }) {
   const labels = careerOnly ? pageLabels.career : pageLabels.resume;
-  const pages = careerOnly ? careerPages.map((entries) => [entries]) : resumePages;
   const [printMode, setPrintMode] = useState("color");
 
   useEffect(() => {
@@ -68,29 +67,25 @@ function ResumePage({ careerOnly = false }) {
         </div>
       </div>
 
-      {pages.map((companies, index) => {
+      {careerPages.map((entries, index) => {
         return (
           <section
-            key={labels[index]}
+            key={entries[0].project.companyId}
             className={`resume-paper resume-career-page${index === 0 ? " resume-career-first-page" : ""}${careerOnly ? " resume-career-only-page" : ""}`}
             aria-label={labels[index]}
           >
             {index === 0 && !careerOnly && (
               <section className="resume-profile" aria-label="프로필">
                 <ResumeCover />
+                <ResumeCredentials />
               </section>
             )}
-            {(careerOnly || index === 0) && (
-              <header className="resume-career-label">
-                <h2>경력기술서</h2>
-                <span>총 경력 {profile.careerSummary}</span>
-              </header>
-            )}
-            {companies.map((entries) => (
-              <CareerCompany key={entries[0].project.slug} entries={entries} />
-            ))}
-            {!careerOnly && index === pages.length - 1 && <ResumeCredentials />}
-            <div className="resume-page-number">{index + 1} / {pages.length}</div>
+            <header className="resume-career-label">
+              <h2>경력기술서</h2>
+              <span>총 경력 {profile.careerSummary}</span>
+            </header>
+            <CareerCompany entries={entries} />
+            <div className="resume-page-number">{index + 1} / {careerPages.length}</div>
           </section>
         );
       })}
