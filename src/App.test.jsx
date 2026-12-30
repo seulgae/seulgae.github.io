@@ -120,7 +120,7 @@ test("출력용 이력서는 두 장에 경력과 수상·자격·학력을 배�
   const billingIntro = within(cover).getByRole("region", { name: projects[1].company });
   expect(within(billingIntro).getByText(/WebSquare/)).toBeInTheDocument();
   expect(within(billingIntro).getByRole("region", { name: "주요 담당 업무" })).toBeInTheDocument();
-  expect(within(billingIntro).getAllByRole("heading", { level: 5 })).toHaveLength(3);
+  expect(within(billingIntro).queryByRole("heading", { level: 5 })).toBeNull();
   const achievements = within(latestCompany).getAllByRole("heading", { level: 5 });
   expect(achievements).toHaveLength(3);
   const security = achievements[1].closest("section");
@@ -134,14 +134,16 @@ test("출력용 이력서는 두 장에 경력과 수상·자격·학력을 배�
   expect(within(latestCompany).getByRole("region", { name: "주요 담당 업무" })).toHaveTextContent(/Maven으로 JAR 패키징/);
 
   const lastPage = screen.getByRole("region", { name: "이력서 두 번째 장" });
-  const previousCompany = within(lastPage).getByRole("region", { name: projects[1].company });
-  expect(within(previousCompany).getByRole("heading", { level: 3, name: projects[1].company })).toBeInTheDocument();
-  expect(within(previousCompany).getAllByRole("heading", { level: 5 })).toHaveLength(2);
-  expect(within(billingIntro).getByRole("heading", { name: "대용량 데이터 처리 및 운영 업무 자동화" })).toBeInTheDocument();
-  expect(within(billingIntro).getByText("4개 요금 유형 분류·적재 자동화")).toBeInTheDocument();
-  expect(within(previousCompany).queryByText(/WebSquare/)).not.toBeInTheDocument();
+  expect(lastPage).not.toHaveTextContent(projects[1].company);
+  expect(lastPage).not.toHaveTextContent("계속");
+  const billing = within(lastPage).getByRole("heading", { name: careerPages[1][0].title }).closest("article");
+  expect(within(billing).getAllByRole("heading", { level: 5 })).toHaveLength(3);
+  expect(billing).toHaveTextContent("4개 요금 유형 분류·적재 자동화");
+  expect(billing).not.toHaveTextContent("WebSquare");
+  const cloud = within(lastPage).getByRole("heading", { name: careerPages[1][1].title }).closest("article");
+  expect(within(cloud).getAllByRole("heading", { level: 5 })).toHaveLength(2);
   const awardsSection = within(lastPage).getByRole("region", { name: "수상 이력" });
-  expect(previousCompany.compareDocumentPosition(awardsSection) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  expect(cloud.compareDocumentPosition(awardsSection) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   awards.forEach((item) => expect(awardsSection).toHaveTextContent(`${item.resumeTitle} ${item.date}`));
   const certifications = within(lastPage).getByRole("region", { name: "보유 자격" });
   licenses.forEach((item) => {

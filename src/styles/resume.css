@@ -424,7 +424,7 @@
   .resume-career-tasks {
     border: 0;
     padding: 0;
-    margin-bottom: 10px;
+    margin-bottom: 14px;
   }
 
   .resume-career-achievements { counter-reset: achievement; }
@@ -441,7 +441,7 @@
     gap: 12px;
     margin: 0;
   }
-  .resume-career-company-header { margin-bottom: 6px; }
+  .resume-career-company-header { margin-bottom: 10px; }
   .resume-company-meta > span + span {
     padding: 0 0 0 12px;
     margin: 0;
@@ -450,46 +450,22 @@
   }
   .resume-career-projects { padding: 0; border: 0; }
   .resume-career-company + .resume-career-company {
-    margin-top: 10px;
-    padding-top: 9px;
+    margin-top: 18px;
+    padding-top: 18px;
     border-top: 1px solid #9aafc3;
   }
 
-  &.resume-career-first-page {
-    .resume-intro img { width: 93px; height: 124px; }
-    .resume-profile { margin-bottom: 10px; }
-    .resume-career-label { padding-block: 4px; margin-bottom: 7px; }
-    .resume-career-tasks, .resume-career-achievements {
-      display: grid;
-      grid-template-columns: 110px 1fr;
-      column-gap: 10px;
-    }
-    .resume-career-achievements section { grid-column: 2; }
-    .resume-career-achievements ul { font-size: 12.5px; line-height: 1.35; }
-    .resume-career-tasks ul { line-height: 1.35; }
-    .resume-project-header { grid-template-columns: 225px 1fr; margin-bottom: 6px; }
-    .resume-career-title, .resume-inline-stack { grid-column: 1 / -1; }
-    .resume-career-title { font-size: 16px; margin-bottom: 4px; }
-    .resume-project-meta:not(.resume-inline-stack) { padding-top: 5px; }
-    .resume-inline-stack { padding-bottom: 5px; }
-    .resume-inline-stack > span { display: flex; flex-wrap: wrap; gap: 0 12px; }
-    .resume-inline-stack > span > span + span { margin-top: 0; }
-    .resume-career-subheading { margin-bottom: 3px; }
-    .resume-career-tasks { margin-bottom: 6px; }
-    .resume-career-achievements h5 { margin-bottom: 2px; }
-    .resume-career-achievements section + section { margin-top: 8px; }
-    .resume-career-achievements li + li { margin-top: 2px; }
+  .resume-career-tasks, .resume-career-achievements {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    column-gap: 10px;
   }
-
-  &:not(.resume-career-first-page) {
-    .resume-career-company-header { margin-bottom: 14px; }
-    .resume-project-meta { padding-block: 5px; font-size: 13px; }
-    .resume-career-tasks { margin-block: 18px; }
-    .resume-career-tasks ul, .resume-career-achievements ul { font-size: 14px; line-height: 1.7; }
-    .resume-career-subheading { margin-bottom: 8px; }
-    .resume-career-achievements h5 { font-size: 16px; margin-bottom: 7px; }
-    .resume-career-achievements section + section { margin-top: 28px; }
-  }
+  .resume-career-achievements section { grid-column: 2; }
+  .resume-career-achievements ul, .resume-career-tasks ul { font-size: 13px; line-height: 1.55; }
+  .resume-career-entry > .resume-career-title { margin-bottom: 14px; }
+  .resume-career-entry + .resume-career-entry { margin-top: 11px; padding-top: 11px; }
+  .resume-project-header { margin-bottom: 14px; }
+  .resume-career-company:last-of-type .resume-career-tasks { margin-bottom: 0; }
 
   .resume-career-achievements h5 {
     display: flex;
@@ -599,15 +575,15 @@
 .resume-credentials-grid {
   display: grid;
   grid-template-columns: 40% 1fr;
-  margin-top: 14mm;
+  margin-top: 6mm;
   border-top: 1px solid #aebfd0;
   break-inside: avoid;
 }
 
 .resume-credentials-grid > section:first-child {
   grid-column: 1 / -1;
-  padding-block: 7mm;
-  margin-bottom: 7mm;
+  padding-block: 4mm;
+  margin-bottom: 4mm;
   border-bottom: 1px solid #d5dee8;
 }
 
@@ -645,7 +621,7 @@
 }
 
 .resume-credentials-grid section:not(:first-child) li + li {
-  margin-top: 6mm;
+  margin-top: 3mm;
 }
 
 .resume-credentials-grid li::marker {

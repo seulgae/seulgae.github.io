@@ -80,10 +80,12 @@ function ResumePage({ careerOnly = false }) {
                 <ResumeCover />
               </section>
             )}
-            <header className="resume-career-label">
-              <h2>경력기술서</h2>
-              <span>총 경력 {profile.careerSummary}</span>
-            </header>
+            {(careerOnly || index === 0) && (
+              <header className="resume-career-label">
+                <h2>경력기술서</h2>
+                <span>총 경력 {profile.careerSummary}</span>
+              </header>
+            )}
             {companies.map((entries) => (
               <CareerCompany key={entries[0].project.slug} entries={entries} />
             ))}

@@ -58,6 +58,6 @@ const cloud = {
 
 export const careerPages = [[publicService], [billing, cloud]];
 export const resumePages = [
-  [[publicService], [billing]],
-  [[cloud]],
+  [[publicService], [{ ...billing, part: "introduction" }]],
+  [[{ ...billing, part: "achievements" }, cloud]],
 ];

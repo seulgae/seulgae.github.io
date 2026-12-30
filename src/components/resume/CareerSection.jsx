@@ -17,10 +17,10 @@ function CareerTasks({ tasks }) {
   );
 }
 
-function CareerEntry({ entry }) {
-  const { project, title, stack, tasks, cases } = entry;
+function ProjectIntroduction({ entry }) {
+  const { project, title, stack, tasks } = entry;
   return (
-    <article className="resume-career-entry">
+    <>
       <header className="resume-project-header">
         <h4 className="resume-career-title">{title}</h4>
         <p className="resume-project-meta resume-career-period">
@@ -41,17 +41,35 @@ function CareerEntry({ entry }) {
         </p>
       </header>
       <CareerTasks tasks={tasks} />
-      <div className="resume-career-achievements">
-        <h4 className="resume-career-subheading">주요 업무 성과</h4>
-        {cases.map((item) => (
-          <section key={item.title}>
-            <h5>{item.title}</h5>
-            <ul>
-              {item.points.map((point) => <CareerPoint key={point} text={point} />)}
-            </ul>
-          </section>
-        ))}
-      </div>
+    </>
+  );
+}
+
+function CareerAchievements({ cases }) {
+  return (
+    <div className="resume-career-achievements">
+      <h4 className="resume-career-subheading">주요 업무 성과</h4>
+      {cases.map((item) => (
+        <section key={item.title}>
+          <h5>{item.title}</h5>
+          <ul>
+            {item.points.map((point) => <CareerPoint key={point} text={point} />)}
+          </ul>
+        </section>
+      ))}
+    </div>
+  );
+}
+
+function CareerEntry({ entry }) {
+  return (
+    <article className="resume-career-entry">
+      {entry.part === "achievements" ? (
+        <h4 className="resume-career-title">{entry.title}</h4>
+      ) : (
+        <ProjectIntroduction entry={entry} />
+      )}
+      {entry.part !== "introduction" && <CareerAchievements cases={entry.cases} />}
     </article>
   );
 }
@@ -60,6 +78,12 @@ export function CareerCompany({ entries }) {
   const { project, tenure, position, responsibility } = entries[0];
   const { companyId, company, companyPeriod, team } = project;
   const titleId = `resume-company-${companyId}-${project.slug}`;
+  const projects = (
+    <div className="resume-career-projects">
+      {entries.map((entry) => <CareerEntry key={entry.project.slug} entry={entry} />)}
+    </div>
+  );
+  if (entries[0].part === "achievements") return projects;
   return (
     <section className="resume-career-company" aria-labelledby={titleId}>
       <header className="resume-career-company-header">
@@ -72,11 +96,7 @@ export function CareerCompany({ entries }) {
           <span className="resume-company-role">{responsibility}</span>
         </div>
       </header>
-      <div className="resume-career-projects">
-        {entries.map((entry) => (
-          <CareerEntry key={entry.project.slug} entry={entry} />
-        ))}
-      </div>
+      {projects}
     </section>
   );
 }
