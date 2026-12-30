@@ -564,7 +564,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 5mm;
-  padding-block: 4mm;
+  padding-block: 2mm;
   break-inside: avoid;
 }
 
@@ -586,13 +586,13 @@
 }
 
 .resume-credentials-column section + section {
-  margin-top: 3.5mm;
-  padding-top: 3.5mm;
+  margin-top: 2mm;
+  padding-top: 2mm;
   border-top: 1px solid #e2e8f0;
 }
 
 .resume-credentials-grid h2 {
-  margin: 0 0 2.5mm;
+  margin: 0 0 1.5mm;
   color: #284563;
   font-size: 13px;
   line-height: 1.3;
@@ -613,7 +613,7 @@
 }
 
 .resume-credentials-grid li + li {
-  margin-top: 3mm;
+  margin-top: 1.5mm;
 }
 
 .resume-credentials-grid li::marker {
@@ -642,9 +642,9 @@
   font-variant-numeric: tabular-nums;
 }
 
-.resume-credentials-grid .resume-education-meta {
+.resume-credentials-grid .resume-credential-detail {
   display: block;
-  margin-top: 1mm;
+  line-height: 1.35;
   margin-left: 0;
 }
 

@@ -139,18 +139,22 @@ test("출력용 이력서는 두 장에 경력과 수상·자격·학력을 배�
   expect(within(previousCompany).getByText(/WebSquare/)).toBeInTheDocument();
   const awardsSection = within(cover).getByRole("region", { name: "수상 이력" });
   expect(awardsSection.compareDocumentPosition(latestCompany) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-  awards.forEach((item) => expect(awardsSection).toHaveTextContent(`${item.resumeTitle} ${item.date}`));
+  awards.forEach((item) => {
+    expect(awardsSection).toHaveTextContent(`${item.resumeTitle} ${item.date}`);
+    expect(awardsSection).toHaveTextContent(item.issuer);
+  });
   const certifications = within(cover).getByRole("region", { name: "보유 자격" });
   licenses.forEach((item) => {
     expect(certifications).toHaveTextContent(`${item.title} ${item.date.slice(0, 7)}`);
+    expect(certifications).toHaveTextContent(item.description);
   });
   const degree = education.find((item) => item.id === "hycu-bachelor");
   const academic = within(cover).getByRole("region", { name: "학력·교육" });
   expect(academic).toHaveTextContent(degree.degree);
-  education.forEach(({ school, period }) => {
+  education.forEach(({ school, period, summary }) => {
     expect(academic).toHaveTextContent(`${school} | ${period}`);
+    expect(academic).toHaveTextContent(summary);
   });
-  expect(academic).toHaveTextContent(degree.summary);
   expect(within(lastPage).queryByRole("heading", { name: /^(수상 이력|보유 자격|학력·교육)$/ })).not.toBeInTheDocument();
 });
 
