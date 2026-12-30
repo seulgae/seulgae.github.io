@@ -5,6 +5,16 @@ import { careerCases, publicServiceTasks, billingTasks } from "./careerContent";
 const jeonseProject = findProjectBySlug("jeonse-support-system");
 const cloudProject = findProjectBySlug("cloudxper-billing");
 
+const securityAndIntegration = {
+  title: "웹 보안 취약점 개선 및 대민·행정망 데이터 연계 구조 개편",
+  points: [
+    "CodeRay 검출 항목을 CWE별로 분류하고 AI와 기술 자료로 시큐어코딩 방안 검토",
+    "MyBatis 파라미터 바인딩 적용, Jasypt로 **이중화 WEB·WAS 4대 계정정보 17건 암호화**",
+    "Claude 세션별로 역할을 나눠 9개 테이블·97개 컬럼의 연계 결과를 검증하고 Excel로 대조",
+    `${careerCases.security.points.at(-1)} · **SQL Injection 14건 해소**`,
+  ],
+};
+
 const publicService = {
   project: jeonseProject,
   title: "전세사기 피해자 지원관리시스템 개발·운영",
@@ -16,7 +26,7 @@ const publicService = {
     ["Quartz", "Apache Tomcat 9", "JBoss", "Linux (Fedora)", "Apache MINA SSHD", "CodeRay"],
   ],
   tasks: publicServiceTasks,
-  cases: [careerCases["query-tuning"], careerCases["security"], careerCases["static-sync"], careerCases["server-monitoring"]],
+  cases: [careerCases["query-tuning"], securityAndIntegration, careerCases["server-monitoring"]],
 };
 
 const billing = {

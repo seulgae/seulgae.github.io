@@ -119,7 +119,12 @@ test("출력용 이력서는 두 장에 경력과 수상·자격·학력을 배�
   expect(within(latestCompany).getByRole("heading", { level: 4, name: careerPages[0][0].title })).toBeInTheDocument();
   expect(within(cover).queryByRole("region", { name: projects[1].company })).not.toBeInTheDocument();
   const achievements = within(latestCompany).getAllByRole("heading", { level: 5 });
-  expect(achievements).toHaveLength(4);
+  expect(achievements).toHaveLength(3);
+  const security = achievements[1].closest("section");
+  expect(security).toHaveTextContent("AI와 기술 자료로 시큐어코딩 방안 검토");
+  expect(security).toHaveTextContent("Claude 세션별로 역할을 나눠");
+  expect(security).toHaveTextContent("취약점 358건 → 4건으로 감소");
+  expect(security).toHaveTextContent("SQL Injection 14건 해소");
   expect(achievements[0]).toHaveTextContent("운영 행정망 Slow Query 분석 및 인덱스 튜닝");
   expect(within(latestCompany).getByText("SQL Injection 14건 해소")).toBeInTheDocument();
   expect(within(latestCompany).getByText("Full-Stack Engineer")).toBeInTheDocument();

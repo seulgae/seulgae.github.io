@@ -42,9 +42,14 @@ describe("projects", () => {
   test("이력서의 모든 성과와 대표 수치가 공개된 프로젝트 사례와 일치한다", () => {
     const cases = [...projects, billingOperationsProject].flatMap(projectCases);
     const printed = careerPages.flat().flatMap(({ cases }) => cases);
-    expect(cases.map(({ title }) => title).sort()).toEqual(printed.map(({ title }) => title).sort());
-    for (const { title, points } of printed) {
-      expect(cases.find((item) => item.title === title).result).toBe(points.at(-1).replaceAll("**", ""));
+    const printedPoints = printed.map(({ points }) => points.map((point) => point.replaceAll("**", "")));
+    for (const { caseId, result } of cases) {
+      const outcome = caseId === "static-sync" ? "SQL Injection 14건 해소" : result;
+      expect(result).toContain(outcome);
+      expect(printedPoints.filter((points) => points.at(-1).includes(outcome))).toHaveLength(1);
+    }
+    for (const points of printedPoints) {
+      expect(cases.some(({ result }) => points.at(-1).startsWith(result))).toBe(true);
     }
     for (const { caseId, metric } of highlights) {
       expect(cases.find((item) => item.caseId === caseId).result).toContain(metric);
