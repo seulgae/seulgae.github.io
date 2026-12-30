@@ -120,7 +120,7 @@ test("출력용 이력서는 두 장에 경력과 수상·자격·학력을 배�
   const billingIntro = within(cover).getByRole("region", { name: projects[1].company });
   expect(within(billingIntro).getByText(/WebSquare/)).toBeInTheDocument();
   expect(within(billingIntro).getByRole("region", { name: "주요 담당 업무" })).toBeInTheDocument();
-  expect(within(billingIntro).queryByRole("heading", { level: 5 })).toBeNull();
+  expect(within(billingIntro).getAllByRole("heading", { level: 5 })).toHaveLength(3);
   const achievements = within(latestCompany).getAllByRole("heading", { level: 5 });
   expect(achievements).toHaveLength(3);
   const security = achievements[1].closest("section");
@@ -134,9 +134,9 @@ test("출력용 이력서는 두 장에 경력과 수상·자격·학력을 배�
   const lastPage = screen.getByRole("region", { name: "이력서 두 번째 장" });
   const previousCompany = within(lastPage).getByRole("region", { name: projects[1].company });
   expect(within(previousCompany).getByRole("heading", { level: 3, name: projects[1].company })).toBeInTheDocument();
-  expect(within(previousCompany).getAllByRole("heading", { level: 5 })).toHaveLength(5);
-  expect(within(previousCompany).getByRole("heading", { name: "대용량 데이터 처리 및 운영 업무 자동화" })).toBeInTheDocument();
-  expect(within(previousCompany).getByText("4개 요금 유형 분류·적재 자동화")).toBeInTheDocument();
+  expect(within(previousCompany).getAllByRole("heading", { level: 5 })).toHaveLength(2);
+  expect(within(billingIntro).getByRole("heading", { name: "대용량 데이터 처리 및 운영 업무 자동화" })).toBeInTheDocument();
+  expect(within(billingIntro).getByText("4개 요금 유형 분류·적재 자동화")).toBeInTheDocument();
   expect(within(previousCompany).queryByText(/WebSquare/)).not.toBeInTheDocument();
   const awardsSection = within(lastPage).getByRole("region", { name: "수상 이력" });
   expect(previousCompany.compareDocumentPosition(awardsSection) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
@@ -149,7 +149,8 @@ test("출력용 이력서는 두 장에 경력과 수상·자격·학력을 배�
   const academic = within(lastPage).getByRole("region", { name: "학력·교육" });
   expect(academic).toHaveTextContent(degree.degree);
   education.forEach(({ school, period }) => {
-    expect(academic).toHaveTextContent(`${school} | ${period}`);
+    expect(academic).toHaveTextContent(period);
+    expect(academic).not.toHaveTextContent(school);
   });
   expect(academic).toHaveTextContent(degree.summary);
   expect(within(cover).queryByRole("heading", { name: /^(수상 이력|보유 자격|학력·교육)$/ })).not.toBeInTheDocument();

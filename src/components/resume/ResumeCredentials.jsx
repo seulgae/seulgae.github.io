@@ -16,24 +16,22 @@ function DatedCredential({ title, date }) {
 export default function ResumeCredentials() {
   return (
     <div className="resume-credentials-grid">
-      <div className="resume-credentials-column">
-        <section aria-labelledby="resume-awards-title">
-          <h2 id="resume-awards-title">수상 이력</h2>
-          <ul>
-            {awards.map((item) => (
-              <DatedCredential key={item.id} title={item.resumeTitle} date={item.date} />
-            ))}
-          </ul>
-        </section>
-        <section aria-labelledby="resume-certification-title">
-          <h2 id="resume-certification-title">보유 자격</h2>
-          <ul>
-            {licenses.map((item) => (
-              <DatedCredential key={item.id} title={item.title} date={item.date} />
-            ))}
-          </ul>
-        </section>
-      </div>
+      <section aria-labelledby="resume-awards-title">
+        <h2 id="resume-awards-title">수상 이력</h2>
+        <ul>
+          {awards.map((item) => (
+            <DatedCredential key={item.id} title={item.resumeTitle} date={item.date} />
+          ))}
+        </ul>
+      </section>
+      <section aria-labelledby="resume-certification-title">
+        <h2 id="resume-certification-title">보유 자격</h2>
+        <ul>
+          {licenses.map((item) => (
+            <DatedCredential key={item.id} title={item.title} date={item.date} />
+          ))}
+        </ul>
+      </section>
       <section aria-labelledby="resume-education-title">
         <h2 id="resume-education-title">학력·교육</h2>
         <ul>
@@ -42,7 +40,7 @@ export default function ResumeCredentials() {
               {item.degree}
               {item.id === "hycu-bachelor" && <span>{item.summary}</span>}
               <span className="resume-education-meta">
-                {item.school} | {item.period}
+                {item.period}
               </span>
             </li>
           ))}

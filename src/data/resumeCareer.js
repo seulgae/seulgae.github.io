@@ -29,12 +29,16 @@ const publicService = {
   cases: [careerCases["query-tuning"], securityAndIntegration, careerCases["server-monitoring"]],
 };
 
-const billing = {
-  project: findProjectBySlug("lgu-billing-gw"),
+const billingEmployment = {
   title: "빌링 서비스·GW 연계 시스템 개발 및 운영",
   tenure: "2년 7개월",
   position: "사원",
   responsibility: "Backend Engineer",
+};
+
+const billing = {
+  ...billingEmployment,
+  project: findProjectBySlug("lgu-billing-gw"),
   stack: [
     ["Java", "Spring Boot 2.x", "Spring Batch 4.x", "WebSquare"],
     ["MyBatis", "JPA", "Oracle", "Redis", "Kafka", "WhaTap"],
@@ -44,6 +48,7 @@ const billing = {
 };
 
 const cloud = {
+  ...billingEmployment,
   project: cloudProject,
   title: "CloudXper 플랫폼 고도화",
   stack: [["Java", "Spring Boot 3.x", "React", "MyBatis", "MySQL", "Redis"]],
@@ -52,3 +57,7 @@ const cloud = {
 };
 
 export const careerPages = [[publicService], [billing, cloud]];
+export const resumePages = [
+  [[publicService], [billing]],
+  [[cloud]],
+];
