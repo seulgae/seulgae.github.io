@@ -343,7 +343,23 @@
   border-top: 1px solid #e2e8f0;
 }
 
+.resume-career-achievements {
+  counter-reset: achievement;
+}
+
+.resume-career-achievements h5::before {
+  content: counter(achievement, decimal-leading-zero);
+  color: #426386;
+  font-size: 12px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
 .resume-career-achievements h5 {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  counter-increment: achievement;
   margin: 0 0 1.5mm;
   font-size: 14px;
   font-weight: 750;
@@ -444,7 +460,6 @@
 
   &:not(.resume-career-first-page) .resume-career-tasks { margin-bottom: 15px; }
 
-  .resume-career-achievements { counter-reset: achievement; }
   .resume-career-achievements section + section {
     border: 0;
     padding-top: 0;
@@ -456,19 +471,7 @@
   }
 
   .resume-career-achievements h5 {
-    display: flex;
-    align-items: baseline;
-    gap: 7px;
     margin-bottom: 4px;
-    counter-increment: achievement;
-  }
-
-  .resume-career-achievements h5::before {
-    content: counter(achievement, decimal-leading-zero);
-    color: #426386;
-    font-size: 12px;
-    font-weight: 750;
-    font-variant-numeric: tabular-nums;
   }
 
   .resume-career-achievements strong {
