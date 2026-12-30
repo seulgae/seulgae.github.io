@@ -213,6 +213,16 @@
   --resume-page-bottom: 10.5mm;
 }
 
+.resume-career-first-page:not(.resume-career-only-page) {
+  --resume-page-bottom: 14mm;
+  display: flex;
+  flex-direction: column;
+}
+
+.resume-profile + .resume-career-label {
+  margin-top: auto;
+}
+
 .resume-career-company {
   display: grid;
   grid-template-columns: 46mm minmax(0, 1fr);
