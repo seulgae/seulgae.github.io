@@ -6,8 +6,8 @@ const profile = {
   email: "r1605866@gmail.com",
   resumeCover: {
     image: "resume-portrait.jpg",
-    tagline: "결과를 단순히 구현하는 데 그치지 않고,",
-    role: "측정 가능한 성과로 검증하는 개발자",
+    tagline: "반복 업무를 자동화하고, 서비스 성능과 안정성을 개선해",
+    role: "그 효과를 수치로 확인하는 개발자",
     jobTitle: "백엔드 개발자",
   },
   links: {
